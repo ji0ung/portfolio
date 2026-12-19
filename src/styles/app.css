@@ -333,7 +333,7 @@ main:focus { outline: none; }
 .it-card:focus-visible { border-radius: 28px; }
 @media (min-width: 768px) {
   .it-group { grid-template-columns: 180px minmax(0, 1fr); gap: var(--space-6); }
-  .it-card-img { display: block; }
+  .it-card-img { display: none; }
   .it-card-text { max-width: 300px; }
 }
 
@@ -840,3 +840,22 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .eyem-page .eyem-chapter { color: var(--color-text-primary); font-size: 24px; line-height: 32px; letter-spacing: -0.01em; }
 .eyem-page .eyem-lead { color: var(--color-text-primary); font-size: 16px; line-height: 26px; }
 .eyem-page .eyem-body { color: var(--color-text-secondary); font-size: 15px; line-height: 24px; }
+
+/* projects: 3D icon only where the card is wide enough; tighter list on phones */
+@media (min-width: 1024px) { .it-card-img { display: block; width: 240px; right: 88px; } }
+.vtab b, .it-card-text strong, .it-card-text h3 { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .it-card-row { margin-bottom: var(--space-4); }
+  .it-list { padding-left: 28px; }
+  .it-card-row { margin-left: -28px; }
+  .it-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .it-card:hover, .it-card:focus-visible { transform: none; }
+  .it-group { gap: var(--space-3); }
+}
+@media (max-width: 479px) {
+  .it-card { padding: 16px; gap: 8px; }
+  .it-card .it-pill { padding-inline: 10px; font-size: 13px; }
+}
+.it-title { word-break: keep-all; overflow-wrap: anywhere; }
+.vtab b { overflow-wrap: normal; word-break: keep-all; }
+@media (min-width: 768px) and (max-width: 1023px) { .vtabs-co { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
