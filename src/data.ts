@@ -12,6 +12,8 @@ import moaWater from './assets/career/moa-water-missions.webp';
 import pixoAbPaywall from './assets/cases/pixo-ab-paywall.webp';
 import pixoConversionTrend from './assets/cases/pixo-conversion-trend.webp';
 import pixoFunnelBreakdown from './assets/cases/pixo-funnel-breakdown.webp';
+import pixoAiPortraitTheme from './assets/cases/pixo-ai-portrait-theme.webp';
+import pixoAppHome from './assets/cases/pixo-app-home.webp';
 import { careerCases } from './cases';
 
 // All portfolio content lives here. Replace the bracketed placeholders with real content.
@@ -208,6 +210,10 @@ const published: Project[] = [
           { title: '취소 사용자 분석', text: '배포 후 Trial 취소 사용자 33명의 행동을 분석해 결과물 품질, 반복 사용 가치, 가격을 후속 실험 변수로 정리했습니다.' },
         ] }],
         body: [],
+        images: [
+          { src: pixoAppHome, alt: 'Baby Story 앱 홈 화면. 하단 탭에 AI 포트레이트·아트워크·스토리가 있고, 상단에 아트워크 배너와 내 디자인 목록이 보입니다.' },
+          { src: pixoAiPortraitTheme, alt: 'AI 포트레이트 테마 상세 화면(오로라 장미). "지금 만들기" 버튼으로 생성을 시작하고, 하단에 내 디자인 목록이 이어집니다. 제가 운영을 맡았던 AI 생성·구독 흐름이 실제로 보이는 화면입니다.' },
+        ],
       },
       {
         id: 'result',
