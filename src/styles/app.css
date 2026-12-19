@@ -883,3 +883,37 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .case-fig a { display: block; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; overflow: hidden; background: #fff; }
 .case-fig img { display: block; width: 100%; height: auto; }
 .featured { margin: 8px 0 40px; display: grid; gap: 8px; }
+
+/* 사례 그래프: 0에서 시작하는 막대, 직접 라벨, 회색과 강조색 두 가지 */
+.viz { margin: 24px 0; padding: 20px; border: 1px solid var(--color-border-default); border-radius: 12px; background: var(--color-bg-subtle); }
+.viz-title { font-weight: 600; color: var(--color-text-primary); margin-bottom: 12px; }
+.viz-legend { display: flex; gap: 16px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 8px; font-size: 14px; color: var(--color-text-secondary); }
+.viz-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.viz .s0, .viz-sw.s0 { background: var(--gray-400, #9ca3af); }
+.viz .s1, .viz-sw.s1 { background: var(--color-accent-default); }
+.viz-v { position: relative; display: flex; align-items: flex-end; gap: 28px; height: 220px; padding: 26px 4px 0; border-bottom: 1px solid var(--color-border-strong); }
+.viz-g { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+.viz-bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.viz-col { flex: 0 1 72px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; text-align: center; }
+.viz-num { font-size: 14px; font-weight: 600; color: var(--color-text-primary); padding-bottom: 4px; white-space: nowrap; }
+.viz-num small { font-weight: 400; color: var(--color-text-secondary); margin-left: 2px; }
+.viz-bar { display: block; border-radius: 4px 4px 0 0; min-height: 2px; }
+.viz-cat { position: absolute; left: 0; right: 0; bottom: -28px; text-align: center; font-size: 13px; color: var(--color-text-secondary); }
+.viz-v { margin-bottom: 36px; }
+.viz-band { position: absolute; left: 0; right: 0; background: color-mix(in srgb, var(--gray-400, #9ca3af) 28%, transparent); border-top: 1px dashed var(--color-border-strong); border-bottom: 1px dashed var(--color-border-strong); pointer-events: none; z-index: 0; }
+.viz-band em { position: absolute; right: 4px; top: -20px; font-style: normal; font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
+.viz-g { z-index: 1; }
+.viz-h { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.viz-h li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.viz-h-label { font-size: 14px; color: var(--color-text-primary); }
+.viz-h-track { display: block; height: 14px; border-radius: 4px; background: var(--color-bg-muted); overflow: hidden; }
+.viz-h-fill { display: block; height: 100%; background: var(--color-accent-default); border-radius: 4px; }
+.viz-h-val { font-size: 14px; font-weight: 600; color: var(--color-text-primary); }
+.viz-h-val small { font-weight: 400; color: var(--color-text-secondary); font-size: 13px; }
+.viz-note { margin-top: 12px; }
+.viz-table { margin-top: 8px; }
+.viz-table summary { cursor: pointer; }
+.viz-table table { margin-top: 8px; border-collapse: collapse; font-size: 14px; width: 100%; }
+.viz-table th, .viz-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-default); font-weight: 400; }
+.viz-table thead th { color: var(--color-text-secondary); }
+@media (max-width: 767px) { .viz { padding: 16px; } .viz-v { gap: 16px; height: 200px; } }

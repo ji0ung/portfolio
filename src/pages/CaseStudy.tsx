@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { InstaDeck } from '../components/InstaCarousel';
+import { Chart } from '../components/Chart';
 import { Button, MetricCard, Tag } from '../components/ui';
 import { categoryLabel, publishedProjects as projects } from '../data';
 import { useReveal } from '../lib/motion';
@@ -83,6 +84,7 @@ export function CaseStudy({ id }: { id: string }) {
                   {b}
                 </p>
               ))}
+              {s.charts?.map((c) => <Chart key={c.title} spec={c} />)}
               {s.images?.map((im) => (
                 <figure className="case-fig" key={im.src}>
                   <a href={im.src} target="_blank" rel="noreferrer" aria-label={im.alt + ' 크게 보기'}>
