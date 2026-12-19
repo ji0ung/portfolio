@@ -202,7 +202,7 @@ export function ShuffleDeck({ count, label, titleOf, renderCard, cardClass, clas
       </div>
       {autoplay && !reduced && (
         <button type="button" className="deck-auto" aria-pressed={!playing} onClick={() => setPlaying(!playing)}>
-          {playing ? '스킵' : '자동 넘김 켜기'}
+          {playing ? '자동 넘김 끄기' : '자동 넘김 켜기'}
         </button>
       )}
       <div className="gf-pulse" ref={pulse} aria-hidden="true" />
