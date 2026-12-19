@@ -65,7 +65,7 @@ function ViewTabs({ view, onView }: { view: View; onView: (v: View) => void }) {
 // 회사별로 근거가 가장 뚜렷한 수치 하나씩. 사례 본문에 이미 있는 지표와 한계 설명을 그대로 가져다 씁니다.
 const companyHighlights: { id: CompanyId; caseId: string; metric: string; label: string }[] = [
   { id: 'buzzni', caseId: 'moa-ad-inventory', metric: '4.18배', label: '농장 전체 직접매출 · 2,683만 → 1억 1,204만 원' },
-  { id: 'worxphere', caseId: 'worx-instatoon', metric: '+0.96%p', label: 'CTR 상승 폭 · 1주차 1.85% → 교체 직후 2.81%' },
+  { id: 'worxphere', caseId: 'worx-esg-campaign', metric: '+1.04%p', label: 'ESG 캠페인 인스타툰 CTR · 1주차 1.77% → 교체 직후 2.81%' },
   { id: 'pixo', caseId: 'pixo-behavior', metric: '68.3%→77.4%', label: '구독 페이지 도달률 · 온보딩 시작 → 구독 페이지' },
 ];
 
