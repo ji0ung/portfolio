@@ -176,7 +176,7 @@ main:focus { outline: none; }
 /* ---------- case study ---------- */
 .case-head { gap: var(--space-4); }
 .case-body { display: grid; gap: var(--space-6); padding: 0 var(--layout-margin) var(--space-16); }
-.toc { position: sticky; top: 64px; z-index: 10; display: flex; gap: var(--space-2); overflow-x: auto; margin: 0 calc(var(--layout-margin) * -1); padding: var(--space-2) var(--layout-margin); background: var(--color-bg-default); border-bottom: 1px solid var(--color-border-default); scrollbar-width: none; }
+.toc { position: sticky; top: 64px; z-index: 10; display: flex; gap: var(--space-2); overflow-x: auto; margin: 0 calc(var(--layout-margin) * -1); padding: var(--space-2) var(--layout-margin); padding-right: calc(var(--layout-margin) + var(--space-8)); background: var(--color-bg-default); border-bottom: 1px solid var(--color-border-default); scrollbar-width: none; mask-image: linear-gradient(to right, black calc(100% - 48px), transparent); -webkit-mask-image: linear-gradient(to right, black calc(100% - 48px), transparent); }
 .toc-item { flex: none; min-height: 44px; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-full); background: none; font-size: 14px; font-weight: 500; color: var(--color-text-secondary); cursor: pointer; text-align: left; }
 .toc-item:hover { color: var(--color-text-primary); }
 .toc-item[aria-current] { background: var(--color-accent-subtle); color: var(--color-text-primary); font-weight: 600; }
@@ -186,7 +186,7 @@ main:focus { outline: none; }
 .next-case { display: grid; gap: var(--space-2); justify-items: start; padding-top: var(--space-8); border-top: 1px solid var(--color-border-default); }
 @media (min-width: 1280px) {
   .case-body { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-16); }
-  .toc { top: 96px; align-self: start; flex-direction: column; margin: 0; padding: 0; border: 0; overflow: visible; }
+  .toc { top: 96px; align-self: start; flex-direction: column; margin: 0; padding: 0; border: 0; overflow: visible; mask-image: none; -webkit-mask-image: none; }
   .toc-item { border-radius: var(--radius-md); }
 }
 
@@ -583,6 +583,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .contact-rows dd { margin: 0; font-size: 24px; line-height: 34px; font-weight: 700; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .contact-rows a { color: var(--color-text-primary); text-decoration: none; }
 .contact-rows a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 400px) { .contact-rows dd { font-size: 19px; line-height: 27px; } }
 @media (min-width: 768px) { .contact-rows { grid-template-columns: auto auto; justify-content: start; column-gap: var(--space-16); } .contact-rows dd { font-size: 28px; line-height: 38px; } }
 
 /* ---------- chronicle with the person's own images ---------- */
