@@ -92,6 +92,7 @@ main:focus { outline: none; }
 .hero-aurora { position: absolute; z-index: -1; left: -10%; right: -10%; bottom: -8%; height: 60%; filter: blur(44px); background: radial-gradient(55% 60% at 50% 100%, rgba(36, 72, 199, 0.95), transparent 70%), radial-gradient(38% 48% at 18% 100%, rgba(143, 176, 255, 0.55), transparent 70%), radial-gradient(34% 44% at 86% 100%, rgba(95, 136, 245, 0.5), transparent 70%); }
 .hero-copy { display: grid; gap: var(--space-5); justify-items: start; max-width: 620px; }
 .hero-copy .display { white-space: pre-line; }
+@media (max-width: 479px) { .hero-copy .display { font-size: 26px; line-height: 34px; } }
 .hero .eyebrow { color: var(--blue-300); }
 .hero .btn-primary { background: #ffffff; border-color: #ffffff; color: #0f1115; border-radius: var(--radius-full); }
 .hero .btn-primary:hover { background: var(--gray-100); border-color: var(--gray-100); }
@@ -223,7 +224,7 @@ main:focus { outline: none; }
 .card-num { font-size: 80px; line-height: 80px; font-weight: 400; letter-spacing: -0.04em; }
 .card-kind { padding: 6px 14px; border: 1px solid currentColor; border-radius: var(--radius-full); font-size: 13px; line-height: 20px; font-weight: 500; white-space: nowrap; }
 .card h3 { font-size: 26px; line-height: 34px; font-weight: 700; }
-.card p { margin-top: 4px; padding-right: 64px; font-size: 15px; line-height: 24px; opacity: 0.88; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card p { margin-top: 4px; padding-right: 64px; font-size: 15px; line-height: 24px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card-link { display: flex; flex-direction: column; justify-content: space-between; width: 100%; height: 100%; color: inherit; text-decoration: none; }
 .card-link:focus-visible { outline-offset: 4px; border-radius: 20px; }
 .deck-live { font-size: 13px; line-height: 20px; color: var(--color-text-secondary); }
