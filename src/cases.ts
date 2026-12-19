@@ -29,6 +29,10 @@ import moaDsButtonStates from './assets/cases/moa-design-system-button-states.we
 import moaDsDaynight from './assets/cases/moa-design-system-daynight.webp';
 import moaDsJondeugiGrowth from './assets/cases/moa-design-system-jondeugi-growth.webp';
 import moaDsNamhaeGrowth from './assets/cases/moa-design-system-namhae-growth.webp';
+import worxEsgCoverSojae1 from './assets/cases/worx-esg-cover-sojae1.webp';
+import worxEsgCoverSojae3 from './assets/cases/worx-esg-cover-sojae3.webp';
+import worxEsgProcessRaw from './assets/cases/worx-esg-process-raw.webp';
+import worxEsgProcessFinal from './assets/cases/worx-esg-process-final.webp';
 import moaEntryShot from './assets/story/03-moa-entry.webp';
 import moaCropShot from './assets/story/04-moa-crop.webp';
 
@@ -204,12 +208,12 @@ export const careerCases: Project[] = [
       { label: '교체 직후 일별 CTR · 12/16은 당일 수치', value: '2.12% → 2.17% → 2.81%' },
       { label: '교체 후 CPC 하락 폭 · 두 타깃 모두', value: '16~19%' },
     ],
-    note: '중소벤처기업부·대한상공회의소가 주관하고 잡코리아와 서울특별시 경계선지능 평생교육지원센터가 운영하는 ESG 사업(2026 청년가능성캠프 포텐셜 온, 2026 미래내일일경험)의 일환으로, 경계선지능청년과 협업하는 기업을 모으는 전용관 유입이 캠페인의 목적입니다. WorxShift 교육 모집과는 별개 과제입니다. 평일 3일치 데이터이고, 소재를 동시에 비교한 A/B가 아니라 순차로 교체했습니다. 매체 알고리즘이 학습한 효과와 소재의 효과를 나눌 수 없고, 랜딩 GA4 세션, 체류, 전환은 확인하지 못했습니다. 그래서 "1차 위닝 소재 후보로 확인" 이상으로 말하지 않습니다. 회사 내부 성과 보고서 기반이며, 소재 이미지의 외부 사용 허락은 아직 받지 못했습니다.',
+    note: '중소벤처기업부·대한상공회의소가 주관하고 잡코리아와 서울특별시 경계선지능 평생교육지원센터가 운영하는 ESG 사업(2026 청년가능성캠프 포텐셜 온, 2026 미래내일일경험)의 일환으로, 경계선지능청년과 협업하는 기업을 모으는 전용관 유입이 캠페인의 목적입니다. WorxShift 교육 모집과는 별개 과제입니다. 평일 3일치 데이터이고, 소재를 동시에 비교한 A/B가 아니라 순차로 교체했습니다. 매체 알고리즘이 학습한 효과와 소재의 효과를 나눌 수 없고, 랜딩 GA4 세션, 체류, 전환은 확인하지 못했습니다. 그래서 "1차 위닝 소재 후보로 확인" 이상으로 말하지 않습니다. 회사 내부 성과 보고서 기반입니다. 공식 캐릭터(잡코·모니)는 브랜드팀 레퍼런스이며 본인 제작물이 아닙니다.',
     sections: [
       { id: 'overview', title: '한눈에 보기', blocks: [{"kind": "stats", "items": [{"value": "12.07 – 12.24", "label": "캠페인 기간", "sub": "기준일 12월 16일"}, {"value": "4개", "label": "내가 만든 소재", "sub": "1주차 3개, 2주차 1개"}]}, {"kind": "compare", "before": {"title": "내가 한 일", "items": ["소재 기획·제작", "제목 카피 설계와 비주얼 방향", "원인 가설 수립과 개선 적용"]}, "after": {"title": "하지 않은 일", "items": ["매체 세팅, 타깃·예산 배분, 입찰·게재 운영", "다른 매체 소재 제작과 집행", "대행사 소통과 캠페인 전체 KPI"]}}], body: ['경계선지능청년과 협업하는 ESG 전용관 유입 캠페인의 메타 인스타툰 채널 소재를 맡았습니다. 맡은 일과 맡지 않은 일을 나눠 적습니다.'] },
       { id: 'problem', title: '문제', blocks: [{"kind": "stats", "items": [{"value": "1.62 – 1.85%", "label": "1주차 소재 3의 7일 CTR 범위"}]}, {"kind": "compare", "before": {"title": "1주차 소재 3", "items": ["사무실 배경", "추상적인 제목", "무엇을 말하는지 피드에서 한눈에 읽히지 않음"]}, "after": {"title": "원인 가설", "items": ["대상이 보이지 않아 자기 이야기로 읽히지 않는다"]}}], body: ['반응이 일주일 내내 움직이지 않았습니다.'] },
       { id: 'goal', title: '가설과 성공 기준', blocks: [{"kind": "callout", "label": "가설", "text": "타깃 키워드를 질문형 제목 앞에 두고 상황을 구체적으로 보여 주면, 피드에서 자기 이야기로 읽혀 클릭이 늘 것이다."}, {"kind": "cards", "items": [{"title": "성공 기준", "text": "CTR 상승과 CPC 하락이며, 사전에 정한 수치 목표는 문서로 남아 있지 않습니다."}]}], body: [] },
-      { id: 'design', title: '디자인 결정', blocks: [{"kind": "compare", "before": {"title": "소재 3", "items": ["추상적인 제목", "사무실 배경", "기존 캐릭터 색"]}, "after": {"title": "소재 1", "items": ["타깃 키워드를 앞세운 질문형 제목", "스마트팜 현장 배경", "초록 계열 캐릭터"]}}], body: ['바꾼 것은 제목, 배경, 캐릭터 세 가지입니다.'] },
+      { id: 'design', title: '디자인 결정', blocks: [{"kind": "compare", "before": {"title": "소재 3", "items": ["추상적인 제목", "사무실 배경", "기존 캐릭터 색"]}, "after": {"title": "소재 1", "items": ["타깃 키워드를 앞세운 질문형 제목", "스마트팜 현장 배경", "초록 계열 캐릭터"]}}], body: ['바꾼 것은 제목, 배경, 캐릭터 세 가지입니다.'], images: [{ src: worxEsgCoverSojae1, alt: '소재 1 커버. 질문형 제목과 스마트팜 현장 배경을 앞세웠습니다.' }, { src: worxEsgCoverSojae3, alt: '소재 3 커버. 반응이 움직이지 않았던 추상적인 제목의 1주차 소재입니다.' }] },
       { id: 'process', title: '제작 방식', blocks: [
         { kind: 'steps', items: [
           { title: 'PRD 한 문서로 시작', text: '소재마다 기획 의도, 장별 흐름표, 장별 프롬프트, 원칙과 금지문, 근거 자료, 대본 확인을 같은 구성의 PRD 문서로 작성했습니다.' },
@@ -217,7 +221,7 @@ export const careerCases: Project[] = [
           { title: '생성은 나노바나나, 기획·검수는 Claude', text: 'Claude로 스토리·대사·영문 프롬프트를 쓰고 Gemini 나노바나나로 컷을 생성한 뒤, 틀어진 부분을 Claude로 다시 찾아 프롬프트를 고치는 과정을 2~4회 반복했습니다.' },
           { title: '판단은 사람의 몫', text: '모니가 허드렛일하는 것처럼 보일 수 있는 장면은 회의록·감사 자료 에피소드로 바꾸는 식으로, 연출 의도와 훅, 완성도는 직접 정했습니다.' },
         ] },
-      ], body: ['소재 1과 소재 3 모두 실제 사례 수집 → PRD 작성 → 이미지 생성 → 대사와 검수 순서로 만들었습니다. 소재 1은 강북 스마트팜센터의 실제 사연을, 소재 3은 덤벙대는 팀장과 꼼꼼한 청년의 대비에서 출발했습니다.'] },
+      ], body: ['소재 1과 소재 3 모두 실제 사례 수집 → PRD 작성 → 이미지 생성 → 대사와 검수 순서로 만들었습니다. 소재 1은 강북 스마트팜센터의 실제 사연을, 소재 3은 덤벙대는 팀장과 꼼꼼한 청년의 대비에서 출발했습니다.'], images: [{ src: worxEsgProcessRaw, alt: '나노바나나로 생성한 컷. 말풍선은 비워 둔 채로 받습니다.' }, { src: worxEsgProcessFinal, alt: '대사와 텍스트를 얹어 완성한 카드. 회의록 에피소드로 바꿔 모니가 허드렛일하는 것처럼 보이지 않게 했습니다.' }] },
       { id: 'approach', title: '실험 방식', blocks: [{"kind": "cards", "items": [{"title": "순차 교체", "text": "같은 시기에 두 소재를 동시에 돌린 A/B가 아니라 순서대로 바꿨습니다.", "tag": "방식"}, {"title": "주의", "text": "매체 알고리즘의 학습 효과와 소재 효과를 나눌 수 없습니다.", "tag": "한계"}]}], body: ['12월 14일에 소재 1로 교체했습니다.'] },
       { id: 'result', title: '결과와 해석', charts: [{ kind: 'grouped', title: '소재 교체 전후 CTR', unit: '%', decimals: 2, series: ['1주차 소재 3', '2주차 소재 1'], groups: [{ label: 'Primary', values: [1.77, 2.45] }, { label: 'Expansion', values: [1.74, 2.27] }], note: '평일 3일치 · 순차 교체라 소재만의 효과로 볼 수 없습니다.' }, { kind: 'grouped', title: '소재 교체 전후 CPC', unit: '원', series: ['1주차', '2주차'], groups: [{ label: 'Primary', values: [327, 263] }, { label: 'Expansion', values: [333, 278] }], note: 'Primary -19.6%, Expansion -16.5%.' }, { kind: 'grouped', title: '교체 직후 일별 CTR', unit: '%', decimals: 2, series: ['교체 후 일별 CTR'], groups: [{ label: '1일차', values: [2.12] }, { label: '2일차', values: [2.17] }, { label: '3일차 · 당일', values: [2.81] }], band: { label: '1주차 7일 범위', min: 1.62, max: 1.85 } }], blocks: [{"kind": "stats", "items": [{"value": "2.12 → 2.17 → 2.81%", "label": "교체 직후 일별 CTR", "sub": "마지막은 당일 수치"}, {"value": "-19.6% · -16.5%", "label": "CPC 변화", "sub": "Primary · Expansion"}]}, {"kind": "callout", "label": "해석", "text": "평일 3일치이고 순차 교체라 \"이 변경과 함께 반응이 올랐다\"까지만 말합니다. 가장 강하게 쓸 수 있는 표현은 1차 위닝 소재 후보입니다."}], body: ['교체 직후 반응이 올랐습니다. 단, 원인을 소재로 단정하지 않습니다.'] },
       { id: 'learned', title: '배운 점과 다음 가설', blocks: [{"kind": "cards", "items": [{"title": "다음에 확인할 것", "text": "주말을 포함해 7일 동안 유지되는지, 랜딩 GA4 세션과 체류, 전환이 어떤지 확인합니다."}]}], body: ['3주차 소재(12월 18일 교체 예정)에 같은 가설을 반영하기로 했습니다.'] },
