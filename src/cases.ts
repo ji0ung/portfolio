@@ -244,7 +244,7 @@ export const careerCases: Project[] = [
       {
         id: 'overview',
         title: '한눈에 보기',
-        blocks: [{ kind: 'stats', items: [{ value: '2024.03', label: '기간' }, { value: 'PM1·PD1·FE1·BE1', label: '팀 구성', sub: '디자인 스프린트로 협업' }, { value: '가설 수립·기획·디자인', label: '본인 역할' }] }],
+        blocks: [{ kind: 'stats', items: [{ value: '2024.03', label: '기간' }, { value: 'PM 1, PD 1, FE 1, BE 1', label: '팀 구성', sub: '디자인 스프린트로 협업' }, { value: '가설 수립, 기획, 디자인', label: '본인 역할' }] }],
         body: ['로그인·작물 선택 단계에서 거의 절반이 멈추던 모아농장 첫 진입 퍼널을 개선해, 작물 선택 화면 진입률을 47.62%→53.60%로, 작물 클릭률과 로그인 완료율을 각각 +8%p, +7%p 끌어올렸습니다.'],
       },
       {

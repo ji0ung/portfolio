@@ -107,11 +107,11 @@ export const about = {
   // level(숙련도)은 본인 판단이 필요해 비워 두었습니다. '기본' | '실무' | '능숙' 중 하나를 적으면 타일에 표시됩니다.
   // 경력기술서에 사용 사례가 없는 도구는 use와 where를 비워 두었습니다. [확인 필요]
   tools: [
-    { name: 'Figma', logo: 'figma', icon: 'pen', level: '', use: '화면·아이콘·팝업을 컴포넌트와 템플릿으로 표준화', where: '모아농장 기획전' },
+    { name: 'Figma', logo: 'figma', icon: 'pen', level: '', use: '화면, 아이콘, 팝업을 컴포넌트와 템플릿으로 표준화', where: '모아농장 기획전' },
     { name: 'Amplitude', logo: '', icon: 'chart', level: '', use: 'AARRR 퍼널·코호트 분석, A/B 테스트', where: '베이비스토리' },
     { name: 'SQL', logo: '', icon: 'chart', level: '', use: '개발자가 작성한 쿼리를 바탕으로 대시보드 구성', where: '모아농장 핵이득몰' },
-    { name: 'Redash', logo: 'redash', icon: 'chart', level: '', use: '매출 대시보드 구성, 거래처 보고', where: '모아농장 핵이득몰·기획전' },
-    { name: 'Kibana', logo: 'kibana', icon: 'chart', level: '', use: '매출 대시보드 구성, 후속 기획전 판단', where: '모아농장 핵이득몰·기획전' },
+    { name: 'Redash', logo: 'redash', icon: 'chart', level: '', use: '매출 대시보드 구성, 거래처 보고', where: '모아농장 핵이득몰, 기획전' },
+    { name: 'Kibana', logo: 'kibana', icon: 'chart', level: '', use: '매출 대시보드 구성, 후속 기획전 판단', where: '모아농장 핵이득몰, 기획전' },
     { name: 'Airbridge', logo: '', icon: 'loop', level: '', use: '광고 연동과 Postback 테스트 오류 추적', where: '모아농장 CPA 광고상품' },
     { name: 'Notion', logo: 'notion', icon: 'copy', level: '', use: '기획전 공동 템플릿으로 정보 재확인 제거', where: '모아농장 기획전' },
     { name: 'Slack', logo: '', icon: 'mail', level: '', use: '답변 추천 슬랙봇 기획', where: '모아농장 VOC 개선' },
