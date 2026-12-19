@@ -95,7 +95,7 @@ export function Home({ onSection }: { onSection: (id: SectionId | '') => void })
                       <li><a href={`tel:${profile.phone.replace(/-/g, '')}`}><Icon name="phone" size={18} />{profile.phone}</a></li>
                     </ul>
                   ) : (
-                    <div className="contents-peek" aria-hidden="true"><div><img src={peek[c.to]} alt="" loading="lazy" decoding="async" /></div></div>
+                    <div className={'contents-peek' + (c.to === 'system' ? ' contents-peek-system' : '')} aria-hidden="true"><div><img src={peek[c.to]} alt="" loading="lazy" decoding="async" /></div></div>
                   )}
                 </li>
               ))}
