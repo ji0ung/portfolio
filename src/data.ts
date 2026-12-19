@@ -11,6 +11,7 @@ import moaLeaf from './assets/career/moa-leaf-popup.webp';
 import moaWater from './assets/career/moa-water-missions.webp';
 import pixoAbPaywall from './assets/cases/pixo-ab-paywall.webp';
 import pixoConversionTrend from './assets/cases/pixo-conversion-trend.webp';
+import pixoFunnelBreakdown from './assets/cases/pixo-funnel-breakdown.webp';
 import { careerCases } from './cases';
 
 // All portfolio content lives here. Replace the bracketed placeholders with real content.
@@ -19,7 +20,7 @@ import { careerCases } from './cases';
 export const profile = {
   name: '손지영',
   role: '그로스 디자이너',
-  headline: '실험으로 묻고,\n디자인으로 답합니다',
+  headline: '관찰로 시작해서,\n디자인과 판단을 통해 데이터로 검증합니다',
   intro:
     '지표를 움직이는 가설을 세우고, 그 가설을 검증할 화면과 광고 소재를 직접 디자인합니다. 데이터를 읽고, 설계하고, 만들어 검증하기까지 한 사람이 다루기 때문에 실험 한 바퀴가 짧습니다.',
   year: '2026',
@@ -58,7 +59,7 @@ export const about = {
     { years: '2017 – 2022', name: '관찰을 시각 언어로 구체화하다', role: '상명대학교 시각디자인학부에서 공간, 타이포그래피, 시각디자인과 인터랙션을 공부했습니다. 관찰한 생각을 다른 사람도 이해할 수 있는 형태로 만드는 법을 익혔습니다.' },
     { years: '2020.01 – 2020.07', name: '사용자에게 닿는 콘텐츠를 경험하다', role: '재학 중 당근마켓 인턴으로 SNS 채널과 앱 내 이벤트를 운영했습니다. 콘텐츠와 서비스 경험이 사용자에게 닿는 과정을 배웠습니다.' },
     { years: '2022.09 – 2026.03', name: '디자인을 제품의 성장으로 연결하다', role: '버즈니에서 프로덕트 디자이너로 시작해 모아농장 PM으로 역할을 넓혔습니다. 초기 MVP부터 UX 개선, 광고 수익화, 제휴와 운영까지 다뤘고, 베타 신청자 400명을 모아 출시 2주 만에 DAU 4,000명을 넘겼습니다.' },
-    { years: '2026.03 – 2026.07', name: '구독 제품의 흐름을 맡다', role: '픽소의 글로벌 육아 앱 베이비스토리에서 Product Owner로 일했습니다. 퍼널과 코호트를 살펴 사용자가 멈추는 구간과 제품 개선 우선순위를 찾았습니다.' },
+    { years: '2026.03 – 2026.07', name: '구독 제품의 흐름을 맡다', role: '픽소의 글로벌 육아 앱 베이비스토리에서 Business PO로 일했습니다. 퍼널과 코호트를 살펴 사용자가 멈추는 구간과 제품 개선 우선순위를 찾았습니다.' },
     { years: '2026.07 – 2026.10', name: '데이터로 판단하는 기반을 다지다', role: 'SeSAC 데이터 분석 과정 420시간을 수료했습니다. Python, 통계 검정, 코호트 분석을 학습했습니다.' },
     { years: '2026.10 – 현재', name: '고객의 문제를 사업 기회로 넓히다', role: '웍스피어에서 프로젝트 매니저·사업개발 업무로 콘텐츠, 캠페인, CRM, ESG 과제를 다룹니다. 반응이 정체된 인스타툰 소재를 타깃과 상황이 잘 드러나도록 다시 설계했고, 교체 후 반응이 개선됐지만 순차 교체와 평일 3일 데이터라 1차 위닝 소재 후보로 해석합니다.' },
   ],
@@ -71,7 +72,7 @@ export const about = {
       { shots: ['lightDark'], when: '취업 후', head: '디자인을 제품으로 연결하다', lead: '2022년 버즈니 그로스팀에서 프로덕트 디자인을 시작했습니다.', body: '화면을 만드는 데서 그치지 않고, 사용자가 어디서 들어오고 무엇을 하며 다시 돌아오는지 살피며 제품의 흐름을 설계했습니다.' },
       { shots: ['gameUi'], when: '그로스', head: '감각을 실험으로 확인하다', lead: '모아농장 MVP를 기획하고 디자인하며 신규 유입과 재방문을 고민했습니다.', body: '프리토타이핑으로 베타 신청자 400명을 모았고, 출시 2주 안에 DAU 4,000명을 넘겼습니다. 떠올린 아이디어를 사용자 반응과 지표로 확인하는 일이 제 일의 방식이 되었습니다.' },
       { shots: ['entry', 'crop'], when: '모아농장', head: '사용자와 비즈니스를 함께 키우다', lead: '모아농장에서 프로덕트 디자인과 PM 역할을 맡아 UX 개선, 커머스, 광고 수익화, 운영 과제를 다뤘습니다.', body: '2024년에는 DAU가 16,493명에서 32,864명으로 두 배가 되었습니다. 사용자 경험을 세심하게 살피는 일과 서비스가 지속해서 성장할 구조를 만드는 일을 함께 해왔습니다.' },
-      { shots: ['pixo'], when: '픽소', head: '행동에서 우선순위를 찾다', lead: '픽소의 글로벌 육아 앱 베이비스토리에서 Product Owner로 일했습니다.', body: '퍼널과 코호트를 살펴 사용자가 멈추는 구간과 제품 개선의 우선순위를 찾는 일을 맡았습니다.' },
+      { shots: ['pixo'], when: '픽소', head: '행동에서 우선순위를 찾다', lead: '픽소의 글로벌 육아 앱 베이비스토리에서 Business PO로 일했습니다.', body: '퍼널과 코호트를 살펴 사용자가 멈추는 구간과 제품 개선의 우선순위를 찾는 일을 맡았습니다.' },
       { shots: ['worx'], when: '웍스피어', head: '고객의 문제를 사업 기회로 넓히다', lead: '웍스피어에서 프로젝트 매니저·사업개발 업무를 맡아 콘텐츠, 캠페인, CRM, ESG 과제를 다룹니다.', body: '반응이 정체된 인스타툰 소재를 타깃과 상황이 잘 드러나도록 다시 설계했습니다. 교체 후 CTR과 CPC가 개선됐지만, 순차 교체와 평일 3일 데이터라 소재만의 효과로 단정하지 않고 1차 위닝 소재 후보로 해석했습니다.' },
       { shots: ['ai'], when: 'AI 시대', head: 'AI가 빨라질수록, 사람을 이해하는 눈은 더 중요해집니다', lead: 'AI는 화면과 콘텐츠를 더 빠르게 만들고 여러 가능성을 탐색하게 해줍니다.', body: '하지만 누구의 어떤 문제를 풀어야 하는지, 어떤 경험이 실제로 도움이 되는지를 판단하려면 고객을 관찰하고 맥락을 이해해야 합니다. 저는 고객 중심의 시선으로 필요한 경험을 설계하고, 사용자가 의미 있는 다음 행동을 선택하도록 돕습니다. AI를 빠른 탐색과 실험에 활용하되, 결과는 실제 사용자 반응과 지표로 확인합니다.' },
     ],
@@ -84,7 +85,7 @@ export const about = {
   career: [
     { period: '2026.10 – 현재', org: '웍스피어', mark: 'W', role: '프로젝트 매니저 · 사업개발', body: '운영, 콘텐츠, 캠페인 실무를 이어 가며 CRM과 ESG 과제를 다룹니다. 이 과제들을 새로운 사업 기회와 제안으로 이어 가는 사업개발 업무를 함께 맡습니다.', why: '제 기여가 지표로 선명하게 연결되는 환경에서 장기적으로 성장하고 싶습니다.', whyLabel: '지원 이유', photos: [{ src: worxBooth, alt: '행사장 안내 데스크' }, { src: worxSession, alt: '웍스피어 포스터가 걸린 교육장의 발표 세션' }, { src: worxKnewdeal, alt: 'K-뉴딜 아카데미 사업참여 안내 자리' }, { src: worxAds, alt: '교육장에서 진행된 광고 운영 발표 세션' }] },
     { period: '2026.07 – 2026.10', org: '서울시 SeSAC 데이터 분석 부트캠프', mark: 'S', role: '교육 과정 수료', badge: '수료 · 420시간 · 서울경제진흥원 청년취업사관학교 새싹', photos: [{ src: presentation, alt: '부트캠프 최종 발표에서 포트폴리오를 소개하는 모습' }, { src: teamCafe, alt: '팀원들과 카페에서 함께 작업하는 모습' }, { src: teamToast, alt: '팀원들과 건배하는 모습' }], body: 'AI로 끝내자! 바이브 코딩으로 배우는 데이터 분석 실전 과정을 수료했습니다. Python, 통계 검정, 코호트 분석을 체계적으로 학습하며 데이터 기반 의사결정 역량을 보강했습니다.', why: '' },
-    { period: '2026.03 – 2026.07', org: '픽소 · 베이비스토리', mark: 'P', site: 'babystoryapp.com', what: '임신과 아기의 성장 기록을 사진으로 꾸며 남기는 글로벌 육아 앱 Baby Story(베이비스토리)를 만드는 회사입니다. 북미 사용자 비중이 높고, AI 아기 사진 서비스로 방향을 바꾸는 시기에 합류했습니다.', role: 'Product Manager / Owner', body: '글로벌 육아 앱의 구독 경험과 서비스 피벗을 담당했습니다.', why: '글로벌 구독 서비스의 온보딩과 유료 전환 실험을 직접 주도하고 싶어 합류했고, 회사 사정으로 2026년 7월에 퇴사했습니다.' },
+    { period: '2026.03 – 2026.07', org: '픽소 · 베이비스토리', mark: 'P', site: 'babystoryapp.com', what: '임신과 아기의 성장 기록을 사진으로 꾸며 남기는 글로벌 육아 앱 Baby Story(베이비스토리)를 만드는 회사입니다. 북미 사용자 비중이 높고, AI 아기 사진 서비스로 방향을 바꾸는 시기에 합류했습니다.', role: 'Business PO', body: '글로벌 육아 앱의 구독 경험과 서비스 피벗을 담당했습니다.', why: '글로벌 구독 서비스의 온보딩과 유료 전환 실험을 직접 주도하고 싶어 합류했고, 회사 사정으로 2026년 7월에 퇴사했습니다.' },
     { period: '2022.09 – 2026.03', org: '버즈니 · 홈쇼핑모아, 모아농장', mark: 'B', site: 'buzzni.com', what: '여러 홈쇼핑과 T커머스 채널의 방송과 상품을 한곳에 모아 보여 주는 모바일 홈쇼핑 포털 앱 홈쇼핑모아를 만드는 회사입니다. 모아농장은 그 앱 안에서 작물을 키우면 실제 상품을 받는 리워드형 게임 서비스입니다.', role: 'Product Designer → Product Manager', shots: [{ src: moaCheckin, alt: '모아농장 특별 출석체크 화면', ratio: '9 / 16' }, { src: moaStamp, alt: '출석 도장판의 보상 목록 화면', ratio: '9 / 16' }, { src: moaLeaf, alt: '낙엽 줍기 안내 팝업', ratio: '9 / 16' }, { src: moaWater, alt: '물 받기 미션 목록 화면', ratio: '3 / 4' }], body: '리워드 서비스 모아농장의 초기 구축부터 성장, 광고 수익화, 제휴, 운영 개선을 경험했습니다.', why: '디자인으로 시작해 화면이 매출과 지표에 미치는 영향을 직접 다루고 싶어 PM으로 전환했습니다. 이후 더 주도적으로 실험하고 글로벌 구독 모델까지 경험하고 싶어 이직을 결정했습니다.' },
     { period: '2020.01 – 2020.07', org: '당근마켓', mark: 'D', site: 'daangn.com', role: '인턴', body: '재학 중 SNS 채널 관리, 앱 내 이벤트 운영 등 콘텐츠 마케팅 실무를 경험했습니다.', why: '인턴 기간을 마치고 복학과 졸업 준비에 집중했습니다.', whyLabel: '이후' },
   ] as { period: string; org: string; mark: string; site?: string; what?: string; role: string; body: string; why: string; whyLabel?: string; badge?: string; photos?: { src: string; alt: string }[]; shots?: { src: string; alt: string; ratio: string }[] }[],
@@ -128,7 +129,7 @@ export type CompanyId = 'worxphere' | 'sesac' | 'pixo' | 'buzzni' | 'personal';
 export const companies: { id: CompanyId; name: string; mark: string; period: string; role: string; what?: string; site?: string; note?: string }[] = [
   { id: 'worxphere', name: '웍스피어', mark: 'W', period: '2026.10 – 현재', role: '프로젝트 매니저 · 사업개발', what: '운영, 콘텐츠, 캠페인과 CRM, ESG 과제를 다루는 곳입니다. 회사 소개는 확인 후 채웁니다.' },
   { id: 'sesac', name: 'SeSAC 데이터 분석', mark: 'S', period: '2026.07 – 2026.10', role: '교육 과정 수료 · 팀 프로젝트', what: '서울경제진흥원 청년취업사관학교 새싹의 데이터 분석 부트캠프입니다. 420시간 과정을 수료했고, 과정 중 팀 프로젝트로 호텔 검색 행동을 분석했습니다.' },
-  { id: 'pixo', name: '픽소 · 베이비스토리', mark: 'P', period: '2026.03 – 2026.07', role: 'Product Manager / Owner', what: '임신과 아기의 성장 기록을 사진으로 꾸며 남기는 글로벌 육아 앱 Baby Story(베이비스토리)를 만드는 회사입니다. 북미 사용자 비중이 높고, AI 아기 사진 서비스로 방향을 바꾸는 시기에 합류했습니다.', site: 'babystoryapp.com' },
+  { id: 'pixo', name: '픽소 · 베이비스토리', mark: 'P', period: '2026.03 – 2026.07', role: 'Business PO', what: '임신과 아기의 성장 기록을 사진으로 꾸며 남기는 글로벌 육아 앱 Baby Story(베이비스토리)를 만드는 회사입니다. 북미 사용자 비중이 높고, AI 아기 사진 서비스로 방향을 바꾸는 시기에 합류했습니다.', site: 'babystoryapp.com' },
   { id: 'buzzni', name: '버즈니 · 모아농장', mark: 'B', period: '2022.09 – 2026.03', role: 'Product Designer → Product Manager', what: '여러 홈쇼핑과 T커머스 채널의 방송과 상품을 한곳에 모아 보여 주는 모바일 홈쇼핑 포털 앱 홈쇼핑모아를 만드는 회사입니다. 모아농장은 그 앱 안에서 작물을 키우면 실제 상품을 받는 리워드형 게임 서비스입니다.', site: 'buzzni.com' },
   { id: 'personal', name: '개인 프로젝트', mark: '개', period: '개인 작업', role: '직접 기획하고 만든 작업', what: 'GitHub에 올려 둔 개인 작업 중 정리가 끝난 것부터 싣습니다.' },
 ];
@@ -175,43 +176,59 @@ const published: Project[] = [
     company: 'pixo',
     status: 'published',
     category: 'growth',
-    title: '구독 페이월 문구 A/B 테스트',
-    summary: '퍼널과 코호트를 보며 이탈 구간을 찾고, 구독 페이월 문구를 바꾼 A/B 테스트로 전환율 변화를 확인한 과제.',
-    role: 'Product Owner',
+    title: '구독 퍼널 개선 및 AI 기능 운영',
+    summary: 'AI 결과물을 충분히 경험하기 전에 페이월에 도달해 생기던 온보딩 이탈을, 흐름 재설계와 생성 정책 조정으로 줄인 과제.',
+    role: 'Business PO',
     period: '2026.03 – 2026.07',
-    tags: ['퍼널 분석', '코호트', 'A/B 테스트', '페이월'],
+    tags: ['퍼널 분석', '코호트', 'A/B 테스트', '페이월', 'AI 기능 운영'],
     metrics: [
-      { label: '구독 페이월 Total Conversion · control', value: '5.02%' },
-      { label: '구독 페이월 Total Conversion · iteration', value: '7.07%' },
+      { label: '구독 페이지 도달률 (온보딩 시작 → 구독 페이지)', value: '68.3% → 77.4%' },
+      { label: '구독 페이월 Total Conversion · control → iteration', value: '5.02% → 7.07%' },
     ],
-    note: '수치는 Amplitude 대시보드 캡처(2026.04.17–06.16) 기준입니다. 분석 범위와 역할의 더 자세한 내용은 확인 중입니다.',
+    note: '구독 페이지 도달률은 이력서 기준 수치(2026.05–06, 배포 후 Trial 취소 사용자 33명 행동 분석 포함)이며, 페이월 Total Conversion은 Amplitude 대시보드 캡처(2026.04.17–06.16) 기준입니다. 최종 결제 전환의 통계적 유의성은 짧은 관찰 기간 안에서 확인하지 못했습니다.',
     sections: [
       {
         id: 'overview',
         title: '한눈에 보기',
-        blocks: [{ kind: 'stats', items: [{ value: '2026.03 – 07', label: '기간' }, { value: 'Product Owner', label: '역할' }, { value: '구독 페이월 전환율', label: 'KPI', sub: 'Amplitude로 추적' }] }],
-        body: ['글로벌 육아 앱 Baby Story(베이비스토리)에서 AI 아기 사진 결과를 보여주는 Portraits 기능의 구독 페이월을 맡았습니다.'],
+        blocks: [{ kind: 'stats', items: [{ value: '2026.05 – 06', label: '세부 기간', sub: '픽소 재직 2026.03–07 중' }, { value: 'Business PO', label: '역할' }, { value: 'Trial 취소 33명', label: '행동 분석 규모' }] }],
+        body: ['글로벌 육아 기록 앱 Baby Story(베이비스토리)에서 구독 정책과 AI 사진 생성 기능을 운영했습니다. Amplitude의 Funnel·Cohort로 온보딩·페이월·구독 퍼널을 분석해 이탈 원인을 정의하고, Product·Engineering 조직과 함께 개발·QA·출시를 조율했습니다.'],
+      },
+      {
+        id: 'problem',
+        title: '문제',
+        body: ['사용자가 AI 결과물을 충분히 경험하기 전에 페이월에 도달해 온보딩 중 이탈이 발생했습니다. 구독 전환을 가르는 핵심 요인을 구분할 필요가 있었습니다.'],
       },
       {
         id: 'approach',
         title: '접근',
-        body: ['퍼널과 코호트를 보며 사용자가 멈추는 구간을 찾았고, Portraits 페이월의 문구를 바꾼 안(iteration)을 기존 문구(control)와 비교하는 A/B 테스트를 Amplitude로 설계·추적했습니다.'],
+        blocks: [{ kind: 'steps', items: [
+          { title: '퍼널 분석', text: 'Amplitude로 온보딩 시작 → 구독 페이지 → 완료 이벤트까지 단계별 이탈을 분석했습니다.' },
+          { title: '흐름 재설계', text: 'AI 결과물을 먼저 경험한 뒤 구독을 제안하도록 흐름을 바꾸고, 생성 상태와 실패 대응 같은 운영 정책을 함께 정의했습니다.' },
+          { title: '생성 횟수 조정', text: '무료 생성 횟수를 먼저 늘려 체험을 유도했고, 이후 생성 비용과 사용량을 모니터링하며 다시 줄였습니다.' },
+          { title: '취소 사용자 분석', text: '배포 후 Trial 취소 사용자 33명의 행동을 분석해 결과물 품질, 반복 사용 가치, 가격을 후속 실험 변수로 정리했습니다.' },
+        ] }],
+        body: [],
       },
       {
         id: 'result',
         title: '결과',
         charts: [{ kind: 'grouped', title: '구독 페이월 Total Conversion · 2026.04.17–06.16', unit: '%', decimals: 2, series: ['control', 'iteration'], groups: [{ label: 'view_subscribe → 구독 시작/결제', values: [5.02, 7.07] }], note: 'control 1,553명 중 78명, iteration 947명 중 67명이 전환했습니다. Amplitude 대시보드 캡처 기준입니다.' }],
-        blocks: [{ kind: 'callout', label: '해석', text: '같은 기간 비교이고 두 그룹의 모수가 달라(1,553명 vs 947명), 통계적 유의성은 별도로 확인하지 않았습니다. iteration 문구가 더 높은 전환율을 보였다는 관찰까지만 말할 수 있습니다.' }],
-        body: ['문구를 바꾼 iteration 안의 Total Conversion이 control 대비 높게 나타났습니다.'],
+        blocks: [
+          { kind: 'stats', items: [{ value: '68.3% → 77.4%', label: '구독 페이지 도달률', sub: '+9.1%p' }, { value: '59.6% vs 42.2%', label: '온보딩 → 첫 생성 전환율', sub: '구독 유저 vs 미구독 유저, +17%p' }, { value: '24.0% vs 17.6%', label: '생성 1~5회 누적 전환율', sub: '구독 유저 vs 미구독 유저' }] },
+          { kind: 'callout', label: '해석', text: '구독 유저는 첫 생성 전환율이 17%p 더 높았지만, 그 이후 단계의 생성 전환율은 오히려 미구독 유저 쪽이 소폭 높게 나타났습니다. 누적 전환율 차이(24.0% vs 17.6%)는 이후 단계가 아니라 첫 진입 장벽에서 갈렸습니다.' },
+          { kind: 'callout', label: '한계', text: '페이월 Total Conversion은 같은 기간 두 그룹의 모수가 달라(1,553명 vs 947명) 통계적 유의성을 확인하지 않았습니다. 최종 결제 전환까지의 인과는 단정하지 않고, 구독 페이지 도달률 개선까지만 결과로 말합니다.' },
+        ],
+        body: ['온보딩 시작부터 구독 페이지까지의 도달률이 68.3%에서 77.4%로 9.1%p 올랐습니다. 페이월 이후 전환도 iteration 쪽이 높게 나타났지만, 이 비교는 유의성을 확인하지 않은 관찰입니다.'],
         images: [
           { src: pixoAbPaywall, alt: 'Amplitude 대시보드: Portraits 페이월 이터레이션 전환 비교 (control 5.02% vs iteration 7.07%)' },
           { src: pixoConversionTrend, alt: '같은 시기 구독 전환율 추이 캡처. 빨간 박스는 작성자가 특정 구간을 강조하기 위해 표시한 것으로, 정확한 변경 시점과 표본 조건은 확인되지 않았습니다.' },
+          { src: pixoFunnelBreakdown, alt: 'Amplitude 대시보드: 온보딩 이후 구독 vs 미구독 유저의 생성 횟수별 전환 비교, 생성 횟수 조정 전후 퍼널' },
         ],
       },
       {
         id: 'next',
         title: '한계와 다음 단계',
-        body: ['두 번째 이미지가 보여주는 일별 전환율 추이는 참고 자료로 남기되, 어떤 변경이 그 흐름을 만들었는지는 확인하지 못해 결과로 단정하지 않습니다.', '표본 크기와 유의성 검정, 코호트별 분해는 후속 과제로 남아 있습니다.'],
+        body: ['최종 결제 전환의 통계적 유의성은 짧은 관찰 기간 안에서 확인하지 못해, 구독 페이지 도달률 개선까지만 결과로 말합니다.', '결과물 품질, 반복 사용 가치, 가격, Trial 조건을 후속 실험 변수로 정리했습니다.'],
       },
     ],
   },
