@@ -115,13 +115,14 @@ export const contents = [
 export type Category = 'growth' | 'creative' | 'crm';
 
 // 회사 단위 타임라인. 최신 순서입니다.
-export type CompanyId = 'worxphere' | 'sesac' | 'pixo' | 'buzzni';
+export type CompanyId = 'worxphere' | 'sesac' | 'pixo' | 'buzzni' | 'personal';
 // mark는 로고 파일을 받기 전까지 쓰는 이니셜 마크입니다. 회사 규모와 인원은 확인된 자료가 없어 적지 않았습니다. [확인 필요]
 export const companies: { id: CompanyId; name: string; mark: string; period: string; role: string; what?: string; site?: string; note?: string }[] = [
   { id: 'worxphere', name: '웍스피어', mark: 'W', period: '2026.10 – 현재', role: '프로젝트 매니저 · 사업개발', what: '운영, 콘텐츠, 캠페인과 CRM, ESG 과제를 다루는 곳입니다. 회사 소개는 확인 후 채웁니다.' },
   { id: 'sesac', name: 'SeSAC 데이터 분석', mark: 'S', period: '2026.07 – 2026.10', role: '교육 과정 수료 · 팀 프로젝트', what: '서울경제진흥원 청년취업사관학교 새싹의 데이터 분석 부트캠프입니다. 420시간 과정을 수료했고, 과정 중 팀 프로젝트로 호텔 검색 행동을 분석했습니다.' },
   { id: 'pixo', name: '픽소 · 베이비스토리', mark: 'P', period: '2026.03 – 2026.07', role: 'Product Manager / Owner', what: '임신과 아기의 성장 기록을 사진으로 꾸며 남기는 글로벌 육아 앱 Baby Story(베이비스토리)를 만드는 회사입니다. 북미 사용자 비중이 높고, AI 아기 사진 서비스로 방향을 바꾸는 시기에 합류했습니다.', site: 'babystoryapp.com' },
   { id: 'buzzni', name: '버즈니 · 모아농장', mark: 'B', period: '2022.09 – 2026.03', role: 'Product Designer → Product Manager', what: '여러 홈쇼핑과 T커머스 채널의 방송과 상품을 한곳에 모아 보여 주는 모바일 홈쇼핑 포털 앱 홈쇼핑모아를 만드는 회사입니다. 모아농장은 그 앱 안에서 작물을 키우면 실제 상품을 받는 리워드형 게임 서비스입니다.', site: 'buzzni.com' },
+  { id: 'personal', name: '개인 프로젝트', mark: '개', period: '개인 작업', role: '직접 기획하고 만든 작업', what: 'GitHub에 올려 둔 개인 작업 중 정리가 끝난 것부터 싣습니다.' },
 ];
 
 export type Section = { id: string; title: string; body: string[] };
@@ -186,6 +187,9 @@ const drafts: Project[] = [
   draft('moa-shopping-live', 'buzzni', 'crm', '쇼핑라이브 참여 퍼널 개선', '알림을 설정하고도 방송에 오지 않는 구간을 보상과 CRM으로 이은 과제.', '2024.09 – 2025.02', '퍼널 분석, 미션과 보상 정책, UX/UI', ['퍼널', 'CRM', '라이브커머스']),
   draft('moa-entry', 'buzzni', 'growth', '초기 진입 화면 개선', '작물 선택과 로그인 단계의 이탈을 리뷰와 안내로 줄인 과제.', '[기간 확인 필요]', '[역할 확인 필요]', ['온보딩', 'VOC']),
   draft('moa-admin-assets', 'buzzni', 'creative', '기획전 어드민과 디자인 자산 표준화', '반복되던 기획전 세팅과 디자인 요청을 컴포넌트, 템플릿, 설정 화면으로 바꾼 과제.', '2025.01 – 2025.02', '요구사항 정의, Figma 자산 표준화', ['디자인 자산', '운영 효율화']),
+  draft('farminfo-landing', 'buzzni', 'growth', '모아농장 제휴 B2B 랜딩페이지', '제휴 문의를 받기 위해 지표, 사례, 진행 절차, FAQ, 문의 순서로 구성한 B2B 랜딩페이지.', '2026.01 · [기간 확인 필요]', '[역할 확인 필요]', ['랜딩페이지', 'B2B']),
+  draft('chat-memory', 'personal', 'growth', 'AI 캐릭터챗 장기기억 프로토타입', '대화를 기억으로 저장해 다음 대화에 불러오는 캐릭터챗 MVP. 장기기억 검색, 반응형 화면, 어드민 화면을 다룬 개인 프로젝트.', '2026.09 · [기간 확인 필요]', '[역할 확인 필요]', ['AI 캐릭터챗', '프로토타입']),
+  draft('weekly-report-habit', 'personal', 'growth', '습관 형성을 돕는 회고 웹앱', '일일·주간 회고를 이어 쓰게 하는 연속 작성 기록, 365일 활동 그리드, 스트릭 보호 장치를 만든 웹앱.', '2026.01 · [기간 확인 필요]', '[역할 확인 필요]', ['리텐션 장치', '스트릭']),
 ];
 
 export const projects: Project[] = [...drafts, ...published];
