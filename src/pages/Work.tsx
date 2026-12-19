@@ -90,7 +90,7 @@ export function Work() {
         </button>
         {companies.map((c) => (
           <button key={c.id} type="button" className="vtab" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>
-            <b><Mark className="co-mark" text={c.mark} logo={companyLogo[c.id]} />{c.name}</b>
+            <b><Mark className={'co-mark' + (c.id === 'sesac' ? ' is-sesac' : '')} text={c.mark} logo={companyLogo[c.id]} />{c.name}</b>
             <span>{projects.filter((p) => p.company === c.id).length}개</span>
           </button>
         ))}
@@ -100,7 +100,7 @@ export function Work() {
         {shown.map((c) => (
           <li className="it-group" key={c.id}>
             <div className="it-label">
-              <Mark className="co-mark co-mark-l" text={c.mark} logo={companyLogo[c.id]} />
+              <Mark className={'co-mark co-mark-l' + (c.id === 'sesac' ? ' is-sesac' : '')} text={c.mark} logo={companyLogo[c.id]} />
               <h3 className="body-strong">{c.name}</h3>
               <p className="caption muted">{c.period}</p>
               <p className="caption muted">{c.role}</p>

@@ -874,3 +874,6 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 @media (max-width: 767px) { .co-mark-l.has-logo { height: 40px; padding: 0 12px; } .co-mark-l.has-logo img { max-height: 22px; max-width: 104px; } }
 .co-mark.has-logo { height: 32px; padding: 0 10px; }
 .co-mark.has-logo img { max-height: 20px; max-width: 84px; }
+
+/* SeSAC has no logo file yet: its initial mark is green */
+.co-mark.is-sesac, .career-mark.is-sesac, .vtab[aria-pressed=true] .co-mark.is-sesac { background: #15803d; color: #fff; }

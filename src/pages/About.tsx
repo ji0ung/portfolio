@@ -112,7 +112,7 @@ export function About() {
               <span className="caption muted">{c.period}</span>
               <div className="stack-sm">
                 <div className="career-head">
-                  <Mark className="career-mark" text={c.mark} logo={orgLogo(c.org)} />
+                  <Mark className={'career-mark' + (c.org.startsWith('SeSAC') ? ' is-sesac' : '')} text={c.mark} logo={orgLogo(c.org)} />
                   <h3 className="h3">{c.org}</h3>
                   {c.site && (
                     <a className="career-site" href={'https://' + c.site} target="_blank" rel="noreferrer">
