@@ -6,7 +6,8 @@ import { ToolTiles } from '../components/ToolTiles';
 import { thumbnailDark } from '../components/ProjectCard';
 import { useEffect, useRef } from 'react';
 import { Button, Icon } from '../components/ui';
-import { about, profile, publishedProjects } from '../data';
+import { about, companies, profile, publishedProjects } from '../data';
+import { companyLogo } from '../logos';
 import { Link } from '../lib/router';
 import { useReveal } from '../lib/motion';
 
@@ -92,21 +93,33 @@ export function About() {
           <Button variant="text" href="#/work" icon="arrowDown">전체 보기</Button>
         </div>
         <div className="feature">
-          {publishedProjects.map((p, i) => (
-            <Link to={'work/' + p.id} className="feature-card glow reveal" style={{ transitionDelay: i * 80 + 'ms' }} key={p.id}>
-              <span className="feature-thumb">
-                <img src={thumbnailDark[p.category]} alt="" width={800} height={600} loading="lazy" />
-              </span>
-              <span className="feature-body">
-                <span className="caption muted">{p.period}</span>
-                <span className="feature-title">{p.title}</span>
-                <span className="body muted">{p.summary}</span>
-              </span>
-              <span className="it-pill">
-                보기 <Icon name="arrowUpRight" size={18} />
-              </span>
-            </Link>
-          ))}
+          {publishedProjects.map((p, i) => {
+            const co = companies.find((c) => c.id === p.company);
+            const logo = companyLogo[p.company];
+            return (
+              <Link to={'work/' + p.id} className="feature-card glow reveal" style={{ transitionDelay: i * 80 + 'ms' }} key={p.id}>
+                <span className="feature-thumb">
+                  <img src={thumbnailDark[p.category]} alt="" width={800} height={600} loading="lazy" />
+                </span>
+                <span className="feature-body">
+                  <span className="feature-co">
+                    {logo ? <img src={logo} alt="" width={18} height={18} loading="lazy" /> : null}
+                    <span className="caption muted">{co?.name ?? p.company}</span>
+                    <span className="caption muted">· {p.period}</span>
+                  </span>
+                  <span className="feature-title">{p.title}</span>
+                  <span className="body muted">{p.summary}</span>
+                  <span className="feature-tags">
+                    <span className="tag" title={p.role}>{p.role.length > 20 ? p.role.slice(0, 20) + '…' : p.role}</span>
+                    {p.team && <span className="tag">{p.team}</span>}
+                  </span>
+                </span>
+                <span className="it-pill">
+                  보기 <Icon name="arrowUpRight" size={18} />
+                </span>
+              </Link>
+            );
+          })}
         </div>
         <p className="caption muted reveal">사례 페이지가 있는 프로젝트입니다. "공개 전 검토" 표시가 있는 사례는 수치와 이름의 공개 여부를 확인하는 중입니다.</p>
       </section>
