@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { thumbnail } from '../components/ProjectCard';
+import { projectThumb } from '../components/ProjectCard';
 import { Icon, SectionHeader } from '../components/ui';
 import { Mark } from '../components/Mark';
 import { companyLogo } from '../logos';
@@ -13,7 +13,7 @@ type View = 'company' | 'project';
 const companyName = (id: CompanyId) => companies.find((c) => c.id === id)?.name ?? '';
 
 function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
-  const img = thumbnail[p.category];
+  const img = p.status === 'published' ? projectThumb(p) : undefined;
   if (p.status === 'published') {
     return (
       <li className="it-card-row">
@@ -41,7 +41,6 @@ function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
           <span className="it-role" title={p.role}>{p.role}</span>
           <span className="it-card-desc">{p.summary}</span>
         </span>
-        {img ? <img className="it-card-img" src={img} alt="" width={960} height={540} loading="lazy" /> : null}
         <span className="it-pill">정리 중</span>
       </div>
     </li>

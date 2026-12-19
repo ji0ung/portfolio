@@ -3,7 +3,7 @@ import { Mark } from '../components/Mark';
 import { orgLogo } from '../logos';
 import { EyeStory } from '../components/EyeStory';
 import { ToolTiles } from '../components/ToolTiles';
-import { thumbnailDark } from '../components/ProjectCard';
+import { projectThumb } from '../components/ProjectCard';
 import { useEffect, useRef } from 'react';
 import { Button, Icon } from '../components/ui';
 import { about, companies, profile, publishedProjects } from '../data';
@@ -99,7 +99,7 @@ export function About() {
             return (
               <Link to={'work/' + p.id} className="feature-card glow reveal" style={{ transitionDelay: i * 80 + 'ms' }} key={p.id}>
                 <span className="feature-thumb">
-                  <img src={thumbnailDark[p.category]} alt="" width={800} height={600} loading="lazy" />
+                  <img src={projectThumb(p, true)} alt="" width={800} height={600} loading="lazy" />
                 </span>
                 <span className="feature-body">
                   <span className="feature-co">
