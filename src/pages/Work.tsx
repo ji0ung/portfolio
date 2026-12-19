@@ -109,7 +109,7 @@ export function Work() {
         <SectionHeader title="프로젝트" detail={projects.length} sub={'프로젝트 중심으로 최신 순서입니다. 본문과 수치가 확인된 사례만 공개합니다.'} />
         <CompanyHighlights />
         <ViewTabs view={view} onView={setView} />
-        <ol className="it-list pop" style={{ maxWidth: 960 }}>
+        <ol className="it-list pop">
           {projects.map((p) => (
             <ProjectRow key={p.id} p={p} showCompany />
           ))}
