@@ -323,6 +323,9 @@ main:focus { outline: none; }
 .it-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); min-height: 168px; padding: var(--space-8); border-radius: 28px; background: linear-gradient(180deg, var(--color-bg-muted), var(--color-border-default)); color: var(--color-text-primary); text-decoration: none; overflow: hidden; box-shadow: 0 20px 40px -28px var(--shadow-color); transition: transform var(--dur-base) var(--ease-enter), box-shadow var(--dur-base) var(--ease-move); }
 .it-card-text { position: relative; z-index: 1; display: grid; gap: var(--space-1); max-width: 440px; }
 .it-card-desc { font-size: 15px; line-height: 24px; color: var(--color-text-secondary); }
+/* 카드에 어떤 회사에서 어떤 역할로 한 일인지: 회사·기간은 it-meta, 역할은 한 줄로 줄여 보여주고 전체 텍스트는 title 속성으로 */
+.it-role { font-size: 13px; line-height: 19px; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.it-role::before { content: '역할 · '; color: var(--color-text-tertiary, var(--color-text-secondary)); }
 .it-card-img { position: absolute; right: 96px; top: 50%; width: 300px; height: auto; transform: translateY(-50%); mix-blend-mode: multiply; opacity: 0.95; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); transition: transform var(--dur-slow) var(--ease-enter); pointer-events: none; display: none; }
 [data-theme='dark'] .it-card-img { mix-blend-mode: normal; opacity: 1; }
 .it-pill { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--space-1); min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-full); background: var(--color-bg-default); color: var(--color-text-secondary); font-size: 16px; font-weight: 500; white-space: nowrap; transition: background var(--dur-base) var(--ease-move), color var(--dur-base) var(--ease-move), transform var(--dur-base) var(--ease-enter); }
@@ -967,13 +970,12 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .htl-logo { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--color-border-default); }
 @media (max-width: 767px) { .htl-logo { width: 18px; height: 18px; } }
 
-/* 목차 연락처: 글자를 줄여 한 줄로 */
-.contents-contact { flex-wrap: nowrap; gap: var(--space-1) var(--space-4); }
-.contents-contact li { min-width: 0; }
-.contents-contact a { font-size: 14px; white-space: nowrap; gap: 6px; }
+/* 목차 연락처: 이메일과 전화번호를 각각 두 줄로 나눠 표시 */
+.contents-contact { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.contents-contact li { min-width: 0; width: 100%; }
+.contents-contact a { font-size: 15px; white-space: nowrap; gap: 6px; }
 .contents-contact a svg { width: 16px; height: 16px; }
-@media (max-width: 480px) { .contents-contact { padding-right: 0; gap: var(--space-1) var(--space-3); } .contents-contact a { font-size: 12.5px; gap: 4px; } .contents-contact a svg { width: 14px; height: 14px; } }
-@media (max-width: 380px) { .contents-contact { flex-wrap: wrap; } }
+@media (max-width: 480px) { .contents-contact a { font-size: 13.5px; gap: 4px; } .contents-contact a svg { width: 14px; height: 14px; } }
 
 /* 첫 화면 카드: 상단 번호 줄과 제목 사이 최소 간격 확보 */
 .deck-hero .card.aurora { padding-top: 84px; }

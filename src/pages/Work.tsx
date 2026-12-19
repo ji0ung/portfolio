@@ -19,8 +19,9 @@ function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
       <li className="it-card-row">
         <Link to={'work/' + p.id} className="it-card">
           <span className="it-card-text">
-            {showCompany ? <span className="it-meta">{companyName(p.company)}</span> : null}
+            {showCompany ? <span className="it-meta">{companyName(p.company)} · {p.period}</span> : <span className="it-meta">{p.period}</span>}
             <span className="it-title">{p.title}</span>
+            <span className="it-role" title={p.role}>{p.role}</span>
             <span className="it-card-desc">{p.summary}</span>
           </span>
           <img className="it-card-img" src={img} alt="" width={960} height={540} loading="lazy" />
@@ -37,6 +38,7 @@ function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
         <span className="it-card-text">
           <span className="it-meta">{(showCompany ? companyName(p.company) + ' · ' : '') + [p.period, ...p.tags].join(' · ')}</span>
           <span className="it-title">{p.title}</span>
+          <span className="it-role" title={p.role}>{p.role}</span>
           <span className="it-card-desc">{p.summary}</span>
         </span>
         {img ? <img className="it-card-img" src={img} alt="" width={960} height={540} loading="lazy" /> : null}
