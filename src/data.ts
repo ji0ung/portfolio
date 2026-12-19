@@ -131,7 +131,16 @@ export type ChartSpec =
   | { kind: 'grouped'; title: string; unit: string; series: string[]; groups: { label: string; values: number[] }[]; band?: { label: string; min: number; max: number }; note?: string; decimals?: number }
   | { kind: 'hbars'; title: string; rows: { label: string; value: number; display: string; detail?: string }[]; max: number; note?: string };
 
-export type Section = { id: string; title: string; body: string[]; images?: { src: string; alt: string }[]; charts?: ChartSpec[] };
+// 사례 본문의 시각 블록입니다. 문서에 있는 내용만 넣습니다.
+export type Block =
+  | { kind: 'stats'; items: { value: string; label: string; sub?: string }[] }
+  | { kind: 'cards'; items: { title: string; text: string; tag?: string }[] }
+  | { kind: 'steps'; items: { title: string; text: string }[] }
+  | { kind: 'flow'; items: string[] }
+  | { kind: 'compare'; before: { title: string; items: string[] }; after: { title: string; items: string[] } }
+  | { kind: 'callout'; label: string; text: string };
+
+export type Section = { id: string; title: string; body: string[]; blocks?: Block[]; images?: { src: string; alt: string }[]; charts?: ChartSpec[] };
 
 export type Project = {
   id: string;
