@@ -35,11 +35,14 @@ export function Chart({ spec }: { spec: ChartSpec }) {
           ))}
         </ul>
       ) : null}
+      {spec.band ? (
+        <p className="caption muted viz-band-label">
+          <span className="viz-band-sw" aria-hidden="true" /> {spec.band.label} {fmt(spec.band.min, d)}~{fmt(spec.band.max, d)}{spec.unit}
+        </p>
+      ) : null}
       <div className="viz-v" role="img" aria-label={`${spec.title}: ` + spec.groups.map((g) => `${g.label} ${g.values.map((v) => fmt(v, d) + spec.unit).join(', ')}`).join(' / ')}>
         {spec.band ? (
-          <span className="viz-band" style={{ bottom: pct(spec.band.min) + '%', height: pct(spec.band.max) - pct(spec.band.min) + '%' }}>
-            <em>{spec.band.label} {fmt(spec.band.min, d)}~{fmt(spec.band.max, d)}{spec.unit}</em>
-          </span>
+          <span className="viz-band" style={{ bottom: pct(spec.band.min) + '%', height: pct(spec.band.max) - pct(spec.band.min) + '%' }} />
         ) : null}
         {spec.groups.map((g) => (
           <div className="viz-g" key={g.label}>

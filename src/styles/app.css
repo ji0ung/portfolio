@@ -684,7 +684,9 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .intro .htl { grid-auto-columns: minmax(150px, 1fr); margin-top: var(--space-6); }
 .intro .htl li { gap: 4px; padding-top: var(--space-8); }
 .intro .htl-years { font-size: 14px; line-height: 20px; }
-.intro .htl-name { font-size: 18px; line-height: 26px; }
+/* 이름 글자를 다른 큰 글씨(h3)보다 줄이고, 한 줄짜리와 두 줄짜리 항목이 섞여도 아래 역할 글이 같은 높이에서 시작하도록 두 줄 높이를 항상 확보 */
+.intro .htl-name { min-height: 42px; }
+.intro .htl-name-text { font-size: 15px; line-height: 21px; }
 .intro .htl-role { font-size: 14px; line-height: 21px; }
 
 /* hovering a contents row opens a same-width photo rectangle below it (hover devices only) */
@@ -784,7 +786,8 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
   .intro .htl { grid-auto-columns: minmax(132px, 1fr); }
   .intro .htl li { padding-top: var(--space-6); }
   .intro .htl-years { font-size: 13px; line-height: 18px; }
-  .intro .htl-name { font-size: 16px; line-height: 24px; }
+  .intro .htl-name { min-height: 38px; }
+  .intro .htl-name-text { font-size: 14px; line-height: 19px; }
   .intro .htl-role { font-size: 13px; line-height: 19px; }
   .tiles { padding: var(--space-3); gap: var(--space-2); border-radius: 24px; }
   .tile-face { min-height: 0; padding: var(--space-4); gap: var(--space-1); border-radius: 18px; }
@@ -901,7 +904,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .viz-cat { position: absolute; left: 0; right: 0; bottom: -28px; text-align: center; font-size: 13px; color: var(--color-text-secondary); }
 .viz-v { margin-bottom: 36px; }
 .viz-band { position: absolute; left: 0; right: 0; background: color-mix(in srgb, var(--gray-400, #9ca3af) 28%, transparent); border-top: 1px dashed var(--color-border-strong); border-bottom: 1px dashed var(--color-border-strong); pointer-events: none; z-index: 0; }
-.viz-band em { position: absolute; right: 4px; top: -20px; font-style: normal; font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
+
 .viz-g { z-index: 1; }
 .viz-h { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .viz-h li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -958,10 +961,11 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .deck-hero .card.aurora p { -webkit-line-clamp: 5; line-clamp: 5; }
 @media (max-width: 767px) { .deck-hero .deck { aspect-ratio: 5 / 7.4; } .deck-hero .card.aurora p { -webkit-line-clamp: 7; line-clamp: 7; } .deck-hero .card.aurora h3 { font-size: clamp(22px, 6.8vw, 28px); } .deck-hero .card.aurora p { font-size: 15px; line-height: 22px; } }
 
-/* 소개 타임라인: 회사 로고 */
-.htl-name { display: flex; align-items: center; gap: 8px; }
-.htl-logo { flex: none; width: 22px; height: 22px; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--color-border-default); }
-@media (max-width: 767px) { .htl-logo { width: 20px; height: 20px; } }
+/* 소개 타임라인: 회사 로고. 이름 줄 수가 항목마다 달라도(한 줄/두 줄) 아래 역할 글이 같은 높이에서 시작하도록 로고는 위쪽에 맞추고 이름 영역은 두 줄 높이를 항상 확보 */
+.htl-name { display: flex; align-items: flex-start; gap: 8px; }
+.htl-name-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.htl-logo { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--color-border-default); }
+@media (max-width: 767px) { .htl-logo { width: 18px; height: 18px; } }
 
 /* 목차 연락처: 글자를 줄여 한 줄로 */
 .contents-contact { flex-wrap: nowrap; gap: var(--space-1) var(--space-4); }
@@ -994,3 +998,6 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .intro-photo-name { font-size: 16px; line-height: 22px; font-weight: 700; }
 .intro-photo-role { font-size: 13px; line-height: 19px; opacity: 0.85; }
 @media (hover: none) { .intro-photo-cap { opacity: 1; transform: none; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6) 65%, rgba(0, 0, 0, 0.75)); } }
+
+.viz-band-label { margin: -4px 0 12px; display: flex; align-items: center; gap: 6px; }
+.viz-band-sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--gray-400, #9ca3af) 45%, transparent); border-top: 1px dashed var(--color-border-strong); border-bottom: 1px dashed var(--color-border-strong); }
