@@ -110,8 +110,8 @@ export function About() {
                   <span className="feature-title">{p.title}</span>
                   <span className="body muted">{p.summary}</span>
                   <span className="feature-tags">
-                    <span className="tag" title={p.role}>{p.role.length > 20 ? p.role.slice(0, 20) + '…' : p.role}</span>
-                    {p.team && <span className="tag">{p.team}</span>}
+                    <span className="tag" title={p.role}>{p.roleScope ?? p.role}</span>
+                    {p.teamSize ? <span className="tag">협업 {p.teamSize}명</span> : null}
                   </span>
                 </span>
                 <span className="it-pill">

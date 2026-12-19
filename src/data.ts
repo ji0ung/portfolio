@@ -161,6 +161,8 @@ export type Project = {
   title: string;
   summary: string;
   role: string;
+  roleScope?: string; // 목록 카드의 태그용 짧은 역할 범위 (쉼표로 나열하지 않고, role을 한 구로 요약)
+  teamSize?: number; // 목록 카드의 태그용 협업 인원수 (team 필드의 합계와 같아야 함)
   team?: string; // 사례 본문의 '한눈에 보기' 팀 구성을 그대로 옮긴 것. 근거가 없으면 비워 둡니다.
   period: string;
   tags: string[];
@@ -181,6 +183,7 @@ const published: Project[] = [
     title: '구독 퍼널 개선 및 AI 기능 운영',
     summary: 'AI 결과물을 충분히 경험하기 전에 페이월에 도달해 생기던 온보딩 이탈을, 흐름 재설계와 생성 정책 조정으로 줄인 과제.',
     role: 'Business PO',
+    roleScope: 'Business PO 단독',
     period: '2026.03 – 2026.07',
     tags: ['퍼널 분석', '코호트', 'A/B 테스트', '페이월', 'AI 기능 운영'],
     metrics: [
@@ -246,6 +249,7 @@ const published: Project[] = [
     title: '호텔 검색 0건 이후 행동 분석',
     summary: '일본 호텔 검색에서 결과가 0건이 된 뒤의 재검색 행동을 분석하고, 실제로 실험할 안내 기능 후보를 정리한 팀 프로젝트.',
     role: '새싹 데이터 분석 2팀 · 담당 역할 [확인 필요]',
+    roleScope: '팀 프로젝트 · 역할 확인 필요',
     team: '새싹 데이터 분석 2팀',
     period: '[기간 확인 필요] · 최종 발표 2026.09.09',
     badge: '새싹 팀 프로젝트',
