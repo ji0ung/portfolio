@@ -202,7 +202,7 @@ const published: Project[] = [
         id: 'overview',
         title: '한눈에 보기',
         blocks: [{ kind: 'stats', items: [{ value: '2026.05 – 06', label: '세부 기간', sub: '픽소 재직 2026.03–07.15 중' }, { value: 'PO → AI Studio DRI', label: '역할', sub: '2026.04.09부터 DRI' }, { value: 'Trial 취소 33명', label: '행동 분석 규모' }] }],
-        body: ['글로벌 육아 기록 앱 Baby Story(베이비스토리)에서 구독 정책과 AI 사진 생성 기능을 운영했습니다. 2026.04.09부터는 AI Studio의 DRI로 기능 우선순위, 온보딩·페이월 경험, 디자인·개발 실행 조율을 맡았습니다. AI 모델 자체의 개발이나 이미지 프롬프트 수정은 팀의 다른 역할이었고, 제 역할이 아니었습니다. Amplitude의 Funnel·Cohort로 온보딩·페이월·구독 퍼널을 분석해 이탈 원인을 정의하고, Product·Engineering 조직과 함께 개발·QA·출시를 조율했습니다.'],
+        body: ['글로벌 육아 기록 앱 Baby Story의 구독 페이지 도달률을 68.3%→77.4%로, 페이월 전환율을 5.02%→7.07%로 끌어올린 과제입니다. AI Studio의 DRI로 온보딩·페이월 퍼널을 분석해 이탈 원인을 정의하고, 흐름 재설계와 생성 정책 조정을 디자인·개발 조직과 조율했습니다. AI 모델 자체의 개발이나 이미지 프롬프트 수정은 제 역할이 아니었습니다.'],
       },
       {
         id: 'problem',
