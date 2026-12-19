@@ -77,6 +77,10 @@ export function About() {
         </div>
         <figure className="intro-photo reveal">
           <img src={profilePhoto} alt={profile.name + ' 프로필 사진'} width={720} height={900} />
+          <figcaption className="intro-photo-cap">
+            <span className="intro-photo-name">{profile.name}</span>
+            <span className="intro-photo-role">{profile.role}</span>
+          </figcaption>
         </figure>
       </section>
 
