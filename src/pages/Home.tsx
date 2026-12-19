@@ -3,11 +3,9 @@ import peekSystem from '../assets/peek-system.webp';
 import peekAbout from '../assets/peek-about.webp';
 import peekWork from '../assets/peek-work.webp';
 import character from '../assets/story/06-character.webp';
-import darkGrowth from '../assets/thumb-dark-growth.webp';
-import darkCreative from '../assets/thumb-dark-creative.webp';
-import darkCrm from '../assets/thumb-dark-crm.webp';
 import { CardDeck, type DeckItem } from '../components/CardDeck';
 import { Button, Icon, SectionHeader } from '../components/ui';
+import { projectThumb } from '../components/ProjectCard';
 import { contents, profile, publishedProjects } from '../data';
 import { useReveal } from '../lib/motion';
 import { installSectionKeys } from '../lib/sectionKeys';
@@ -18,12 +16,12 @@ import { Contact } from './Contact';
 import { System } from './System';
 import { Work } from './Work';
 
-// Pictures for the contents cards: only images that are already part of this site.
+// Pictures for the contents cards: each project's own curated thumbnail (see ProjectCard.projectThumb),
+// so cards show the actual work instead of all projects in the same category sharing one flat illustration.
 // The hero deck shows the project work itself, not the site's other sections (소개/디자인 시스템/연락처) —
 // those already have their own nav links, so they don't need a second place in this card deck.
-const categoryImage = { growth: darkGrowth, creative: darkCreative, crm: darkCrm };
 const deckItems: DeckItem[] = [
-  ...publishedProjects.map((p) => ({ kind: '사례', title: p.title, sub: p.summary, to: 'work/' + p.id, image: categoryImage[p.category] })),
+  ...publishedProjects.map((p) => ({ kind: '사례', title: p.title, sub: p.summary, to: 'work/' + p.id, image: projectThumb(p, true) })),
 ];
 
 const sections: Record<SectionId, () => JSX.Element> = { about: About, work: Work, system: System, contact: Contact };
