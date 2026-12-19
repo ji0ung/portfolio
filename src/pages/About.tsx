@@ -149,13 +149,15 @@ export function About() {
               </div>
             </li>
           ))}
-          <li className="reveal">
-            <span className="caption muted">{about.education.period}</span>
-            <div className="stack-sm">
-              <h3 className="h3">{about.education.school}</h3>
-              <p className="body muted">{about.education.major}</p>
-            </div>
-          </li>
+          {about.educations.map((e) => (
+            <li className="reveal" key={e.school}>
+              <span className="caption muted">{e.period}</span>
+              <div className="stack-sm">
+                <h3 className="h3">{e.school}</h3>
+                {e.major && <p className="body muted">{e.major}</p>}
+              </div>
+            </li>
+          ))}
         </ol>
       </section>
 

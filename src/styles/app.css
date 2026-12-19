@@ -692,17 +692,18 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .intro .htl-name-text { font-size: 15px; line-height: 21px; }
 .intro .htl-role { font-size: 14px; line-height: 21px; }
 
-/* hovering a contents row opens a same-width photo rectangle below it (hover devices only) */
+/* hovering a contents row fades in its photo as a background inside the row itself (not a separate block), with a gradient so it doesn't fight the text (hover devices only) */
 .contents > li { position: relative; }
 .contents-peek { display: none; }
 @media (hover: hover) {
-  .contents-peek { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-enter); }
-  .contents-peek > div { overflow: hidden; min-height: 0; }
-  .contents-peek img { display: block; width: 100%; aspect-ratio: 4 / 1; height: auto; object-fit: cover; object-position: 50% 20%; background: #3a3e48; border-radius: var(--radius-md); margin: 0 0 var(--space-2); opacity: 0; filter: grayscale(1); transition: opacity var(--dur-base) var(--ease-move); }
-  .contents > li:hover .contents-peek, .contents > li:focus-within .contents-peek { grid-template-rows: 1fr; }
-  .contents > li:hover .contents-peek img, .contents > li:focus-within .contents-peek img { opacity: .32; }
+  .contents-row, .contents-contact { position: relative; z-index: 1; }
+  .contents-peek { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: var(--radius-lg); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-move); }
+  .contents-peek > div { position: absolute; inset: 0; }
+  .contents-peek img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; filter: grayscale(1); }
+  .contents-peek::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-bg-default) 0%, var(--color-bg-default) 30%, transparent 78%); }
+  .contents > li:hover .contents-peek, .contents > li:focus-within .contents-peek { opacity: .45; }
 }
-@media (prefers-reduced-motion: reduce) { .contents-peek, .contents-peek img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .contents-peek { transition: none; } }
 
 /* contact row in the contents lists the email and phone directly, instead of a photo (edited in the page) */
 .contents-contact { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin: 0; padding: 0 var(--space-2) var(--space-5) calc(48px + var(--space-4) + var(--space-2)); list-style: none; border-bottom: 1px solid var(--color-border-default); }

@@ -84,7 +84,10 @@ export const about = {
     { period: '2022.09 – 2026.03', org: '버즈니 · 홈쇼핑모아, 모아농장', mark: 'B', site: 'buzzni.com', what: '여러 홈쇼핑과 T커머스 채널의 방송과 상품을 한곳에 모아 보여 주는 모바일 홈쇼핑 포털 앱 홈쇼핑모아를 만드는 회사입니다. 모아농장은 그 앱 안에서 작물을 키우면 실제 상품을 받는 리워드형 게임 서비스입니다.', role: 'Product Designer → Product Manager', shots: [{ src: moaCheckin, alt: '모아농장 특별 출석체크 화면', ratio: '9 / 16' }, { src: moaStamp, alt: '출석 도장판의 보상 목록 화면', ratio: '9 / 16' }, { src: moaLeaf, alt: '낙엽 줍기 안내 팝업', ratio: '9 / 16' }, { src: moaWater, alt: '물 받기 미션 목록 화면', ratio: '3 / 4' }], body: '리워드 서비스 모아농장의 초기 구축부터 성장, 광고 수익화, 제휴, 운영 개선을 경험했습니다.', why: '디자인으로 시작해 화면이 매출과 지표에 미치는 영향을 직접 다루고 싶어 PM으로 전환했습니다. 이후 더 주도적으로 실험하고 글로벌 구독 모델까지 경험하고 싶어 이직을 결정했습니다.' },
     { period: '2020.01 – 2020.07', org: '당근마켓', mark: 'D', role: '인턴', body: '재학 중 콘텐츠 마케팅 실무를 경험했습니다.', why: '인턴 기간을 마치고 복학과 졸업 준비에 집중했습니다.', whyLabel: '이후' },
   ] as { period: string; org: string; mark: string; site?: string; what?: string; role: string; body: string; why: string; whyLabel?: string; badge?: string; photos?: { src: string; alt: string }[]; shots?: { src: string; alt: string; ratio: string }[] }[],
-  education: { period: '2017 – 2022', school: '상명대학교', major: '시각디자인 전공 · 학사' },
+  educations: [
+    { period: '2017 – 2022', school: '상명대학교', major: '시각디자인 전공 · 학사' },
+    { period: '2013 – 2016', school: '둔산여자고등학교', major: '' },
+  ],
   // 직접 쓰는 도구만 적습니다(SDK, API 같은 연동 대상은 제외).
   // use(무엇을 했는지)와 where(어느 프로젝트)는 Notion의 공개용 경력기술서에 적힌 내용만 옮겼습니다. 수치는 넣지 않았습니다.
   // level(숙련도)은 본인 판단이 필요해 비워 두었습니다. '기본' | '실무' | '능숙' 중 하나를 적으면 타일에 표시됩니다.
