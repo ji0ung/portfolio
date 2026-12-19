@@ -188,7 +188,8 @@ export function ShuffleDeck({ count, label, titleOf, renderCard, cardClass, clas
         })}
       </div>
       <p className="deck-live" aria-live="polite">
-        {top + 1} / {count} · {titleOf(top)}
+        {top + 1} / {count}
+        <span className="sr-only"> · {titleOf(top)}</span>
       </p>
       <div className="deck-foot">
         <IconButton icon="arrowLeft" label="이전 카드" onClick={() => shuffle(-1)} />

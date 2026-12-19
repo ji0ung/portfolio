@@ -974,3 +974,6 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 /* 첫 화면 카드: 상단 번호 줄과 제목 사이 최소 간격 확보 */
 .deck-hero .card.aurora { padding-top: 84px; }
 @media (max-width: 400px) { .deck-hero .deck { aspect-ratio: 5 / 8.6; } }
+
+/* 화면에는 숨기고 스크린리더에는 읽히는 텍스트 */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
