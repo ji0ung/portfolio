@@ -17,7 +17,7 @@ export function Contact() {
   ];
   return (
     <section className="section">
-      <SectionHeader title="연락처" sub="지표를 보고 가설을 세운 뒤 화면과 광고 소재로 검증하는 그로스 디자이너 역할에 관심이 있습니다." />
+      <SectionHeader title="연락처" sub="제품의 이탈 구간을 찾아 화면과 소재로 검증하고, 기업 고객의 모집·신청 흐름을 개선하는 과제도 함께 다룰 수 있습니다." />
       <div className="contact-card contact-main">
         <dl className="contact-rows">
           <div>

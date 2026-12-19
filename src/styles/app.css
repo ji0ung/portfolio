@@ -350,13 +350,13 @@ main:focus { outline: none; }
 
 .card.aurora { --c-bg: #0b0c10; --c-fg: #f7f8fa; align-items: center; text-align: center; justify-content: flex-end; gap: var(--space-2); padding-bottom: 28px; }
 .card.aurora::after { content: ''; position: absolute; left: -20%; right: -20%; bottom: -10%; top: auto; width: auto; height: 46%; opacity: 1; filter: blur(28px); background: radial-gradient(60% 70% at 50% 100%, rgba(36, 72, 199, 0.95), transparent 70%), radial-gradient(40% 50% at 15% 100%, rgba(143, 176, 255, 0.6), transparent 70%), radial-gradient(36% 46% at 88% 100%, rgba(95, 136, 245, 0.5), transparent 70%); z-index: 0; }
-.card.aurora > * { z-index: 1; }
+.card.aurora > * { position: relative; z-index: 1; }
 .card.aurora .card-top { position: absolute; left: 28px; right: 28px; top: 28px; align-items: center; }
 .card.aurora .card-num { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: var(--gray-400); }
 .card.aurora .card-kind { border-color: rgba(255, 255, 255, 0.25); color: var(--gray-400); }
 .card.aurora .card-link { justify-content: flex-end; }
-.card.aurora h3 { font-size: 40px; line-height: 48px; font-weight: 500; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9); }
-.card.aurora p { padding: 0; margin-top: 8px; font-size: 16px; opacity: 0.92; -webkit-line-clamp: 2; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(0, 0, 0, 0.85); }
+.card.aurora h3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 40px; line-height: 48px; font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.9), 0 4px 20px rgba(0, 0, 0, 0.85); }
+.card.aurora p { padding: 0; margin-top: 8px; font-size: 16px; opacity: 0.92; -webkit-line-clamp: 2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 5px rgba(0, 0, 0, 0.9), 0 3px 14px rgba(0, 0, 0, 0.8); }
 
 
 /* ---------- about: featured projects as large cards ---------- */
@@ -436,16 +436,17 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 /* ---------- tools: grid of light tiles that light up in the tool's colour ---------- */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: var(--space-4); list-style: none; border-radius: 32px; background: var(--color-bg-subtle); border: 1px solid var(--color-border-default); }
 .tile { --tx: 0; --ty: 0; display: grid; perspective: 700px; border-radius: 22px; outline-offset: 3px; }
-.tile-face { position: relative; display: grid; justify-items: start; align-content: start; gap: var(--space-2); min-height: 168px; padding: var(--space-5); border-radius: 22px; overflow: hidden; background: var(--color-bg-default); box-shadow: inset 0 0 0 1px var(--color-border-default); color: var(--color-text-secondary); transform: rotateX(calc(var(--ty) * -10deg)) rotateY(calc(var(--tx) * 10deg)); transition: transform var(--dur-base) var(--ease-enter), color var(--dur-base) var(--ease-move); }
+.tile-face { position: relative; display: grid; justify-items: start; align-content: start; gap: var(--space-2); min-height: 168px; padding: var(--space-5); border-radius: 22px; overflow: hidden; background: var(--color-bg-default); box-shadow: inset 0 0 0 1px var(--color-border-default); color: var(--c); transform: rotateX(calc(var(--ty) * -10deg)) rotateY(calc(var(--tx) * 10deg)); transition: transform var(--dur-base) var(--ease-enter), color var(--dur-base) var(--ease-move), opacity var(--dur-base) var(--ease-move), filter var(--dur-base) var(--ease-move); }
 .tile-face::before { content: ''; position: absolute; inset: 0; opacity: 0; background: radial-gradient(120% 90% at 50% 0%, var(--c), transparent 72%); transition: opacity var(--dur-slow) var(--ease-move); }
 .tile-mark { position: relative; display: grid; place-items: center; margin-bottom: var(--space-2); transform-origin: 0 50%; transition: transform var(--dur-base) var(--ease-enter), filter var(--dur-base) var(--ease-move); }
 .tile-name { position: relative; display: flex; align-items: center; gap: var(--space-2); font-size: 17px; line-height: 24px; font-weight: 700; color: var(--color-text-primary); }
 .tile-level { padding: 1px 8px; border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); font-size: 12px; line-height: 18px; font-weight: 500; color: var(--color-text-secondary); }
 .tile-use { position: relative; font-size: 14px; line-height: 21px; color: var(--color-text-secondary); }
 .tile-where { display: block; margin-top: 2px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--color-text-primary); }
-.tile:hover .tile-face, .tile:focus-visible .tile-face, .tile:active .tile-face { color: var(--c); }
 .tile:hover .tile-face::before, .tile:focus-visible .tile-face::before, .tile:active .tile-face::before { opacity: 0.22; transition-duration: 120ms; }
 .tile:hover .tile-mark, .tile:focus-visible .tile-mark { transform: translateY(-2px) scale(1.14); filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--c) 45%, transparent)); }
+.tiles:hover .tile:not(:hover):not(:focus-visible) .tile-face, .tiles:focus-within .tile:not(:hover):not(:focus-visible) .tile-face { color: var(--color-text-secondary); filter: grayscale(1); opacity: 0.6; }
+.tiles:hover .tile:not(:hover):not(:focus-visible) .tile-face::before { opacity: 0 !important; }
 .tile:active .tile-face { transform: rotateX(calc(var(--ty) * -10deg)) rotateY(calc(var(--tx) * 10deg)) scale(0.97); transition-duration: var(--dur-fast); }
 .tiles.is-seen .tile-face { animation: tile-auto-face 1.2s var(--ease-move) calc(var(--o, var(--i, 0)) * 240ms + 200ms) 1; }
 .tiles.is-seen .tile-face::before { animation: tile-auto-glow 1.2s var(--ease-move) calc(var(--o, var(--i, 0)) * 240ms + 200ms) 1; }
@@ -645,7 +646,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .card > * { z-index: 1; }
 .card .card-art { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; }
 .card .card-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.9; }
-.card .card-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 8, 11, 0.35) 0%, rgba(7, 8, 11, 0) 28%, rgba(7, 8, 11, 0.72) 56%, rgba(7, 8, 11, 0.96) 100%); }
+.card .card-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 8, 11, 0.35) 0%, rgba(7, 8, 11, 0.18) 28%, rgba(7, 8, 11, 0.78) 56%, rgba(7, 8, 11, 0.95) 100%); }
 .card .card-art img.is-gray { filter: grayscale(1); }
 
 /* the whole block goes dark (cinema) while the thumbnail grows */

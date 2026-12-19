@@ -224,21 +224,23 @@ export function CardDeck({ items, label, autoplay, className }: { items: DeckIte
       renderCard={(i, isTop) => {
         const it = items[i];
         return (
-          <Link to={it.to} className="card-link" draggable={false} tabIndex={isTop ? 0 : -1} aria-label={`${it.title} 보러 가기`}>
+          <>
             {it.image && (
               <div className="card-art" aria-hidden="true">
                 <img className={it.gray ? 'is-gray' : undefined} src={it.image} alt="" draggable={false} />
               </div>
             )}
-            <div className="card-top">
-              <div className="card-num">{String(i + 1).padStart(2, '0')}</div>
-              <div className="card-kind">{it.kind}</div>
-            </div>
-            <div>
-              <h3>{it.title}</h3>
-              <p>{it.sub}</p>
-            </div>
-          </Link>
+            <Link to={it.to} className="card-link" draggable={false} tabIndex={isTop ? 0 : -1} aria-label={`${it.title} 보러 가기`}>
+              <div className="card-top">
+                <div className="card-num">{String(i + 1).padStart(2, '0')}</div>
+                <div className="card-kind">{it.kind}</div>
+              </div>
+              <div>
+                <h3>{it.title}</h3>
+                <p>{it.sub}</p>
+              </div>
+            </Link>
+          </>
         );
       }}
     />

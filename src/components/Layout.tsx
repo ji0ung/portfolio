@@ -27,7 +27,7 @@ function useTheme() {
 }
 
 export function Layout({ active, children }: { active: string; children: ReactNode }) {
-  const [dark, setDark] = useTheme();
+  useTheme();
   const [open, setOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -61,7 +61,6 @@ export function Layout({ active, children }: { active: string; children: ReactNo
           ))}
         </nav>
         <div className="nav-tools">
-          <IconButton icon={dark ? 'sun' : 'moon'} label={dark ? '라이트 테마로 바꾸기' : '다크 테마로 바꾸기'} onClick={() => setDark(!dark)} />
           <IconButton ref={menuBtn} icon={open ? 'close' : 'menu'} label={open ? '메뉴 닫기' : '메뉴 열기'} className="nav-menu-btn" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} />
         </div>
       </header>

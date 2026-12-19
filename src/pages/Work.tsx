@@ -106,7 +106,7 @@ export function Work() {
   if (view === 'project') {
     return (
       <section className="section">
-        <SectionHeader title="프로젝트" detail={projects.length} sub={'프로젝트 중심으로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
+        <SectionHeader title="프로젝트" detail={projects.length} sub={'프로젝트 중심으로 최신 순서입니다. 본문과 수치가 확인된 사례만 공개합니다.'} />
         <CompanyHighlights />
         <ViewTabs view={view} onView={setView} />
         <ol className="it-list pop" style={{ maxWidth: 960 }}>
@@ -121,7 +121,7 @@ export function Work() {
   const count = projects.filter((p) => filter === 'all' || p.company === filter).length;
   return (
     <section className="section">
-      <SectionHeader title="프로젝트" detail={count} sub={'회사별로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
+      <SectionHeader title="프로젝트" detail={count} sub={'회사별로 최신 순서입니다. 본문과 수치가 확인된 사례만 공개합니다.'} />
       <CompanyHighlights />
       <ViewTabs view={view} onView={setView} />
       <div className="vtabs vtabs-co" role="group" aria-label="회사 고르기">

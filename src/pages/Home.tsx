@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import gameUi from '../assets/story/07-moa-game-ui.webp';
 import peekSystem from '../assets/peek-system.webp';
 import peekAbout from '../assets/peek-about.webp';
 import peekWork from '../assets/peek-work.webp';
@@ -24,7 +23,6 @@ import { Work } from './Work';
 // those already have their own nav links, so they don't need a second place in this card deck.
 const categoryImage = { growth: darkGrowth, creative: darkCreative, crm: darkCrm };
 const deckItems: DeckItem[] = [
-  { kind: 'Projects', title: '프로젝트', sub: contents[1].desc, to: 'work', image: gameUi },
   ...publishedProjects.map((p) => ({ kind: '사례', title: p.title, sub: p.summary, to: 'work/' + p.id, image: categoryImage[p.category] })),
 ];
 
