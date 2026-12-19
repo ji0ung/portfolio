@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { TIMING, inputSince, onInput, useReducedMotion } from '../lib/motion';
 import { Link } from '../lib/router';
-import { Icon, IconButton } from './ui';
+import { IconButton } from './ui';
 
 const SLOT = ['translate(0,0) scale(1)', 'translate(0,18px) scale(.93)', 'translate(0,34px) scale(.86)', 'translate(0,46px) scale(.8)'];
 // The card leaves and returns on the same side, along a straight path with only a slight tilt.
@@ -224,7 +224,7 @@ export function CardDeck({ items, label, autoplay, className }: { items: DeckIte
       renderCard={(i, isTop) => {
         const it = items[i];
         return (
-          <>
+          <Link to={it.to} className="card-link" draggable={false} tabIndex={isTop ? 0 : -1} aria-label={`${it.title} 보러 가기`}>
             {it.image && (
               <div className="card-art" aria-hidden="true">
                 <img className={it.gray ? 'is-gray' : undefined} src={it.image} alt="" draggable={false} />
@@ -238,10 +238,7 @@ export function CardDeck({ items, label, autoplay, className }: { items: DeckIte
               <h3>{it.title}</h3>
               <p>{it.sub}</p>
             </div>
-            <Link to={it.to} className="card-go" draggable={false} tabIndex={isTop ? 0 : -1} aria-label={`${it.title} 보러 가기`}>
-              <Icon name="arrowRight" />
-            </Link>
-          </>
+          </Link>
         );
       }}
     />

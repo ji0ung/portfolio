@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
-import profileImg from '../assets/profile.webp';
 import gameUi from '../assets/story/07-moa-game-ui.webp';
-import lightDark from '../assets/story/08-moa-light-dark.webp';
 import peekSystem from '../assets/peek-system.webp';
 import peekAbout from '../assets/peek-about.webp';
 import peekWork from '../assets/peek-work.webp';
@@ -22,13 +20,12 @@ import { System } from './System';
 import { Work } from './Work';
 
 // Pictures for the contents cards: only images that are already part of this site.
+// The hero deck shows the project work itself, not the site's other sections (소개/디자인 시스템/연락처) —
+// those already have their own nav links, so they don't need a second place in this card deck.
 const categoryImage = { growth: darkGrowth, creative: darkCreative, crm: darkCrm };
 const deckItems: DeckItem[] = [
-  { kind: 'About', title: '소개', sub: contents[0].desc, to: 'about', image: profileImg, gray: true },
   { kind: 'Projects', title: '프로젝트', sub: contents[1].desc, to: 'work', image: gameUi },
   ...publishedProjects.map((p) => ({ kind: '사례', title: p.title, sub: p.summary, to: 'work/' + p.id, image: categoryImage[p.category] })),
-  { kind: 'System', title: '디자인 시스템', sub: contents[2].desc, to: 'system', image: lightDark },
-  { kind: 'Contact', title: '연락처', sub: contents[3].desc, to: 'contact', image: character },
 ];
 
 const sections: Record<SectionId, () => JSX.Element> = { about: About, work: Work, system: System, contact: Contact };
