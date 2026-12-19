@@ -948,3 +948,6 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .case-fig { margin: 24px 0 12px; }
 .case-fig a { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
 @media (max-width: 767px) { .bk-compare { grid-template-columns: 1fr; } .bk-stats b { font-size: 22px; } }
+
+/* 모바일: 인물 사진이 섹션 아래 선 위에 붙어 서도록(모바일 .section 하단 여백이 .intro를 덮어쓰던 문제) */
+@media (max-width: 1023px) { .section.intro { padding-bottom: 0; } .intro-photo { margin-bottom: -1px; } }
