@@ -23,6 +23,8 @@ import pixoMilestoneSeason from './assets/career/pixo-drive-milestone-season.web
 import worxshiftEmployeeIntro from './assets/cases/worxshift-employee-intro.webp';
 import worxshiftCourseCards from './assets/cases/worxshift-course-cards.webp';
 import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
+import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
+import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
 import { careerCases } from './cases';
 
 // All portfolio content lives here. Replace the bracketed placeholders with real content.
@@ -180,6 +182,7 @@ export type Project = {
   note?: string; // 지표 아래 출처와 한계 문구
   sections: Section[];
   creatives?: { variant: string; hook: string; body: string; cta: string }[];
+  thumb?: string; // 목록·홈 카드 썸네일로 쓸 이미지. 없으면 첫 section 이미지, 그마저 없으면 카테고리 기본 일러스트.
 };
 
 const published: Project[] = [
@@ -189,6 +192,7 @@ const published: Project[] = [
     company: 'pixo',
     status: 'published',
     category: 'growth',
+    thumb: pixoAiPortraitTheme,
     title: '구독 퍼널 개선 및 AI 기능 운영',
     summary: 'AI 결과물을 충분히 경험하기 전에 페이월에 도달해 생기던 온보딩 이탈을, 흐름 재설계와 생성 정책 조정으로 줄인 과제.',
     role: 'Product Owner → AI Studio DRI',
@@ -260,6 +264,7 @@ const published: Project[] = [
     company: 'sesac',
     status: 'published',
     category: 'growth',
+    thumb: hotelStaytraceEntry,
     title: '호텔 검색 0건 이후 행동 분석',
     summary: '일본 호텔 검색에서 결과가 0건이 된 뒤의 재검색 행동을 분석하고, 실제로 실험할 안내 기능 후보를 정리한 과제.',
     role: '통계 기초·데이터 분석 역량 보강',
@@ -275,7 +280,7 @@ const published: Project[] = [
     ],
     note: '수치는 팀 프로젝트의 비식별 원본 로그(사용자 41명, 검색 세션 43개, 검색 296건) 기준입니다. 표본이 작아 전체 이용자를 대표한다고 말할 수 없습니다.',
     sections: [
-      { id: 'service', title: '한눈에 보기', body: ['StayTrace는 일본 호텔을 찾는 과정에서 검색 의도, 검색 조건, 결과 노출, 상세 조회, 찜, 예약까지의 행동을 이벤트 로그로 기록하는 연구용 웹앱입니다. 실제 예약 사이트와 비슷한 자유 탐색 흐름을 제공합니다.', '사용자는 등록, 검색, 결과 확인과 필터·정렬, 호텔 상세, 리뷰와 찜, 예약 확인 순서로 이동합니다. 호텔은 일본 호텔을 흉내 낸 가상 데이터 180개이고, 실제 결제와 개인정보는 다루지 않습니다.', '모든 행동은 SQLite 이벤트 로그에 저장됩니다. 관리자 화면에서 재검색 횟수, 검색 무결과율, 노출 대비 클릭, 예약 전환 같은 지표와 시간순 행동 경로를 보고 CSV로 내려받을 수 있습니다.', '약 1주간 진행한 새싹 팀 프로젝트였고, 최종 발표는 2026.09.09였습니다.'] },
+      { id: 'service', title: '한눈에 보기', body: ['StayTrace는 일본 호텔을 찾는 과정에서 검색 의도, 검색 조건, 결과 노출, 상세 조회, 찜, 예약까지의 행동을 이벤트 로그로 기록하는 연구용 웹앱입니다. 실제 예약 사이트와 비슷한 자유 탐색 흐름을 제공합니다.', '사용자는 등록, 검색, 결과 확인과 필터·정렬, 호텔 상세, 리뷰와 찜, 예약 확인 순서로 이동합니다. 호텔은 일본 호텔을 흉내 낸 가상 데이터 180개이고, 실제 결제와 개인정보는 다루지 않습니다.', '모든 행동은 SQLite 이벤트 로그에 저장됩니다. 관리자 화면에서 재검색 횟수, 검색 무결과율, 노출 대비 클릭, 예약 전환 같은 지표와 시간순 행동 경로를 보고 CSV로 내려받을 수 있습니다.', '약 1주간 진행한 새싹 팀 프로젝트였고, 최종 발표는 2026.09.09였습니다.'], images: [{ src: hotelStaytraceEntry, alt: 'StayTrace 참여자 등록 화면. 연구 목적의 최소 정보만 수집한다는 안내와 참여 과정 4단계가 보입니다.' }, { src: hotelStaytraceConsole, alt: 'StayTrace 관리자 데이터 콘솔. 사용자·세션·검색·예약·이벤트 수와 대조군·실험군 비교, 8종 데이터 테이블을 CSV로 내려받는 화면입니다.' }] },
       { id: 'problem', title: '문제', charts: [{ kind: 'hbars', title: '0건 이후 행동 · 비식별 원본 로그', max: 100, rows: [{ label: '검색 296건 중 결과 0건', value: 49.7, display: '49.7%', detail: '147건' }, { label: '0건 147건 중 다음 검색으로 이어짐', value: 95.2, display: '95.2%', detail: '140건' }, { label: '0건 후 재검색 140건 중 바로 결과 회복', value: 17.1, display: '17.1%', detail: '24건' }, { label: '0건 후 재검색 140건 중 호텔 상세 진입', value: 10.0, display: '10.0%', detail: '14건' }], note: '사용자 41명, 검색 세션 43개, 검색 296건의 작은 표본입니다. 전체 이용자를 대표한다고 말할 수 없습니다.' }], body: ['일본 여행을 준비하는 한국인의 호텔 검색 296건 가운데 147건, 49.7%가 결과 0건이었습니다.', '이 중 140건, 95.2%는 다시 검색으로 이어졌습니다. 그러나 바로 다음 검색에서 결과가 회복된 경우는 24건, 17.1%였고 호텔 상세 진입은 14건, 10.0%였습니다.', '사용자가 재검색을 포기하는 것이 아니라, 재검색을 계속해도 결과 회복과 상세 탐색까지 이어지지 않는 것이 문제였습니다.'] },
       { id: 'goal', title: '목표', body: ['결과 0건 이후의 행동을 재검색 방법별로 나눠 보고, 어떤 안내를 먼저 실험할지 정합니다.', '효과를 증명하는 것이 아니라 실제 A/B 테스트 후보를 근거와 함께 좁히는 것이 목표였습니다.'] },
       { id: 'constraint', title: '제약', body: ['원본 데이터는 사용자 41명, 검색 세션 43개, 검색 296건으로 작습니다. 전체 이용자를 대표하는지 확인할 수 없습니다.', '1,000명과 10,000명 합성 데이터는 원본의 구조와 행동 패턴을 바탕으로 만든 시뮬레이션입니다. 지표 계산 구조와 실험 구조를 점검하는 데만 쓰고, 효과나 인과관계의 근거로 쓰지 않았습니다.'] },
@@ -289,6 +294,7 @@ const published: Project[] = [
     company: 'worxphere',
     status: 'published',
     category: 'growth',
+    thumb: worxshiftCourseCards,
     title: '기업과 재직자의 다음 행동을 나눈 WorxShift 신청 페이지 개선',
     summary: '중소기업 재직자 대상 AI 직무교육 브랜드 WorxShift의 공개 페이지를, 기업 담당자와 재직자라는 서로 다른 두 방문자의 다음 행동 기준으로 다시 짚어본 과제.',
     role: '정보구조·신청 흐름 검토',

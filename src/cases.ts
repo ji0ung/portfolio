@@ -1,4 +1,6 @@
 import type { Project } from './data';
+import illGrowth from './assets/ill-growth.svg';
+import illCrm from './assets/ill-crm.svg';
 import p03 from './assets/cases/p03.webp';
 import p04 from './assets/cases/p04.webp';
 import p05 from './assets/cases/p05.webp';
@@ -47,6 +49,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
+    thumb: moaDsJondeugiGrowth,
     title: '커머스형 농장 게임의 시장성 검증과 MVP',
     summary: '유입과 방문이 정체된 홈쇼핑 앱에서, 농장 게임이 통할지 가상 페이지로 먼저 확인한 뒤 MVP를 만든 과제.',
     role: '리드 PM과 함께 시장 조사와 반응 검증에 참여',
@@ -74,6 +77,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
+    thumb: illGrowth,
     title: '광고 인벤토리 확장으로 농장 월 직접매출 4.18배',
     summary: '단순 체류형 보상을 30~90초 행동 미션으로 바꾸고, 쇼핑라이브와 점신 같은 새 수익원을 더해 광고주가 살 수 있는 상품을 늘린 과제.',
     role: '문제 정의, 광고 정책·UX 설계, 미션탭 운영 기준 표준화, 신규 수익원 제안, 쇼핑라이브 구축과 개선, 모니터링',
@@ -105,6 +109,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'crm',
+    thumb: illCrm,
     title: '연속 방문 구조로 바꿔 늘린 친구초대 수 +68%',
     summary: '초대한 사람과 초대받은 사람이 함께 출석할수록 보상이 커지도록 바꿔, 초대가 정착으로 이어지게 한 과제.',
     role: '문제 정의, 정책 설계, CRM 시나리오, UX 요구사항, 지표 모니터링 (PM과 PD 겸업)',
@@ -136,6 +141,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
+    thumb: illGrowth,
     title: 'CPA 광고 0→1 가능성 진단과 중단 결정',
     summary: '사용자 행동을 광고주 KPI와 연결한 참여형 광고를 작은 범위로 시험하고, 목표에 못 미친다고 판단해 확대를 멈춘 과제.',
     role: '문제 정의, 광고 수익 목표·KPI 설정, 보상·미션 정책 설계, POC 전략과 확장·중단 판단',
@@ -166,6 +172,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
+    thumb: illGrowth,
     title: '원가 절감을 넘어선 파트너 KPI 기반 광고 구조 설계',
     summary: '협찬을 비용 절감 수단에서 파트너의 판매 목표를 사용자 행동으로 연결하는 구조로 바꾸고, 영업과 운영의 수작업을 줄인 과제.',
     role: '문제 정의, 제휴 사업성 검증, 파트너 KPI·보상 정책 설계, MVP 운영과 확장 판단',
@@ -195,6 +202,7 @@ export const careerCases: Project[] = [
     id: 'worx-instatoon',
     company: 'worxphere',
     status: 'published',
+    thumb: worxEsgCoverSojae1,
     category: 'creative',
     title: '경계선지능청년 ESG 캠페인 소재 개선',
     summary: '타깃 키워드와 구체적인 상황 질문을 앞세운 소재로 바꿔 CTR을 올리고 CPC를 16~19% 낮춘 과제.',
@@ -233,6 +241,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
+    thumb: moaCropShot,
     title: '작물 선택 전 이탈을 줄인 첫 진입 개선',
     summary: '로그인·작물 선택 단계에서 거의 절반이 멈추는 문제를, 리뷰·수확 현황·작물 정보로 신뢰와 방향을 보완해 줄인 과제.',
     role: '가설 수립, 하위 기획, 디자인 진행',

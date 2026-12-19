@@ -17,10 +17,12 @@ export const thumbnail: Record<Project['category'], string> = { growth: thumbGro
 // Dark versions for the featured cards (Figma AI, see ASSETS.md).
 export const thumbnailDark: Record<Project['category'], string> = { growth: thumbDarkGrowth, creative: thumbDarkCreative, crm: thumbDarkCrm };
 
-// A project's own first real image (from its sections), so published cards for the same
-// category don't all show the same generic illustration. Falls back to the category
-// illustration only when the project has no section images yet.
+// A project's own representative image, so published cards for the same category don't all
+// show the same generic illustration. Priority: an explicit p.thumb (curated — small, legible,
+// not a dense internal screenshot) > the first section image (fallback for projects that
+// haven't been given a curated thumb yet) > the category illustration.
 export function projectThumb(p: Project, dark = false): string {
+  if (p.thumb) return p.thumb;
   for (const s of p.sections) {
     if (s.images && s.images[0]) return s.images[0].src;
   }
