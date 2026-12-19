@@ -35,21 +35,19 @@ export function Contact() {
           <Button variant="text" href={'tel:' + profile.phone.replace(/-/g, '')}>전화 걸기</Button>
         </div>
       </div>
-      <div className="contact-card">
-        <h2 className="h3">링크</h2>
-        <ul className="link-list">
-          {links.map((l) => (
-            <li key={l.label}>
-              <span className="body-strong">{l.label}</span>
-              {l.url ? (
+      {links.some((l) => l.url) && (
+        <div className="contact-card">
+          <h2 className="h3">링크</h2>
+          <ul className="link-list">
+            {links.filter((l) => l.url).map((l) => (
+              <li key={l.label}>
+                <span className="body-strong">{l.label}</span>
                 <a href={l.url} target="_blank" rel="noreferrer">{l.url}</a>
-              ) : (
-                <span className="body muted">입력 필요 · <code>src/data.ts</code></span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
