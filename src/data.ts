@@ -267,13 +267,13 @@ const draft = (id: string, company: CompanyId, category: Category, title: string
   id, company, status: 'draft', category, title, summary, period, role, tags, metrics: [], sections: [],
 });
 const drafts: Project[] = [
-  draft('worxphere-crm', 'worxphere', 'crm', 'CRM [과제명 입력 필요]', '[어떤 사용자에게 어떤 메시지를 왜 보냈는지 입력 필요]', '[기간]', '[역할]', ['CRM']),
+  draft('worxphere-crm', 'worxphere', 'crm', 'CRM 캠페인', '어떤 사용자에게 어떤 메시지를 왜 보냈는지는 정리 중입니다.', '정리 중', '정리 중', ['CRM']),
   draft('moa-ad-mission', 'buzzni', 'growth', '광고 미션 시작 전 이탈 개선', '시작 전에 떠나는 사용자를 줄이기 위해 광고 미션의 진입 방식을 다시 설계한 과제.', '2024.09 – 2024.12', '정책, 사용자 흐름, 미션 UX', ['광고 수익화', '미션 UX']),
-  draft('moa-entry', 'buzzni', 'growth', '초기 진입 화면 개선', '작물 선택과 로그인 단계의 이탈을 리뷰와 안내로 줄인 과제.', '[기간 확인 필요]', '[역할 확인 필요]', ['온보딩', 'VOC']),
+  draft('moa-entry', 'buzzni', 'growth', '초기 진입 화면 개선', '작물 선택과 로그인 단계의 이탈을 리뷰와 안내로 줄인 과제.', '정리 중', '정리 중', ['온보딩', 'VOC']),
   draft('moa-admin-assets', 'buzzni', 'creative', '기획전 어드민과 디자인 자산 표준화', '반복되던 기획전 세팅과 디자인 요청을 컴포넌트, 템플릿, 설정 화면으로 바꾼 과제.', '2025.01 – 2025.02', '요구사항 정의, Figma 자산 표준화', ['디자인 자산', '운영 효율화']),
-  draft('farminfo-landing', 'buzzni', 'growth', '모아농장 제휴 B2B 랜딩페이지', '제휴 문의를 받기 위해 지표, 사례, 진행 절차, FAQ, 문의 순서로 구성한 B2B 랜딩페이지.', '2026.01 · [기간 확인 필요]', '[역할 확인 필요]', ['랜딩페이지', 'B2B']),
-  draft('chat-memory', 'personal', 'growth', 'AI 캐릭터챗 장기기억 프로토타입', '대화를 기억으로 저장해 다음 대화에 불러오는 캐릭터챗 MVP. 장기기억 검색, 반응형 화면, 어드민 화면을 다룬 개인 프로젝트.', '2026.09 · [기간 확인 필요]', '[역할 확인 필요]', ['AI 캐릭터챗', '프로토타입']),
-  draft('weekly-report-habit', 'personal', 'growth', '습관 형성을 돕는 회고 웹앱', '일일·주간 회고를 이어 쓰게 하는 연속 작성 기록, 365일 활동 그리드, 스트릭 보호 장치를 만든 웹앱.', '2026.01 · [기간 확인 필요]', '[역할 확인 필요]', ['리텐션 장치', '스트릭']),
+  draft('farminfo-landing', 'buzzni', 'growth', '모아농장 제휴 B2B 랜딩페이지', '제휴 문의를 받기 위해 지표, 사례, 진행 절차, FAQ, 문의 순서로 구성한 B2B 랜딩페이지.', '2026.01', '정리 중', ['랜딩페이지', 'B2B']),
+  draft('chat-memory', 'personal', 'growth', 'AI 캐릭터챗 장기기억 프로토타입', '대화를 기억으로 저장해 다음 대화에 불러오는 캐릭터챗 MVP. 장기기억 검색, 반응형 화면, 어드민 화면을 다룬 개인 프로젝트.', '2026.09', '정리 중', ['AI 캐릭터챗', '프로토타입']),
+  draft('weekly-report-habit', 'personal', 'growth', '습관 형성을 돕는 회고 웹앱', '일일·주간 회고를 이어 쓰게 하는 연속 작성 기록, 365일 활동 그리드, 스트릭 보호 장치를 만든 웹앱.', '2026.01', '정리 중', ['리텐션 장치', '스트릭']),
 ];
 
 // 그로스 디자이너로 먼저 보여 줄 대표 사례입니다. 순서대로 Work 맨 위에 나옵니다.
