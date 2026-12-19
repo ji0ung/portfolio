@@ -63,18 +63,29 @@ export function About() {
               </p>
             ))}
           </div>
-          <ol className="htl" aria-label="지나온 길" ref={pathRef}>
-            {about.path.map((p, k) => (
-              <li key={p.name} style={{ ['--k' as string]: k }}>
-                <span className="htl-years">{p.years}</span>
-                <span className="htl-name">
-                  {orgLogo(p.name) && <img className="htl-logo" src={orgLogo(p.name)} alt="" width={22} height={22} loading="lazy" />}
-                  <span className="htl-name-text">{p.name}</span>
-                </span>
-                <span className="htl-role">{p.role}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="htl-wrap">
+            <button type="button" className="htl-nav htl-nav-prev" aria-label="이전 단계" onClick={() => pathRef.current?.scrollBy({ left: -200, behavior: 'smooth' })}>
+              <Icon name="arrowLeft" size={16} />
+            </button>
+            <ol className="htl" aria-label="지나온 길" ref={pathRef}>
+              {about.path.map((p, k) => {
+                const logo = p.org ? orgLogo(p.org) : undefined;
+                return (
+                  <li key={p.name} style={{ ['--k' as string]: k }}>
+                    <span className="htl-years">{p.years}</span>
+                    <span className="htl-name">
+                      {logo && <img className="htl-logo" src={logo} alt="" width={22} height={22} loading="lazy" />}
+                      <span className="htl-name-text">{p.name}</span>
+                    </span>
+                    <span className="htl-role">{p.role}</span>
+                  </li>
+                );
+              })}
+            </ol>
+            <button type="button" className="htl-nav htl-nav-next" aria-label="다음 단계" onClick={() => pathRef.current?.scrollBy({ left: 200, behavior: 'smooth' })}>
+              <Icon name="arrowUpRight" size={16} />
+            </button>
+          </div>
         </div>
         <figure className="intro-photo reveal">
           <img src={profilePhoto} alt={profile.name + ' 프로필 사진'} width={720} height={900} />

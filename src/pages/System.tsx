@@ -5,6 +5,7 @@ import { Button, Chip, Icon, IconButton, MetricCard, Tabs, Tag, iconNames, useTo
 import { TIMING } from '../lib/motion';
 
 const tabs = [
+  { id: 'brand', label: '브랜드' },
   { id: 'principles', label: '원칙' },
   { id: 'tokens', label: '토큰' },
   { id: 'components', label: '컴포넌트' },
@@ -47,8 +48,14 @@ const research = [
   { sys: '토스 TDS', url: '', took: '사용하지 않음', made: '공개된 사용 조건이 앱인토스 서비스 범위로 한정되어 있어, 에셋과 스타일을 가져오지 않았습니다.' },
 ];
 
+const brandCategories: { k: 'growth' | 'creative' | 'crm'; label: string; meaning: string }[] = [
+  { k: 'growth', label: '그로스', meaning: '지표를 움직인 실험·퍼널·수익화 과제' },
+  { k: 'creative', label: '크리에이티브', meaning: '소재·카피·비주얼을 직접 만든 과제' },
+  { k: 'crm', label: 'CRM', meaning: '리텐션·메시지 정책으로 재방문을 설계한 과제' },
+];
+
 export function System() {
-  const [tab, setTab] = useState('principles');
+  const [tab, setTab] = useState('brand');
   const [chip, setChip] = useState([true, false, false]);
   const [deckKey, setDeckKey] = useState(0);
   const toast = useToast();
@@ -69,6 +76,42 @@ export function System() {
       <Tabs tabs={tabs} value={tab} onChange={setTab} label="디자인 시스템 영역" />
 
       <div role="tabpanel" id={'panel-' + tab} aria-labelledby={'tab-' + tab} tabIndex={0} className="panel pop" key={tab}>
+        {tab === 'brand' && (
+          <div className="stack-lg">
+            <div>
+              <h2 className="h2">워드마크</h2>
+              <p className="body muted measure">로고 대신 "{'{연도} Portfolio'}" 텍스트를 Pretendard SemiBold로 씁니다. 그림 기호나 이니셜 마크는 만들지 않았습니다 — 매 사례의 결과와 글이 알아보는 기준이라고 봤기 때문입니다.</p>
+              <div className="demo">
+                <span className="h3" style={{ fontWeight: 600 }}>2026 Portfolio</span>
+              </div>
+            </div>
+            <div>
+              <h2 className="h2">색 정체성</h2>
+              <p className="body muted measure">강조색 한 가지(color-accent-default)만 브랜드 색으로 쓰고, 나머지는 전부 역할 토큰입니다. 그 아래, 프로젝트 카테고리 세 가지를 구분하는 색은 따로 둡니다.</p>
+              <div className="row wrap">
+                {brandCategories.map((c) => (
+                  <figure key={c.k} className="ill-cell" style={{ minWidth: 160 }}>
+                    <img src={illustration[c.k]} alt="" width={160} height={90} />
+                    <figcaption className="caption muted">{c.label} · {c.meaning}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h2 className="h2">사진·화면 톤</h2>
+              <ul className="rules body">
+                <li>실제 제품·화면 스크린샷을 가장 우선합니다. 발표 자료 슬라이드를 그대로 쓰는 것은 최후 수단이며, 같은 내용이 지표 카드·표로 이미 정리돼 있으면 슬라이드는 덧붙이지 않습니다.</li>
+                <li>프로젝트 목록·대표 카드의 썸네일은 그 과제를 가장 잘 보여주는 한 장면을 직접 고릅니다(작업 화면 캡처 전체가 아니라). 실제 화면이 없는 과제는 3D 일러스트로 대체하고, 임의로 아무 캡처나 쓰지 않습니다.</li>
+                <li>사람 얼굴·아이디·사내 수치처럼 식별 가능한 정보는 공개 전 반드시 비식별 처리하거나 자른 뒤 올립니다.</li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="h2">말투</h2>
+              <p className="body muted measure">확인 안 된 수치는 "확인하지 못했습니다"라고 그대로 적고, 효과를 과장하는 대신 비교 조건의 한계를 먼저 밝힙니다. 이 정직함이 이 포트폴리오의 브랜드입니다.</p>
+            </div>
+          </div>
+        )}
+
         {tab === 'principles' && (
           <ol className="principles">
             {principles.map((p, i) => (
