@@ -65,7 +65,7 @@ function ViewTabs({ view, onView }: { view: View; onView: (v: View) => void }) {
 // 회사별로 근거가 가장 뚜렷한 수치 하나씩. 사례 본문에 이미 있는 지표와 한계 설명을 그대로 가져다 씁니다.
 const companyHighlights: { id: CompanyId; caseId: string; metric: string; label: string }[] = [
   { id: 'buzzni', caseId: 'moa-ad-inventory', metric: '4.18배', label: '농장 전체 직접매출 · 2,683만 → 1억 1,204만 원' },
-  { id: 'worxphere', caseId: 'worx-instatoon', metric: '2.81%', label: '소재 교체 직후 일별 CTR (12/16 기준)' },
+  { id: 'worxphere', caseId: 'worx-instatoon', metric: '+0.96%p', label: 'CTR 상승 폭 · 1주차 1.85% → 교체 직후 2.81%' },
   { id: 'sesac', caseId: 'hotel-zero-results', metric: '49.7%', label: '호텔 검색 중 결과 0건 비율 · 147/296건' },
 ];
 

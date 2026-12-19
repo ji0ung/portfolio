@@ -262,7 +262,7 @@ function EyeStoryDesktop() {
                 <button type="button" className="eye-step" aria-label="다음 장" disabled={idx === n - 1} onClick={() => go(idx + 1)}><Icon name="arrowRight" size={18} /></button>
                 {!reduced.current && (
                   <button type="button" className="eye-auto" aria-pressed={!auto} onClick={() => setAuto(!auto)}>
-                    {auto ? '자동 넘김 멈추기' : '자동 넘김 켜기'}
+                    {auto ? '스킵' : '자동 넘김 켜기'}
                   </button>
                 )}
                 <p className="eye-count" aria-hidden="true">{String(idx + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</p>

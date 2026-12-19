@@ -668,7 +668,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .career-photos { width: 100%; min-width: 0; box-sizing: border-box; }
 .timeline .stack-sm { grid-template-columns: minmax(0, 1fr); }
 
-.career-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); align-items: start; width: 100%; min-width: 0; max-width: 960px; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.career-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-1); align-items: start; width: 100%; min-width: 0; max-width: 960px; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 .career-shots li { position: relative; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); background: var(--color-bg-muted); }
 .career-shots img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
 @media (max-width: 639px) { .career-shots { grid-template-columns: 1fr 1fr; } }
