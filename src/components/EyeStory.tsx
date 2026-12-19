@@ -9,6 +9,8 @@ import character from '../assets/story/06-character.webp';
 import gameUi from '../assets/story/07-moa-game-ui.webp';
 import lightDark from '../assets/story/08-moa-light-dark.webp';
 import ai from '../assets/thumb-dark-creative.webp';
+import pixoLogo from '../assets/story/09-pixo.webp';
+import worxAds from '../assets/career/worx-ads.webp';
 import { Icon } from './ui';
 
 // The person's own work, one or more images per chapter.
@@ -22,6 +24,8 @@ const SHOT: Record<string, { src: string; alt: string }> = {
   entry: { src: entry, alt: '모아농장 첫 진입 화면의 개선 전과 개선 후 비교' },
   crop: { src: crop, alt: '모아농장 작물 선택 화면의 개선 전과 개선 후, 바꾼 점 세 가지' },
   ai: { src: ai, alt: '이 포트폴리오의 썸네일로 쓴, AI로 만든 유리 카드 3D 이미지' },
+  pixo: { src: pixoLogo, alt: '픽소 로고' },
+  worx: { src: worxAds, alt: '교육장에서 진행된 광고 운영 발표 세션' },
 };
 
 const NAV = 64;
