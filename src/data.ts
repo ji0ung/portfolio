@@ -116,6 +116,7 @@ export const about = {
     { name: 'Notion', logo: 'notion', icon: 'copy', level: '', use: '기획전 공동 템플릿으로 정보 재확인 제거', where: '모아농장 기획전' },
     { name: 'Slack', logo: '', icon: 'mail', level: '', use: '답변 추천 슬랙봇 기획', where: '모아농장 VOC 개선' },
     { name: 'Claude Code', logo: 'claude', icon: 'bulb', level: '', use: '디자인 시스템과 사이트 제작', where: '이 포트폴리오' },
+    { name: 'Codex', logo: '', icon: 'bulb', level: '', use: '', where: '' },
     { name: 'Google AdMob', logo: 'admob', icon: 'loop', level: '', use: '광고 SDK 연동과 eCPM·소진 모니터링', where: '모아농장 광고 수익화' },
     { name: 'Google Sheets', logo: 'sheets', icon: 'copy', level: '', use: 'KPI 수치 원장 대조와 검증표 작성', where: '모아농장 KPI 검증' },
     { name: 'GitHub', logo: 'github', icon: 'copy', level: '', use: '포트폴리오 코드 저장소 관리', where: '이 포트폴리오' },
