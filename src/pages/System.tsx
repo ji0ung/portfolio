@@ -172,7 +172,7 @@ export function System() {
                 {['그로스 실험', '광고 소재', 'CRM'].map((l, i) => (
                   <Chip key={l} selected={chip[i]} onClick={() => setChip(chip.map((v, j) => (j === i ? !v : v)))}>{l}</Chip>
                 ))}
-                <Tag>콘셉트 프로젝트</Tag>
+                <Tag>팀 프로젝트</Tag>
                 <Tag>A/B 테스트</Tag>
               </div>
             </div>

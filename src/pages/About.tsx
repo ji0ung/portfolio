@@ -91,7 +91,7 @@ export function About() {
                 <img src={thumbnailDark[p.category]} alt="" width={800} height={600} loading="lazy" />
               </span>
               <span className="feature-body">
-                <span className="caption muted">{p.company === 'concept' ? '콘셉트 프로젝트' : p.period}</span>
+                <span className="caption muted">{p.period}</span>
                 <span className="feature-title">{p.title}</span>
                 <span className="body muted">{p.summary}</span>
               </span>
@@ -101,7 +101,7 @@ export function About() {
             </Link>
           ))}
         </div>
-        <p className="caption muted reveal">지금은 사례 페이지가 있는 콘셉트 프로젝트 세 개입니다. 실제 회사 과제는 정리가 끝나면 이 자리에 올립니다.</p>
+        <p className="caption muted reveal">지금은 사례 페이지가 있는 프로젝트 하나입니다. 실제 회사 과제는 확인이 끝나는 대로 이 자리에 올립니다.</p>
       </section>
 
       <section className="section">

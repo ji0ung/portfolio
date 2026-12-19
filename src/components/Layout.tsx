@@ -81,7 +81,7 @@ export function Layout({ active, children }: { active: string; children: ReactNo
         <span>
           {profile.name} · {profile.role}
         </span>
-        <span>콘셉트 프로젝트로 구성한 포트폴리오입니다. 실제 회사나 성과 수치를 담고 있지 않습니다.</span>
+        <span>"정리 중" 표시가 있는 사례는 제목과 요약만 공개하며, 확인된 수치만 싣습니다.</span>
       </footer>
     </>
   );

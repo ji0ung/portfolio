@@ -40,15 +40,15 @@ export function CaseStudy({ id }: { id: string }) {
     el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     el.focus({ preventScroll: true });
   };
-  const idx = projects.indexOf(project);
-  const next = projects[(idx + 1) % projects.length];
+  const pool = projects.filter((p) => p.status === 'published');
+  const next = pool.length > 1 ? pool[(pool.indexOf(project) + 1) % pool.length] : null;
 
   return (
     <div ref={ref}>
       <section className="section page-top case-head">
         <div className="row wrap">
           <Tag>{categoryLabel[project.category]}</Tag>
-          <Tag>콘셉트 프로젝트</Tag>
+          {project.badge ? <Tag>{project.badge}</Tag> : null}
           {project.tags.map((t) => (
             <Tag key={t}>{t}</Tag>
           ))}
@@ -60,10 +60,10 @@ export function CaseStudy({ id }: { id: string }) {
         </p>
         <div className="metrics">
           {project.metrics.map((m) => (
-            <MetricCard key={m.label} label={m.label} />
+            <MetricCard key={m.label} label={m.label} value={m.value} />
           ))}
         </div>
-        <p className="caption muted">지표 값은 실제 사례로 바꿀 때 입력합니다. 임의의 수치를 넣지 않았습니다.</p>
+        <p className="caption muted">{project.note ?? '지표 값은 확인된 자료로 채웁니다. 임의의 수치를 넣지 않았습니다.'}</p>
       </section>
 
       <div className="case-body">
@@ -87,10 +87,18 @@ export function CaseStudy({ id }: { id: string }) {
             </section>
           ))}
           <div className="next-case reveal">
-            <span className="caption muted">다음 프로젝트</span>
-            <Button variant="secondary" href={'#/work/' + next.id} icon="arrowRight">
-              {next.title}
-            </Button>
+            {next ? (
+              <>
+                <span className="caption muted">다음 프로젝트</span>
+                <Button variant="secondary" href={'#/work/' + next.id} icon="arrowRight">
+                  {next.title}
+                </Button>
+              </>
+            ) : (
+              <Button variant="secondary" href="#/work" icon="arrowLeft">
+                프로젝트 목록으로
+              </Button>
+            )}
           </div>
         </article>
       </div>
