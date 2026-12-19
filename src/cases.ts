@@ -36,7 +36,7 @@ export const careerCases: Project[] = [
     title: '커머스형 농장 게임의 시장성 검증과 MVP',
     summary: '유입과 방문이 정체된 홈쇼핑 앱에서, 농장 게임이 통할지 가상 페이지로 먼저 확인한 뒤 MVP를 만든 과제.',
     role: '리드 PM과 함께 시장 조사와 반응 검증에 참여 · 구체 담당 [확인 필요]',
-    period: '약 2개월 · [연월 확인 필요]',
+    period: '2023.05 – 2023.07',
     badge: '공개 전 검토',
     tags: ['MVP', '시장 조사', 'PMF 탐색'],
     metrics: [
