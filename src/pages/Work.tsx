@@ -3,7 +3,7 @@ import { thumbnail } from '../components/ProjectCard';
 import { Icon, SectionHeader } from '../components/ui';
 import { Mark } from '../components/Mark';
 import { companyLogo } from '../logos';
-import { companies, projects, type CompanyId, type Project } from '../data';
+import { companies, featuredIds, projects, type CompanyId, type Project } from '../data';
 import { Link } from '../lib/router';
 
 // Projects as an itinerary-style timeline. Two views: grouped by company (default) or one list of projects.
@@ -61,6 +61,21 @@ function ViewTabs({ view, onView }: { view: View; onView: (v: View) => void }) {
   );
 }
 
+function Featured() {
+  const items = featuredIds.map((id) => projects.find((p) => p.id === id)).filter((p): p is Project => !!p);
+  return (
+    <div className="featured">
+      <h2 className="h2">대표 사례</h2>
+      <p className="caption muted">화면과 소재를 직접 설계하고 지표로 확인한 사례입니다.</p>
+      <ol className="it-list" style={{ maxWidth: 960 }}>
+        {items.map((p) => (
+          <ProjectRow key={p.id} p={p} showCompany />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function Work() {
   const [view, setView] = useState<View>('company');
   const [filter, setFilter] = useState<CompanyId | 'all'>('all');
@@ -68,6 +83,7 @@ export function Work() {
     return (
       <section className="section">
         <SectionHeader title="프로젝트" detail={projects.length} sub={'프로젝트 중심으로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
+        <Featured />
         <ViewTabs view={view} onView={setView} />
         <ol className="it-list pop" style={{ maxWidth: 960 }}>
           {projects.map((p) => (
@@ -82,6 +98,7 @@ export function Work() {
   return (
     <section className="section">
       <SectionHeader title="프로젝트" detail={count} sub={'회사별로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
+      <Featured />
       <ViewTabs view={view} onView={setView} />
       <div className="vtabs vtabs-co" role="group" aria-label="회사 고르기">
         <button type="button" className="vtab" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>

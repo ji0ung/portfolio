@@ -17,7 +17,7 @@ export function Contact() {
   ];
   return (
     <section className="section">
-      <SectionHeader title="연락처" sub="그로스 실험 설계, 광고 소재 제작, 두 가지를 함께 맡는 역할에 관심이 있습니다." />
+      <SectionHeader title="연락처" sub="지표를 보고 가설을 세운 뒤 화면과 광고 소재로 검증하는 그로스 디자이너 역할에 관심이 있습니다." />
       <div className="contact-card contact-main">
         <dl className="contact-rows">
           <div>

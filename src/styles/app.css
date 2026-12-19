@@ -882,3 +882,4 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .case-fig { margin: 20px 0 8px; }
 .case-fig a { display: block; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; overflow: hidden; background: #fff; }
 .case-fig img { display: block; width: 100%; height: auto; }
+.featured { margin: 8px 0 40px; display: grid; gap: 8px; }

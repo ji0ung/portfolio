@@ -16,10 +16,10 @@ import { careerCases } from './cases';
 
 export const profile = {
   name: '손지영',
-  role: '그로스 마케터 + 디자이너',
+  role: '그로스 디자이너',
   headline: '실험으로 묻고,\n디자인으로 답합니다',
   intro:
-    '지표를 움직이는 가설을 세우고, 그 가설을 검증할 화면과 광고 소재를 직접 만듭니다. 숫자와 시각물을 한 사람이 다루기 때문에 실험 한 바퀴가 짧습니다.',
+    '지표를 움직이는 가설을 세우고, 그 가설을 검증할 화면과 광고 소재를 직접 디자인합니다. 데이터를 읽고, 설계하고, 만들어 검증하기까지 한 사람이 다루기 때문에 실험 한 바퀴가 짧습니다.',
   year: '2026',
   // Leave empty until you have real links. Empty values render as "입력 필요" instead of a dead link.
   // 이메일과 전화번호는 Notion의 '손지영 이력서 및 경력기술서'(2025-10)에서 옮겼습니다. 바뀌었다면 여기만 고치면 됩니다.
@@ -183,7 +183,6 @@ const draft = (id: string, company: CompanyId, category: Category, title: string
 });
 const drafts: Project[] = [
   draft('worxphere-crm', 'worxphere', 'crm', 'CRM [과제명 입력 필요]', '[어떤 사용자에게 어떤 메시지를 왜 보냈는지 입력 필요]', '[기간]', '[역할]', ['CRM']),
-  draft('worxphere-esg', 'worxphere', 'creative', '정체된 인스타툰 소재, 타깃 키워드로 다시 설계', '일주일 동안 반응이 움직이지 않던 추상적인 소재를, 타깃 키워드와 구체적인 상황 질문을 앞세운 소재로 바꾼 과제. 교체 직후 반응 변화를 관찰했고, 원인을 단정하지는 않습니다.', '2026.12 · [기간 확인 필요]', '인스타툰 소재 기획·제작', ['인스타툰', '소재 개선', '메타 광고']),
   draft('pixo-behavior', 'pixo', 'growth', '사용자 행동 데이터 기반 제품 개선', '퍼널과 코호트 분석으로 이탈 구간을 찾고 개선 우선순위를 정한 과제.', '2026.03 – 2026.06', 'Product Owner', ['퍼널', '코호트', 'A/B 테스트']),
   draft('moa-ad-mission', 'buzzni', 'growth', '광고 미션 시작 전 이탈 개선', '시작 전에 떠나는 사용자를 줄이기 위해 광고 미션의 진입 방식을 다시 설계한 과제.', '2024.09 – 2024.12', '정책, 사용자 흐름, 미션 UX', ['광고 수익화', '미션 UX']),
   draft('moa-entry', 'buzzni', 'growth', '초기 진입 화면 개선', '작물 선택과 로그인 단계의 이탈을 리뷰와 안내로 줄인 과제.', '[기간 확인 필요]', '[역할 확인 필요]', ['온보딩', 'VOC']),
@@ -193,6 +192,8 @@ const drafts: Project[] = [
   draft('weekly-report-habit', 'personal', 'growth', '습관 형성을 돕는 회고 웹앱', '일일·주간 회고를 이어 쓰게 하는 연속 작성 기록, 365일 활동 그리드, 스트릭 보호 장치를 만든 웹앱.', '2026.01 · [기간 확인 필요]', '[역할 확인 필요]', ['리텐션 장치', '스트릭']),
 ];
 
+// 그로스 디자이너로 먼저 보여 줄 대표 사례입니다. 순서대로 Work 맨 위에 나옵니다.
+export const featuredIds = ['moa-friend-invite', 'worx-instatoon', 'moa-ad-inventory'];
 export const projects: Project[] = [...drafts, ...published];
 export const publishedProjects = published;
 
