@@ -698,9 +698,9 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 @media (hover: hover) {
   .contents-peek { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-enter); }
   .contents-peek > div { overflow: hidden; min-height: 0; }
-  .contents-peek img { display: block; width: 100%; aspect-ratio: 4 / 1; height: auto; object-fit: cover; object-position: 50% 20%; background: #3a3e48; border-radius: var(--radius-md); margin: 0 0 var(--space-2); opacity: 0; transition: opacity var(--dur-base) var(--ease-move); }
+  .contents-peek img { display: block; width: 100%; aspect-ratio: 4 / 1; height: auto; object-fit: cover; object-position: 50% 20%; background: #3a3e48; border-radius: var(--radius-md); margin: 0 0 var(--space-2); opacity: 0; filter: grayscale(1); transition: opacity var(--dur-base) var(--ease-move); }
   .contents > li:hover .contents-peek, .contents > li:focus-within .contents-peek { grid-template-rows: 1fr; }
-  .contents > li:hover .contents-peek img, .contents > li:focus-within .contents-peek img { opacity: 1; }
+  .contents > li:hover .contents-peek img, .contents > li:focus-within .contents-peek img { opacity: .32; }
 }
 @media (prefers-reduced-motion: reduce) { .contents-peek, .contents-peek img { transition: none; } }
 
