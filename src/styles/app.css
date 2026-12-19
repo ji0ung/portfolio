@@ -350,7 +350,7 @@ main:focus { outline: none; }
 
 .card.aurora { --c-bg: #0b0c10; --c-fg: #f7f8fa; align-items: center; text-align: center; justify-content: flex-end; gap: var(--space-2); padding-bottom: 28px; }
 .card.aurora::after { content: ''; position: absolute; left: -20%; right: -20%; bottom: -10%; top: auto; width: auto; height: 46%; opacity: 1; filter: blur(28px); background: radial-gradient(60% 70% at 50% 100%, rgba(36, 72, 199, 0.95), transparent 70%), radial-gradient(40% 50% at 15% 100%, rgba(143, 176, 255, 0.6), transparent 70%), radial-gradient(36% 46% at 88% 100%, rgba(95, 136, 245, 0.5), transparent 70%); z-index: 0; }
-.card.aurora > * { position: relative; z-index: 1; }
+.card.aurora > * { z-index: 1; }
 .card.aurora .card-top { position: absolute; left: 28px; right: 28px; top: 28px; align-items: center; }
 .card.aurora .card-num { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: var(--gray-400); }
 .card.aurora .card-kind { border-color: rgba(255, 255, 255, 0.25); color: var(--gray-400); }
@@ -651,10 +651,6 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .eye-pin::before { content: ''; position: absolute; inset: 0; z-index: 0; background: #07080b; opacity: var(--g, 0); pointer-events: none; }
 .eye-pin .eye-stage { z-index: 1; }
 .eye-heading, .eye-sub { transition: color var(--dur-base) var(--ease-enter); }
-
-/* thumbnails: gray backdrop, picture centered and uncropped (edited on the page) */
-.card .card-art { background: #3a3e48; display: grid; place-items: center; }
-.card .card-art img { object-fit: contain; object-position: 50% 50%; opacity: 1; }
 
 .career-why { max-width: 720px; font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
 .career-why span { margin-right: var(--space-2); font-weight: 600; color: var(--color-text-primary); }
