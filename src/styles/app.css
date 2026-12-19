@@ -859,3 +859,18 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .it-title { word-break: keep-all; overflow-wrap: anywhere; }
 .vtab b { overflow-wrap: normal; word-break: keep-all; }
 @media (min-width: 768px) and (max-width: 1023px) { .vtabs-co { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* company logos in the former placeholder marks */
+.co-mark.has-logo, .career-mark.has-logo { background: #fff; border: 1px solid var(--color-border-default); color: inherit; }
+.has-logo img { display: block; width: auto; height: auto; object-fit: contain; }
+.co-mark.has-logo { width: auto; height: 28px; padding: 0 8px; }
+.co-mark.has-logo img { max-height: 16px; max-width: 72px; }
+.vtab b .co-mark.has-logo { display: flex; width: fit-content; margin: 0 0 8px; }
+.vtab[aria-pressed=true] .co-mark.has-logo { background: #fff; }
+.co-mark-l.has-logo { width: fit-content; height: 48px; padding: 0 14px; }
+.co-mark-l.has-logo img { max-height: 26px; max-width: 120px; }
+.career-mark.has-logo { width: auto; min-width: 40px; height: 40px; padding: 0 8px; }
+.career-mark.has-logo img { max-height: 22px; max-width: 76px; }
+@media (max-width: 767px) { .co-mark-l.has-logo { height: 40px; padding: 0 12px; } .co-mark-l.has-logo img { max-height: 22px; max-width: 104px; } }
+.co-mark.has-logo { height: 32px; padding: 0 10px; }
+.co-mark.has-logo img { max-height: 20px; max-width: 84px; }

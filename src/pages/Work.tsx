@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { thumbnail } from '../components/ProjectCard';
 import { Icon, SectionHeader } from '../components/ui';
+import { Mark } from '../components/Mark';
+import { companyLogo } from '../logos';
 import { companies, projects, type CompanyId, type Project } from '../data';
 import { Link } from '../lib/router';
 
@@ -88,7 +90,7 @@ export function Work() {
         </button>
         {companies.map((c) => (
           <button key={c.id} type="button" className="vtab" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>
-            <b><span className="co-mark" aria-hidden="true">{c.mark}</span>{c.name}</b>
+            <b><Mark className="co-mark" text={c.mark} logo={companyLogo[c.id]} />{c.name}</b>
             <span>{projects.filter((p) => p.company === c.id).length}개</span>
           </button>
         ))}
@@ -98,7 +100,7 @@ export function Work() {
         {shown.map((c) => (
           <li className="it-group" key={c.id}>
             <div className="it-label">
-              <span className="co-mark co-mark-l" aria-hidden="true">{c.mark}</span>
+              <Mark className="co-mark co-mark-l" text={c.mark} logo={companyLogo[c.id]} />
               <h3 className="body-strong">{c.name}</h3>
               <p className="caption muted">{c.period}</p>
               <p className="caption muted">{c.role}</p>

@@ -1,4 +1,6 @@
 import profilePhoto from '../assets/profile.webp';
+import { Mark } from '../components/Mark';
+import { orgLogo } from '../logos';
 import { EyeStory } from '../components/EyeStory';
 import { ToolTiles } from '../components/ToolTiles';
 import { thumbnailDark } from '../components/ProjectCard';
@@ -110,7 +112,7 @@ export function About() {
               <span className="caption muted">{c.period}</span>
               <div className="stack-sm">
                 <div className="career-head">
-                  <span className="career-mark" aria-hidden="true">{c.mark}</span>
+                  <Mark className="career-mark" text={c.mark} logo={orgLogo(c.org)} />
                   <h3 className="h3">{c.org}</h3>
                   {c.site && (
                     <a className="career-site" href={'https://' + c.site} target="_blank" rel="noreferrer">
