@@ -23,6 +23,9 @@ import p24 from './assets/cases/p24.webp';
 import p25 from './assets/cases/p25.webp';
 import moaDsColor from './assets/cases/moa-design-system-color.webp';
 import moaDsIcons from './assets/cases/moa-design-system-icons.webp';
+import moaDsBadges from './assets/cases/moa-design-system-badges.webp';
+import moaDsInput from './assets/cases/moa-design-system-input.webp';
+import moaDsButtonStates from './assets/cases/moa-design-system-button-states.webp';
 
 // 제출 포트폴리오(26쪽)와 이력서에서 옮긴 사례입니다. 수치는 원문 그대로이며, 확인이 필요한 부분은 [확인 필요]로 남겼습니다.
 // 쪽 번호는 제출 포트폴리오 PDF 기준입니다. 아직 공개 전이므로 이 파일에서 문장과 이미지를 바로 고치면 됩니다.
@@ -54,7 +57,7 @@ export const careerCases: Project[] = [
       { id: 'approach', title: '접근', body: ['시장 조사로 앱테크 형태의 가능성을 보고, 성공 사례를 분석했습니다. 올웨이즈의 11개월 리텐션 70~80%와 월 거래액 400억 돌파를 참고했습니다.', '실제 기능을 만들기 전에 가상 페이지로 4주간 반응을 확인했습니다. 럭키드로우 가설은 이벤트가 끝난 뒤 잔존과 구매로 이어지지 않아 접었고, 농장을 키우는 방향으로 옮겼습니다.', '프리토타이핑 페이지로 일주일 동안 농장 오픈 알림 설정을 유도해 400명이 참여했습니다.', '전략은 방문 목적을 미션과 보상 중심의 탐색으로 바꾸는 쪽이었습니다. 평균 수확 기간 60일, 아침·점심·저녁 하루 3회 방문을 기준으로 두었고, 레벨 4~5와 6~7에 이탈이 몰리는 구간을 따로 보았습니다.'], images: [fig(p03, 3, '시장 가능성 검증과 MVP'), fig(p04, 4, '방문 목적 전환 전략'), fig(p05, 5, '성장 단계별 전략')] },
       { id: 'result', title: '결과', body: ['검증 단계에서 확인된 수치는 알림 설정 400명(10% 전환)입니다. 발표 자료 5쪽의 DAU 곡선에는 수치가 없고, 이후 인력 재정비와 마케팅 중단 표기가 있습니다.', '이력서에는 마케팅 비용 없이 론칭 4개월 만에 활성 유저 8만 명, 재방문율 80%로 적혀 있습니다. 정의와 집계 기준은 [확인 필요]입니다.'] },
       { id: 'learned', title: '배운 점', body: ['[확인 필요]'] },
-      { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰과 공용 아이콘 세트를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 토큰과 컴포넌트를 기준으로 작업해, 화면마다 색과 아이콘이 따로 노는 일을 줄였습니다.'], images: [{ src: moaDsColor, alt: '모아농장 Figma 색상 토큰(Primary/Secondary/System/Dim/Common Color) 스펙' }, { src: moaDsIcons, alt: '모아농장 공용 시스템 아이콘 세트' }] },
+      { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰, 공용 아이콘, 뱃지·탭 컴포넌트, 인풋 상태, 버튼 상태표를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 기준으로 작업해, 화면마다 색과 컴포넌트가 따로 노는 일을 줄였습니다.', '미션 버튼처럼 비즈니스 조건에 따라 모양이 달라지는 요소는 참여가능·대기·불가능·보상획득 상태와 가능/불가능 조건을 교차한 상태표로 먼저 정의하고, 그 기준으로 화면을 만들었습니다.'], images: [{ src: moaDsColor, alt: '모아농장 Figma 색상 토큰(Primary/Secondary/System/Dim/Common Color) 스펙' }, { src: moaDsIcons, alt: '모아농장 공용 시스템 아이콘 세트' }, { src: moaDsBadges, alt: '뱃지, 카운트 N, 탭과 서브탭 컴포넌트 스펙' }, { src: moaDsInput, alt: '글자 수 제한이 있는 인풋/텍스트영역의 기본·에러·입력 중 상태' }, { src: moaDsButtonStates, alt: '미션 버튼의 상태(참여가능/대기/불가능/보상획득) × 조건(가능/불가능) 상태표' }] },
     ],
   },
   {
