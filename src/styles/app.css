@@ -962,3 +962,15 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .htl-name { display: flex; align-items: center; gap: 8px; }
 .htl-logo { flex: none; width: 22px; height: 22px; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--color-border-default); }
 @media (max-width: 767px) { .htl-logo { width: 20px; height: 20px; } }
+
+/* 목차 연락처: 글자를 줄여 한 줄로 */
+.contents-contact { flex-wrap: nowrap; gap: var(--space-1) var(--space-4); }
+.contents-contact li { min-width: 0; }
+.contents-contact a { font-size: 14px; white-space: nowrap; gap: 6px; }
+.contents-contact a svg { width: 16px; height: 16px; }
+@media (max-width: 480px) { .contents-contact { padding-right: 0; gap: var(--space-1) var(--space-3); } .contents-contact a { font-size: 12.5px; gap: 4px; } .contents-contact a svg { width: 14px; height: 14px; } }
+@media (max-width: 380px) { .contents-contact { flex-wrap: wrap; } }
+
+/* 첫 화면 카드: 상단 번호 줄과 제목 사이 최소 간격 확보 */
+.deck-hero .card.aurora { padding-top: 84px; }
+@media (max-width: 400px) { .deck-hero .deck { aspect-ratio: 5 / 8.6; } }
