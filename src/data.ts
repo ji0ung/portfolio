@@ -20,6 +20,9 @@ import pixoMagicalPortrait from './assets/career/pixo-drive-magical-portrait.web
 import pixoArtworkHome from './assets/career/pixo-drive-artwork-home.webp';
 import pixoTextureStudio from './assets/career/pixo-drive-texture-studio.webp';
 import pixoMilestoneSeason from './assets/career/pixo-drive-milestone-season.webp';
+import worxshiftEmployeeIntro from './assets/cases/worxshift-employee-intro.webp';
+import worxshiftCourseCards from './assets/cases/worxshift-course-cards.webp';
+import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
 import { careerCases } from './cases';
 
 // All portfolio content lives here. Replace the bracketed placeholders with real content.
@@ -317,6 +320,11 @@ const published: Project[] = [
         body: [
           '기업 담당자에게는 "30초 안에 도입 문의"로 진입 장벽을 낮춘 경로를, 재직자에게는 직무 고민에서 시작해 과정 카드, 일정·장소, 신청 자격 확인을 거쳐 신청으로 이어지는 순서형 경로를 제안하고 다듬었습니다.',
           '다만 이 페이지의 전체 설계와 개발은 나인하이어가 맡고 있어, 제가 실제로 직접 수정한 요소(카피, 정보 배치, 특정 섹션)와 원래 있던 구성을 구분해 밝히는 작업이 아직 끝나지 않았습니다. 수정 전 화면 캡처를 확보하는 대로 이 구분을 명확히 할 예정입니다.',
+        ],
+        images: [
+          { src: worxshiftEmployeeIntro, alt: '현재 공개된 WorxShift 페이지의 재직자 인트로 화면. 본인 작업 여부를 아직 구분하지 못해, 제안한 순서형 경로를 설명하기 위한 참고 화면으로만 싣습니다.' },
+          { src: worxshiftCourseCards, alt: '현재 공개된 WorxShift 페이지의 대표 교육 과정 카드 화면. 과정별 45명 선착순 모집을 안내하는 구조를 보여주는 참고 화면입니다.' },
+          { src: worxshiftEligibility, alt: '현재 공개된 WorxShift 페이지의 신청 전 자격 확인 화면. 신청 자격 확인을 거쳐 신청으로 이어지는 순서형 경로의 한 단계를 보여주는 참고 화면입니다.' },
         ],
       },
       {
