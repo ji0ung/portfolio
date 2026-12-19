@@ -470,7 +470,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .career-what { max-width: 720px; font-size: 15px; line-height: 24px; color: var(--color-text-secondary); }
 
 /* ---------- about intro: copy with a cut-out portrait standing on the section's bottom line ---------- */
-.intro { padding-bottom: 0; border-bottom: 1px solid var(--color-border-strong); }
+.intro { padding-bottom: 0; }
 .intro-copy { display: grid; gap: var(--space-6); align-content: start; min-width: 0; }
 .intro-photo { justify-self: end; width: min(300px, 78%); margin: 0; line-height: 0; }
 .intro-photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.06) brightness(1.03); }
@@ -950,4 +950,15 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 @media (max-width: 767px) { .bk-compare { grid-template-columns: 1fr; } .bk-stats b { font-size: 22px; } }
 
 /* 모바일: 인물 사진이 섹션 아래 선 위에 붙어 서도록(모바일 .section 하단 여백이 .intro를 덮어쓰던 문제) */
-@media (max-width: 1023px) { .section.intro { padding-bottom: 0; } .intro-photo { margin-bottom: -1px; } }
+@media (max-width: 1023px) { .section.intro { padding-bottom: 0; } }
+
+/* 첫 화면 카드: 긴 제목과 설명이 잘리지 않도록 영역 확보 */
+.deck-hero .card.aurora { padding-bottom: 92px; }
+.deck-hero .card.aurora h3 { font-size: clamp(28px, 8vw, 38px); line-height: 1.25; }
+.deck-hero .card.aurora p { -webkit-line-clamp: 5; line-clamp: 5; }
+@media (max-width: 767px) { .deck-hero .deck { aspect-ratio: 5 / 7.4; } .deck-hero .card.aurora p { -webkit-line-clamp: 7; line-clamp: 7; } .deck-hero .card.aurora h3 { font-size: clamp(22px, 6.8vw, 28px); } .deck-hero .card.aurora p { font-size: 15px; line-height: 22px; } }
+
+/* 소개 타임라인: 회사 로고 */
+.htl-name { display: flex; align-items: center; gap: 8px; }
+.htl-logo { flex: none; width: 22px; height: 22px; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--color-border-default); }
+@media (max-width: 767px) { .htl-logo { width: 20px; height: 20px; } }

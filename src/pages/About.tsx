@@ -66,7 +66,10 @@ export function About() {
             {about.path.map((p, k) => (
               <li key={p.name} style={{ ['--k' as string]: k }}>
                 <span className="htl-years">{p.years}</span>
-                <span className="htl-name">{p.name}</span>
+                <span className="htl-name">
+                  {orgLogo(p.name) && <img className="htl-logo" src={orgLogo(p.name)} alt="" width={22} height={22} loading="lazy" />}
+                  {p.name}
+                </span>
                 <span className="htl-role">{p.role}</span>
               </li>
             ))}
