@@ -977,3 +977,12 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 
 /* 화면에는 숨기고 스크린리더에는 읽히는 텍스트 */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 성장 과정 챕터: 제목과 본문 글자 크기를 줄임 */
+.eye-chapter { font-size: 22px; line-height: 30px; }
+.eye-body { font-size: 14px; line-height: 24px; }
+@media (min-width: 1024px) { .eye-chapter { font-size: 28px; line-height: 38px; } .eye-body { font-size: 15px; line-height: 26px; } }
+.eyem-page .eyem-chapter { font-size: 20px; line-height: 28px; }
+.eyem-page .eyem-body { font-size: 14px; line-height: 23px; }
+.eye-lead { font-size: 15px; line-height: 25px; }
+@media (min-width: 1024px) { .eye-lead { font-size: 16px; line-height: 27px; } }
