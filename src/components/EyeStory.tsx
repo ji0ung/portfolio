@@ -10,6 +10,7 @@ import gameUi from '../assets/story/07-moa-game-ui.webp';
 import lightDark from '../assets/story/08-moa-light-dark.webp';
 import ai from '../assets/thumb-dark-creative.webp';
 import pixoLogo from '../assets/story/09-pixo.webp';
+import pixoMagicalPortrait from '../assets/career/pixo-drive-magical-portrait.webp';
 import worxAds from '../assets/career/worx-ads.webp';
 import { Icon } from './ui';
 
@@ -25,6 +26,7 @@ const SHOT: Record<string, { src: string; alt: string }> = {
   crop: { src: crop, alt: '모아농장 작물 선택 화면의 개선 전과 개선 후, 바꾼 점 세 가지' },
   ai: { src: ai, alt: '이 포트폴리오의 썸네일로 쓴, AI로 만든 유리 카드 3D 이미지' },
   pixo: { src: pixoLogo, alt: '픽소 로고' },
+  pixoPortrait: { src: pixoMagicalPortrait, alt: 'AI 포트레이트 홈 화면과 생성 결과' },
   worx: { src: worxAds, alt: '교육장에서 진행된 광고 운영 발표 세션' },
 };
 
@@ -176,6 +178,17 @@ function EyeStoryDesktop() {
     closing.current = true;
     scrollTo({ top: Math.max(0, top() - Math.round((innerHeight - NAV) * 0.75)), behavior: smooth() ? 'smooth' : 'auto' });
   };
+  // Skip past every remaining chapter at once: stop any auto-advance, unpin the card,
+  // and scroll straight to just after this section so the next section follows immediately.
+  const skip = () => {
+    lastAct.current = performance.now();
+    setAuto(false);
+    opened.current = false;
+    closing.current = true;
+    const el = wrap.current;
+    if (!el) return;
+    scrollTo({ top: top() + el.offsetHeight + 4, behavior: smooth() ? 'smooth' : 'auto' });
+  };
 
   const frames = (dup: boolean) =>
     chapters.map((c, i) => (
@@ -261,7 +274,7 @@ function EyeStoryDesktop() {
                 </ul>
                 <button type="button" className="eye-step" aria-label="다음 장" disabled={idx === n - 1} onClick={() => go(idx + 1)}><Icon name="arrowRight" size={18} /></button>
                 {!reduced.current && (
-                  <button type="button" className="eye-auto" aria-pressed={!auto} onClick={() => setAuto(!auto)}>
+                  <button type="button" className="eye-auto" aria-pressed={!auto} onClick={() => (auto ? skip() : setAuto(true))}>
                     {auto ? '스킵' : '자동 넘김 켜기'}
                   </button>
                 )}
