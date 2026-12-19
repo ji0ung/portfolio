@@ -14,6 +14,8 @@ import pixoConversionTrend from './assets/cases/pixo-conversion-trend.webp';
 import pixoFunnelBreakdown from './assets/cases/pixo-funnel-breakdown.webp';
 import pixoAiPortraitTheme from './assets/cases/pixo-ai-portrait-theme.webp';
 import pixoAppHome from './assets/cases/pixo-app-home.webp';
+import pixoAiPortraitCatalog from './assets/cases/pixo-ai-portrait-catalog.webp';
+import pixoStudioBeforeAfter from './assets/cases/pixo-studio-before-after.webp';
 import { careerCases } from './cases';
 
 // All portfolio content lives here. Replace the bracketed placeholders with real content.
@@ -216,6 +218,7 @@ const published: Project[] = [
         images: [
           { src: pixoAppHome, alt: 'Baby Story 앱 홈 화면. 하단 탭에 AI 포트레이트·아트워크·스토리가 있고, 상단에 아트워크 배너와 내 디자인 목록이 보입니다.' },
           { src: pixoAiPortraitTheme, alt: 'AI 포트레이트 테마 상세 화면(오로라 장미). "지금 만들기" 버튼으로 생성을 시작하고, 하단에 내 디자인 목록이 이어집니다. 제가 운영을 맡았던 AI 생성·구독 흐름이 실제로 보이는 화면입니다.' },
+          { src: pixoAiPortraitCatalog, alt: '아버지날 테마 생성 결과물 목록 화면. 같은 아기 사진으로 만든 여러 컨셉(꼬마 셰프, 출근룩, 꼬마 도우미, 루키 등)이 그리드로 보입니다. 구독 전 사용자가 페이월에 닿기 전에 보는 결과물의 다양성을 보여 줍니다.' },
         ],
       },
       {
@@ -238,6 +241,9 @@ const published: Project[] = [
         id: 'next',
         title: '한계와 다음 단계',
         body: ['최종 결제 전환의 통계적 유의성은 짧은 관찰 기간 안에서 확인하지 못해, 구독 페이지 도달률 개선까지만 결과로 말합니다.', '결과물 품질, 반복 사용 가치, 가격, Trial 조건을 후속 실험 변수로 정리했습니다.'],
+        images: [
+          { src: pixoStudioBeforeAfter, alt: '스튜디오 테마 전후 비교 화면. 원본 사진과 AI 생성 결과를 슬라이더로 비교해 보여 줍니다. Trial 취소 사용자 분석에서 변수로 정리한 "결과물 품질"이 실제로 어떤 식으로 노출되는지 보여 주는 화면입니다.' },
+        ],
       },
     ],
   },
