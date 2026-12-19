@@ -877,3 +877,8 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 
 /* SeSAC has no logo file yet: its initial mark is green */
 .co-mark.is-sesac, .career-mark.is-sesac, .vtab[aria-pressed=true] .co-mark.is-sesac { background: #15803d; color: #fff; }
+
+/* 사례 본문의 발표 자료 이미지 */
+.case-fig { margin: 20px 0 8px; }
+.case-fig a { display: block; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; overflow: hidden; background: #fff; }
+.case-fig img { display: block; width: 100%; height: auto; }

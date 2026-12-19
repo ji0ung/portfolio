@@ -83,6 +83,13 @@ export function CaseStudy({ id }: { id: string }) {
                   {b}
                 </p>
               ))}
+              {s.images?.map((im) => (
+                <figure className="case-fig" key={im.src}>
+                  <a href={im.src} target="_blank" rel="noreferrer" aria-label={im.alt + ' 크게 보기'}>
+                    <img src={im.src} alt={im.alt} loading="lazy" />
+                  </a>
+                </figure>
+              ))}
               {s.id === 'approach' && project.creatives && <InstaDeck creatives={project.creatives} />}
             </section>
           ))}
