@@ -479,7 +479,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 /* ---------- about intro: copy with a cut-out portrait standing on the section's bottom line ---------- */
 .intro { padding-bottom: 0; }
 .intro-copy { display: grid; gap: var(--space-6); align-content: start; min-width: 0; }
-.intro-photo { justify-self: end; width: min(300px, 78%); margin: 0; line-height: 0; }
+.intro-photo { justify-self: end; width: min(300px, 78%); margin: 0 auto; line-height: 0; }
 .intro-photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.06) brightness(1.03); }
 @media (min-width: 1024px) {
   .intro { grid-template-columns: minmax(0, 1fr) 460px; column-gap: var(--space-12); align-items: end; }
