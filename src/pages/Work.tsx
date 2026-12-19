@@ -7,7 +7,7 @@ import { companies, projects, type CompanyId, type Project } from '../data';
 import { Link } from '../lib/router';
 
 // Projects as an itinerary-style timeline. Two views: grouped by company (default) or one list of projects.
-// A project with a case page is a large card with a "보기" pill; the others are draft cards marked "정리 중".
+// A project with a case page is a large card with a "사례 보기" pill; the others are draft cards marked "정리 중".
 type View = 'company' | 'project';
 
 const companyName = (id: CompanyId) => companies.find((c) => c.id === id)?.name ?? '';
@@ -26,7 +26,7 @@ function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
           </span>
           <img className="it-card-img" src={img} alt="" width={960} height={540} loading="lazy" />
           <span className="it-pill">
-            보기 <Icon name="arrowUpRight" size={18} />
+            사례 보기 <Icon name="arrowUpRight" size={18} />
           </span>
         </Link>
       </li>

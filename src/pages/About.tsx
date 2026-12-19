@@ -53,7 +53,7 @@ export function About() {
       <section className="section intro">
         <div className="intro-copy">
           <div className="row wrap">
-            {about.draft && <span className="career-badge">초안 · 검토 전</span>}
+            {about.draft && <span className="career-badge">정리 중</span>}
           </div>
           <h2 className="display measure-wide">{about.lead}</h2>
           <div className="stack measure">
@@ -115,7 +115,7 @@ export function About() {
                   </span>
                 </span>
                 <span className="it-pill">
-                  보기 <Icon name="arrowUpRight" size={18} />
+                  사례 보기 <Icon name="arrowUpRight" size={18} />
                 </span>
               </Link>
             );
@@ -158,7 +158,7 @@ export function About() {
                     ))}
                   </ul>
                 )}
-                {c.why && <p className="career-why"><span>{c.whyLabel ?? '이직 사유'}</span> {c.why}</p>}
+                {c.why && <p className="career-why"><span>{c.whyLabel ?? '지원 이유'}</span> {c.why}</p>}
               </div>
             </li>
           ))}
