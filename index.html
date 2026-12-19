@@ -81,6 +81,15 @@
           }
           watchTiles();
           enhanceTimeline();
+          stickyPeeks();
+        }
+        function stickyPeeks() {
+          [].forEach.call(document.querySelectorAll('.contents > li:not([data-peek-bound])'), function (li) {
+            li.setAttribute('data-peek-bound', '');
+            var stick = function () { li.classList.add('is-peeked'); };
+            li.addEventListener('pointerenter', stick);
+            li.addEventListener('focusin', stick);
+          });
         }
         function enhanceTimeline() {
           [].forEach.call(document.querySelectorAll('.htl'), function (ul) {

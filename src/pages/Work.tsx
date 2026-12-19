@@ -76,12 +76,12 @@ function CompanyHighlights() {
       <h2 className="h2">회사별 대표 성과</h2>
       <p className="caption muted">회사마다 근거가 가장 뚜렷한 수치 하나씩입니다. 전제와 한계는 각 사례 본문에 그대로 적었습니다.</p>
       <ol className="co-highlights">
-        {companyHighlights.map((it) => {
+        {companyHighlights.map((it, i) => {
           const c = companies.find((cc) => cc.id === it.id);
           if (!c) return null;
           const logo = companyLogo[it.id];
           return (
-            <li key={it.id}>
+            <li key={it.id} className="reveal" style={{ transitionDelay: i * 90 + 'ms' }}>
               <Link to={'work/' + it.caseId} className="co-highlight">
                 <span className="co-highlight-head">
                   {logo ? <img src={logo} alt="" width={22} height={22} loading="lazy" /> : null}
