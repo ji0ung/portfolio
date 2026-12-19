@@ -251,7 +251,7 @@ export function System() {
               <h2 className="h2">3D 썸네일</h2>
               <p className="body measure">프로젝트 카드의 썸네일입니다. Figma AI로 생성한 이미지이고, 무광 재질에 강조색 계열과 흰색, 짙은 회색만 쓰도록 지시했습니다. 글자와 인물은 넣지 않았습니다.</p>
               <div className="ill-grid">
-                {([['growth', '그로스 실험 · 좁아지는 퍼널'], ['creative', '광고 소재 · 겹친 카드'], ['crm', 'CRM · 단계별 메시지']] as const).map(([k, label]) => (
+                {([['growth', '그로스 · 상승 지표'], ['creative', '크리에이티브 · 팔레트와 펜'], ['crm', 'CRM · 알림과 메시지']] as const).map(([k, label]) => (
                   <figure key={k} className="ill-cell">
                     <img src={thumbnail[k]} alt="" width={960} height={540} loading="lazy" />
                     <figcaption className="caption muted">{label}</figcaption>

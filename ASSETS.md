@@ -6,7 +6,7 @@
 | 아이콘 19종 | 이 프로젝트에서 새로 그림 (`src/components/ui.tsx`) | 이 저장소의 일부 |
 | 등각 투영 일러스트 3종 (`src/assets/ill-*.svg`) | 이 프로젝트에서 새로 그림. 상자를 등각 투영해 만든 SVG | 이 저장소의 일부 |
 | 광고 소재 예시 | 이미지 없이 CSS와 토큰으로 그림 | 이 저장소의 일부 |
-| 3D 썸네일 3종 (`src/assets/thumb-*.webp`) | Figma AI 이미지 생성(모델 gpt-image-2.5-flare)으로 2026-12-19에 생성. 원본은 Figma 파일의 Assets 페이지 | 확인 필요. 생성 이미지의 사용 조건은 Figma의 AI 약관과 사용 중인 플랜을 따릅니다. 공개 배포 전에 확인하세요. |
+| 3D 썸네일 6종 (`src/assets/thumb-*.webp`) | Figma AI 이미지 생성(라이트는 gpt-image-2.5-flare, 다크는 gemini-3.1-flash-image)으로 2026-12-19에 다시 생성. 전용 Figma 파일(`j780CMkKkEnuH6cjZKEjIz`, "포트폴리오 에셋 — 썸네일")에서 만들었습니다. | 확인 필요. 생성 이미지의 사용 조건은 Figma의 AI 약관과 사용 중인 플랜을 따릅니다. 공개 배포 전에 확인하세요. 또한 이 세션에서 figma.com 원본 해상도 다운로드가 네트워크 정책으로 막혀, 256px 미리보기를 업스케일해 썼습니다. 더 선명한 원본이 필요하면 다시 받아서 교체하세요. |
 | 사진, 외부 이미지 | 없음 | - |
 
 ## 참고한 디자인 시스템
@@ -33,8 +33,9 @@
 
 ## 대표 프로젝트 어두운 썸네일
 
-- `src/assets/thumb-dark-{growth,creative,crm}.webp` (800×600). Figma AI(gpt-image-2.5-flare)로 생성, Figma 파일 Assets 페이지의 "Thumb Dark / ..." 프레임 세 개가 원본입니다.
+- `src/assets/thumb-dark-{growth,creative,crm}.webp` (800×600). Figma AI(gemini-3.1-flash-image)로 2026-12-19에 다시 생성했습니다.
 - Figma AI 생성 이미지의 사용 조건은 확인하지 않았습니다. [확인 필요]
+- 256px 미리보기를 업스케일한 것이라 원본보다 선명도가 낮습니다. [확인 필요]
 
 ## 성장 과정 이미지 (src/assets/story)
 
