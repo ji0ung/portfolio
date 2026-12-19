@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { thumbnail } from '../components/ProjectCard';
+import { Icon, SectionHeader } from '../components/ui';
+import { companies, projects, type CompanyId, type Project } from '../data';
+import { Link } from '../lib/router';
+
+// Projects as an itinerary-style timeline. Two views: grouped by company (default) or one list of projects.
+// A project with a case page is a large card with a "보기" pill; the others are draft cards marked "정리 중".
+type View = 'company' | 'project';
+
+const companyName = (id: CompanyId) => companies.find((c) => c.id === id)?.name ?? '';
+
+function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
+  const img = thumbnail[p.category];
+  if (p.status === 'published') {
+    return (
+      <li className="it-card-row">
+        <Link to={'work/' + p.id} className="it-card">
+          <span className="it-card-text">
+            {showCompany ? <span className="it-meta">{companyName(p.company)}</span> : null}
+            <span className="it-title">{p.title}</span>
+            <span className="it-card-desc">{p.summary}</span>
+          </span>
+          <img className="it-card-img" src={img} alt="" width={960} height={540} loading="lazy" />
+          <span className="it-pill">
+            보기 <Icon name="arrowUpRight" size={18} />
+          </span>
+        </Link>
+      </li>
+    );
+  }
+  return (
+    <li className="it-card-row">
+      <div className="it-card is-draft">
+        <span className="it-card-text">
+          <span className="it-meta">{(showCompany ? companyName(p.company) + ' · ' : '') + [p.period, ...p.tags].join(' · ')}</span>
+          <span className="it-title">{p.title}</span>
+          <span className="it-card-desc">{p.summary}</span>
+        </span>
+        {img ? <img className="it-card-img" src={img} alt="" width={960} height={540} loading="lazy" /> : null}
+        <span className="it-pill">정리 중</span>
+      </div>
+    </li>
+  );
+}
+
+function ViewTabs({ view, onView }: { view: View; onView: (v: View) => void }) {
+  return (
+    <div className="vtabs" role="group" aria-label="보기 방식">
+      <button type="button" className="vtab" aria-pressed={view === 'company'} onClick={() => onView('company')}>
+        <b>회사별</b>
+        <span>회사 단위로 묶어 보기</span>
+      </button>
+      <button type="button" className="vtab" aria-pressed={view === 'project'} onClick={() => onView('project')}>
+        <b>프로젝트별</b>
+        <span>프로젝트만 쭉 보기</span>
+      </button>
+    </div>
+  );
+}
+
+export function Work() {
+  const [view, setView] = useState<View>('company');
+  const [filter, setFilter] = useState<CompanyId | 'all'>('all');
+  if (view === 'project') {
+    return (
+      <section className="section">
+        <SectionHeader title="프로젝트" detail={projects.length} sub={'프로젝트 중심으로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
+        <ViewTabs view={view} onView={setView} />
+        <ol className="it-list pop" style={{ maxWidth: 960 }}>
+          {projects.map((p) => (
+            <ProjectRow key={p.id} p={p} showCompany />
+          ))}
+        </ol>
+      </section>
+    );
+  }
+  const shown = companies.filter((c) => filter === 'all' || c.id === filter);
+  const count = projects.filter((p) => filter === 'all' || p.company === filter).length;
+  return (
+    <section className="section">
+      <SectionHeader title="프로젝트" detail={count} sub={'회사별로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
+      <ViewTabs view={view} onView={setView} />
+      <div className="vtabs vtabs-co" role="group" aria-label="회사 고르기">
+        <button type="button" className="vtab" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
+          <b>전체</b>
+          <span>{projects.length}개</span>
+        </button>
+        {companies.map((c) => (
+          <button key={c.id} type="button" className="vtab" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>
+            <b><span className="co-mark" aria-hidden="true">{c.mark}</span>{c.name}</b>
+            <span>{projects.filter((p) => p.company === c.id).length}개</span>
+          </button>
+        ))}
+      </div>
+      <p className="caption muted" aria-live="polite">{count}개 프로젝트</p>
+      <ol className="it pop" key={filter}>
+        {shown.map((c) => (
+          <li className="it-group" key={c.id}>
+            <div className="it-label">
+              <span className="co-mark co-mark-l" aria-hidden="true">{c.mark}</span>
+              <h3 className="body-strong">{c.name}</h3>
+              <p className="caption muted">{c.period}</p>
+              <p className="caption muted">{c.role}</p>
+              {c.what ? <p className="caption muted co-what">{c.what}</p> : null}
+              {c.site ? <p className="caption muted">{c.site}</p> : null}
+            </div>
+            <ol className="it-list">
+              {projects.filter((p) => p.company === c.id).map((p) => (
+                <ProjectRow key={p.id} p={p} showCompany={false} />
+              ))}
+            </ol>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

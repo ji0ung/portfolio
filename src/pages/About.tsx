@@ -1,0 +1,161 @@
+import profilePhoto from '../assets/profile.webp';
+import { EyeStory } from '../components/EyeStory';
+import { ToolTiles } from '../components/ToolTiles';
+import { thumbnailDark } from '../components/ProjectCard';
+import { useEffect, useRef } from 'react';
+import { Button, Icon } from '../components/ui';
+import { about, profile, publishedProjects } from '../data';
+import { Link } from '../lib/router';
+import { useReveal } from '../lib/motion';
+
+// The path timeline draws itself when it scrolls into view: the line runs, each dot pops, the text fades in,
+// and the strip scrolls along slowly. Any action by the visitor stops the automatic scrolling.
+const DRAW_STEP = 1100; // ms per milestone
+function usePathDraw() {
+  const ref = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const ul = ref.current;
+    if (!ul || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    ul.classList.add('htl-anim');
+    let timer = 0;
+    let stopped = false;
+    const stop = () => { stopped = true; clearTimeout(timer); };
+    const items = Array.from(ul.children) as HTMLElement[];
+    const follow = (i: number) => {
+      if (stopped || i >= items.length) return;
+      const target = items[i];
+      const right = target.offsetLeft + target.offsetWidth - ul.clientWidth;
+      if (right > ul.scrollLeft + 2) ul.scrollTo({ left: right, behavior: 'smooth' });
+      timer = window.setTimeout(() => follow(i + 1), DRAW_STEP);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      ul.classList.add('is-draw');
+      timer = window.setTimeout(() => follow(1), DRAW_STEP);
+    }, { threshold: 0.5 });
+    io.observe(ul);
+    const names = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
+    names.forEach((n) => ul.addEventListener(n, stop, { passive: true }));
+    return () => { io.disconnect(); stop(); names.forEach((n) => ul.removeEventListener(n, stop)); ul.classList.remove('htl-anim', 'is-draw'); };
+  }, []);
+  return ref;
+}
+
+export function About() {
+  const pathRef = usePathDraw();
+  const ref = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref}>
+      <section className="section intro">
+        <div className="intro-copy">
+          <div className="row wrap">
+            {about.draft && <span className="career-badge">초안 · 검토 전</span>}
+          </div>
+          <h2 className="display measure-wide">{about.lead}</h2>
+          <div className="stack measure">
+            {about.paragraphs.map((p) => (
+              <p className="body-lg" key={p}>
+                {p}
+              </p>
+            ))}
+          </div>
+          <ol className="htl" aria-label="지나온 길" ref={pathRef}>
+            {about.path.map((p, k) => (
+              <li key={p.name} style={{ ['--k' as string]: k }}>
+                <span className="htl-years">{p.years}</span>
+                <span className="htl-name">{p.name}</span>
+                <span className="htl-role">{p.role}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <figure className="intro-photo reveal">
+          <img src={profilePhoto} alt={profile.name + ' 프로필 사진'} width={720} height={900} />
+        </figure>
+      </section>
+
+      <EyeStory />
+
+      <section className="section">
+        <div className="section-head reveal">
+          <h2 className="h2">대표 프로젝트</h2>
+          <Button variant="text" href="#/work" icon="arrowDown">전체 보기</Button>
+        </div>
+        <div className="feature">
+          {publishedProjects.map((p, i) => (
+            <Link to={'work/' + p.id} className="feature-card glow reveal" style={{ transitionDelay: i * 80 + 'ms' }} key={p.id}>
+              <span className="feature-thumb">
+                <img src={thumbnailDark[p.category]} alt="" width={800} height={600} loading="lazy" />
+              </span>
+              <span className="feature-body">
+                <span className="caption muted">{p.company === 'concept' ? '콘셉트 프로젝트' : p.period}</span>
+                <span className="feature-title">{p.title}</span>
+                <span className="body muted">{p.summary}</span>
+              </span>
+              <span className="it-pill">
+                보기 <Icon name="arrowUpRight" size={18} />
+              </span>
+            </Link>
+          ))}
+        </div>
+        <p className="caption muted reveal">지금은 사례 페이지가 있는 콘셉트 프로젝트 세 개입니다. 실제 회사 과제는 정리가 끝나면 이 자리에 올립니다.</p>
+      </section>
+
+      <section className="section">
+        <h2 className="h2 reveal">경력</h2>
+        <ol className="timeline">
+          {about.career.map((c) => (
+            <li className="reveal" key={c.org}>
+              <span className="caption muted">{c.period}</span>
+              <div className="stack-sm">
+                <div className="career-head">
+                  <span className="career-mark" aria-hidden="true">{c.mark}</span>
+                  <h3 className="h3">{c.org}</h3>
+                  {c.site && (
+                    <a className="career-site" href={'https://' + c.site} target="_blank" rel="noreferrer">
+                      {c.site} <Icon name="arrowUpRight" size={16} />
+                    </a>
+                  )}
+                </div>
+                {c.what && <p className="career-what">{c.what}</p>}
+                <p className="body-strong">{c.role}</p>
+                {c.badge && <p className="career-badge">{c.badge}</p>}
+                <p className="body muted">{c.body}</p>
+                {c.shots && (
+                  <ul className={c.shots.length === 1 ? 'career-shots is-solo' : 'career-shots'}>
+                    {c.shots.map((sh) => (
+                      <li key={sh.alt} style={{ aspectRatio: sh.ratio }}><img src={sh.src} alt={sh.alt} loading="lazy" /></li>
+                    ))}
+                  </ul>
+                )}
+                {c.photos && (
+                  <ul className="career-photos">
+                    {c.photos.map((ph) => (
+                      <li key={ph.alt}><img src={ph.src} alt={ph.alt} loading="lazy" /></li>
+                    ))}
+                  </ul>
+                )}
+                {c.why && <p className="career-why"><span>{c.whyLabel ?? '이직 사유'}</span> {c.why}</p>}
+              </div>
+            </li>
+          ))}
+          <li className="reveal">
+            <span className="caption muted">{about.education.period}</span>
+            <div className="stack-sm">
+              <h3 className="h3">{about.education.school}</h3>
+              <p className="body muted">{about.education.major}</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section className="section">
+        <h2 className="h2 reveal">도구</h2>
+        <div className="reveal">
+          <ToolTiles />
+        </div>
+      </section>
+    </div>
+  );
+}
