@@ -3,7 +3,7 @@ import { thumbnail } from '../components/ProjectCard';
 import { Icon, SectionHeader } from '../components/ui';
 import { Mark } from '../components/Mark';
 import { companyLogo } from '../logos';
-import { companies, featuredIds, projects, type CompanyId, type Project } from '../data';
+import { companies, projects, type CompanyId, type Project } from '../data';
 import { Link } from '../lib/router';
 
 // Projects as an itinerary-style timeline. Two views: grouped by company (default) or one list of projects.
@@ -63,16 +63,39 @@ function ViewTabs({ view, onView }: { view: View; onView: (v: View) => void }) {
   );
 }
 
-function Featured() {
-  const items = featuredIds.map((id) => projects.find((p) => p.id === id)).filter((p): p is Project => !!p);
+// 회사별로 근거가 가장 뚜렷한 수치 하나씩. 사례 본문에 이미 있는 지표와 한계 설명을 그대로 가져다 씁니다.
+const companyHighlights: { id: CompanyId; caseId: string; metric: string; label: string }[] = [
+  { id: 'buzzni', caseId: 'moa-ad-inventory', metric: '4.18배', label: '농장 전체 직접매출 · 2,683만 → 1억 1,204만 원' },
+  { id: 'worxphere', caseId: 'worx-instatoon', metric: '2.81%', label: '소재 교체 직후 일별 CTR (12/16 기준)' },
+  { id: 'sesac', caseId: 'hotel-zero-results', metric: '49.7%', label: '호텔 검색 중 결과 0건 비율 · 147/296건' },
+];
+
+function CompanyHighlights() {
   return (
     <div className="featured">
-      <h2 className="h2">대표 사례</h2>
-      <p className="caption muted">화면과 소재를 직접 설계하고 지표로 확인한 사례입니다.</p>
-      <ol className="it-list" style={{ maxWidth: 960 }}>
-        {items.map((p) => (
-          <ProjectRow key={p.id} p={p} showCompany />
-        ))}
+      <h2 className="h2">회사별 대표 성과</h2>
+      <p className="caption muted">회사마다 근거가 가장 뚜렷한 수치 하나씩입니다. 전제와 한계는 각 사례 본문에 그대로 적었습니다.</p>
+      <ol className="co-highlights">
+        {companyHighlights.map((it) => {
+          const c = companies.find((cc) => cc.id === it.id);
+          if (!c) return null;
+          const logo = companyLogo[it.id];
+          return (
+            <li key={it.id}>
+              <Link to={'work/' + it.caseId} className="co-highlight">
+                <span className="co-highlight-head">
+                  {logo ? <img src={logo} alt="" width={22} height={22} loading="lazy" /> : null}
+                  <span className="co-highlight-name">{c.name}</span>
+                </span>
+                <span className="co-highlight-metric">{it.metric}</span>
+                <span className="co-highlight-label">{it.label}</span>
+                <span className="co-highlight-link">
+                  사례 보기 <Icon name="arrowUpRight" size={16} />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );
@@ -85,7 +108,7 @@ export function Work() {
     return (
       <section className="section">
         <SectionHeader title="프로젝트" detail={projects.length} sub={'프로젝트 중심으로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
-        <Featured />
+        <CompanyHighlights />
         <ViewTabs view={view} onView={setView} />
         <ol className="it-list pop" style={{ maxWidth: 960 }}>
           {projects.map((p) => (
@@ -100,7 +123,7 @@ export function Work() {
   return (
     <section className="section">
       <SectionHeader title="프로젝트" detail={count} sub={'회사별로 최신 순서입니다. "정리 중" 표시가 붙은 사례는 제목과 요약만 있고, 근거를 확인한 뒤 본문과 수치를 채웁니다.'} />
-      <Featured />
+      <CompanyHighlights />
       <ViewTabs view={view} onView={setView} />
       <div className="vtabs vtabs-co" role="group" aria-label="회사 고르기">
         <button type="button" className="vtab" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
