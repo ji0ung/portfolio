@@ -530,6 +530,12 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 }
 
 /* ---------- horizontal path timeline under the intro copy ---------- */
+.htl-wrap { position: relative; }
+.htl-nav { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 6px; border-radius: var(--radius-full); background: var(--color-bg-default); border: 1px solid var(--color-border-default); color: var(--color-text-primary); box-shadow: 0 6px 16px -8px var(--shadow-color); transform: translateY(-50%); }
+.htl-nav:hover, .htl-nav:focus-visible { background: var(--color-accent-default); color: var(--color-text-on-accent); border-color: var(--color-accent-default); }
+.htl-nav-prev { left: -10px; }
+.htl-nav-next { right: -10px; }
+@media (max-width: 639px) { .htl-nav { display: none; } }
 .htl { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); gap: 0; margin: var(--space-4) 0 0; padding: 0 0 var(--space-2); list-style: none; overflow-x: auto; scrollbar-width: none; }
 .htl::-webkit-scrollbar { display: none; }
 .htl li { position: relative; display: grid; align-content: start; gap: 2px; padding: var(--space-6) var(--space-4) 0 0; }

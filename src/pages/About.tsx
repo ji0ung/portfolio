@@ -83,7 +83,7 @@ export function About() {
               })}
             </ol>
             <button type="button" className="htl-nav htl-nav-next" aria-label="다음 단계" onClick={() => pathRef.current?.scrollBy({ left: 200, behavior: 'smooth' })}>
-              <Icon name="arrowUpRight" size={16} />
+              <Icon name="arrowRight" size={16} />
             </button>
           </div>
         </div>
