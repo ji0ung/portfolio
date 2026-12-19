@@ -9,6 +9,8 @@ import moaCheckin from './assets/career/moa-special-checkin.webp';
 import moaStamp from './assets/career/moa-stamp-rewards.webp';
 import moaLeaf from './assets/career/moa-leaf-popup.webp';
 import moaWater from './assets/career/moa-water-missions.webp';
+import pixoAbPaywall from './assets/cases/pixo-ab-paywall.webp';
+import pixoConversionTrend from './assets/cases/pixo-conversion-trend.webp';
 import { careerCases } from './cases';
 
 // All portfolio content lives here. Replace the bracketed placeholders with real content.
@@ -169,6 +171,51 @@ export type Project = {
 const published: Project[] = [
   ...careerCases,
   {
+    id: 'pixo-behavior',
+    company: 'pixo',
+    status: 'published',
+    category: 'growth',
+    title: '구독 페이월 문구 A/B 테스트',
+    summary: '퍼널과 코호트를 보며 이탈 구간을 찾고, 구독 페이월 문구를 바꾼 A/B 테스트로 전환율 변화를 확인한 과제.',
+    role: 'Product Owner',
+    period: '2026.03 – 2026.07',
+    tags: ['퍼널 분석', '코호트', 'A/B 테스트', '페이월'],
+    metrics: [
+      { label: '구독 페이월 Total Conversion · control', value: '5.02%' },
+      { label: '구독 페이월 Total Conversion · iteration', value: '7.07%' },
+    ],
+    note: '수치는 Amplitude 대시보드 캡처(2026.04.17–06.16) 기준입니다. 분석 범위와 역할의 더 자세한 내용은 확인 중입니다.',
+    sections: [
+      {
+        id: 'overview',
+        title: '한눈에 보기',
+        blocks: [{ kind: 'stats', items: [{ value: '2026.03 – 07', label: '기간' }, { value: 'Product Owner', label: '역할' }, { value: '구독 페이월 전환율', label: 'KPI', sub: 'Amplitude로 추적' }] }],
+        body: ['글로벌 육아 앱 Baby Story(베이비스토리)에서 AI 아기 사진 결과를 보여주는 Portraits 기능의 구독 페이월을 맡았습니다.'],
+      },
+      {
+        id: 'approach',
+        title: '접근',
+        body: ['퍼널과 코호트를 보며 사용자가 멈추는 구간을 찾았고, Portraits 페이월의 문구를 바꾼 안(iteration)을 기존 문구(control)와 비교하는 A/B 테스트를 Amplitude로 설계·추적했습니다.'],
+      },
+      {
+        id: 'result',
+        title: '결과',
+        charts: [{ kind: 'grouped', title: '구독 페이월 Total Conversion · 2026.04.17–06.16', unit: '%', decimals: 2, series: ['control', 'iteration'], groups: [{ label: 'view_subscribe → 구독 시작/결제', values: [5.02, 7.07] }], note: 'control 1,553명 중 78명, iteration 947명 중 67명이 전환했습니다. Amplitude 대시보드 캡처 기준입니다.' }],
+        blocks: [{ kind: 'callout', label: '해석', text: '같은 기간 비교이고 두 그룹의 모수가 달라(1,553명 vs 947명), 통계적 유의성은 별도로 확인하지 않았습니다. iteration 문구가 더 높은 전환율을 보였다는 관찰까지만 말할 수 있습니다.' }],
+        body: ['문구를 바꾼 iteration 안의 Total Conversion이 control 대비 높게 나타났습니다.'],
+        images: [
+          { src: pixoAbPaywall, alt: 'Amplitude 대시보드: Portraits 페이월 이터레이션 전환 비교 (control 5.02% vs iteration 7.07%)' },
+          { src: pixoConversionTrend, alt: '같은 시기 구독 전환율 추이 캡처. 빨간 박스는 작성자가 특정 구간을 강조하기 위해 표시한 것으로, 정확한 변경 시점과 표본 조건은 확인되지 않았습니다.' },
+        ],
+      },
+      {
+        id: 'next',
+        title: '한계와 다음 단계',
+        body: ['두 번째 이미지가 보여주는 일별 전환율 추이는 참고 자료로 남기되, 어떤 변경이 그 흐름을 만들었는지는 확인하지 못해 결과로 단정하지 않습니다.', '표본 크기와 유의성 검정, 코호트별 분해는 후속 과제로 남아 있습니다.'],
+      },
+    ],
+  },
+  {
     id: 'hotel-zero-results',
     company: 'sesac',
     status: 'published',
@@ -204,7 +251,6 @@ const draft = (id: string, company: CompanyId, category: Category, title: string
 });
 const drafts: Project[] = [
   draft('worxphere-crm', 'worxphere', 'crm', 'CRM [과제명 입력 필요]', '[어떤 사용자에게 어떤 메시지를 왜 보냈는지 입력 필요]', '[기간]', '[역할]', ['CRM']),
-  draft('pixo-behavior', 'pixo', 'growth', '사용자 행동 데이터 기반 제품 개선', '퍼널과 코호트 분석으로 이탈 구간을 찾고 개선 우선순위를 정한 과제.', '2026.03 – 2026.06', 'Product Owner', ['퍼널', '코호트', 'A/B 테스트']),
   draft('moa-ad-mission', 'buzzni', 'growth', '광고 미션 시작 전 이탈 개선', '시작 전에 떠나는 사용자를 줄이기 위해 광고 미션의 진입 방식을 다시 설계한 과제.', '2024.09 – 2024.12', '정책, 사용자 흐름, 미션 UX', ['광고 수익화', '미션 UX']),
   draft('moa-entry', 'buzzni', 'growth', '초기 진입 화면 개선', '작물 선택과 로그인 단계의 이탈을 리뷰와 안내로 줄인 과제.', '[기간 확인 필요]', '[역할 확인 필요]', ['온보딩', 'VOC']),
   draft('moa-admin-assets', 'buzzni', 'creative', '기획전 어드민과 디자인 자산 표준화', '반복되던 기획전 세팅과 디자인 요청을 컴포넌트, 템플릿, 설정 화면으로 바꾼 과제.', '2025.01 – 2025.02', '요구사항 정의, Figma 자산 표준화', ['디자인 자산', '운영 효율화']),
