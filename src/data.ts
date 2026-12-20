@@ -14,8 +14,10 @@ import pixoConversionTrend from './assets/cases/pixo-conversion-trend.webp';
 import pixoFunnelBreakdown from './assets/cases/pixo-funnel-breakdown.webp';
 import pixoAiPortraitTheme from './assets/cases/pixo-ai-portrait-theme.webp';
 import pixoAppHome from './assets/cases/pixo-app-home.webp';
-import pixoAiPortraitCatalog from './assets/cases/pixo-ai-portrait-catalog.webp';
 import pixoStudioBeforeAfter from './assets/cases/pixo-studio-before-after.webp';
+import pixoOnboardingFlow from './assets/cases/pixo-tour/onboarding-flow.mp4';
+import pixoCatalogBrowse from './assets/cases/pixo-tour/catalog-browse.mp4';
+import pixoOnboardingFunnel from './assets/cases/onboarding-funnel.webp';
 import pixoMagicalPortrait from './assets/career/pixo-drive-magical-portrait.webp';
 import pixoArtworkHome from './assets/career/pixo-drive-artwork-home.webp';
 import pixoTextureStudio from './assets/career/pixo-drive-texture-studio.webp';
@@ -271,9 +273,10 @@ const published: Project[] = [
         title: '내가 디자인한 것',
         body: ['템플릿 선택부터 결과물을 받아보기까지의 화면과, 품질을 비교해 보여주는 화면을 직접 설계했습니다.'],
         blocks: [{ kind: 'tour', items: [
+          { title: '온보딩 흐름 · 가입 전 설득', desc: '소개 카드와 4.9점 리뷰로 신뢰를 먼저 보여준 뒤, 아기 생일을 묻고 추적 동의(ATT)를 요청하고, "흩어진 아기의 순간들을 한 곳에 모아보세요"로 가입을 설득하는 온보딩 흐름입니다. 이 흐름의 단계별 이탈을 분석한 것이 아래 결과 섹션의 온보딩 퍼널입니다.', media: { type: 'video', src: pixoOnboardingFlow } },
           { title: '홈 · AI 포트레이트 진입', desc: '하단 탭에 AI 포트레이트·아트워크·스토리를 두고, 상단 배너와 내 디자인 목록으로 바로 다음 생성을 유도하는 홈 화면입니다.', media: { type: 'flow', frames: [pixoAppHome] } },
           { title: '테마 상세 · 생성 시작', desc: '템플릿 하나(오로라 장미)를 고르면 "지금 만들기" 버튼으로 바로 생성을 시작합니다. 제가 운영을 맡았던 AI 생성·구독 흐름이 실제로 보이는 화면입니다.', media: { type: 'flow', frames: [pixoAiPortraitTheme] } },
-          { title: '결과물 카탈로그', desc: '같은 아기 사진으로 만든 여러 컨셉을 그리드로 먼저 보여줘, 구독 전 사용자가 페이월에 닿기 전에 결과물의 다양성을 체감하게 했습니다.', media: { type: 'flow', frames: [pixoAiPortraitCatalog] } },
+          { title: '결과물 카탈로그 둘러보기', desc: '마일스톤·계절·텍스처 배경 등 테마별로 같은 아기 사진으로 만든 여러 컨셉을 그리드로 먼저 보여줘, 구독 전 사용자가 페이월에 닿기 전에 결과물의 다양성을 체감하게 했습니다.', media: { type: 'video', src: pixoCatalogBrowse } },
           { title: '스튜디오 전후 비교', desc: '원본 사진과 AI 생성 결과를 슬라이더로 비교해 보여줍니다. Trial 취소 사용자 분석에서 변수로 정리한 "결과물 품질"이 실제로 노출되는 화면입니다.', media: { type: 'flow', frames: [pixoStudioBeforeAfter] } },
         ] }],
       },
@@ -291,6 +294,7 @@ const published: Project[] = [
           { src: pixoAbPaywall, alt: 'Amplitude 대시보드: Portraits 페이월 이터레이션 전환 비교 (control 5.02% vs iteration 7.07%)' },
           { src: pixoConversionTrend, alt: '같은 시기 구독 전환율 추이 캡처. 빨간 박스는 작성자가 특정 구간을 강조하기 위해 표시한 것으로, 정확한 변경 시점과 표본 조건은 확인되지 않았습니다.' },
           { src: pixoFunnelBreakdown, alt: 'Amplitude 대시보드: 온보딩 이후 구독 vs 미구독 유저의 생성 횟수별 전환 비교, 생성 횟수 조정 전후 퍼널' },
+          { src: pixoOnboardingFunnel, alt: 'Amplitude 대시보드: AI 신규 온보딩 통합 퍼널. 앱 버전(3.5.4 미만/이상)과 추적 동의(ATT) 요청 단계 유무로 나눠 단계별 이탈을 비교했습니다.' },
         ],
       },
       {
