@@ -22,14 +22,17 @@ import p22 from './assets/cases/p22.webp';
 import p23 from './assets/cases/p23.webp';
 import p24 from './assets/cases/p24.webp';
 import p25 from './assets/cases/p25.webp';
-import moaDsColor from './assets/cases/moa-design-system-color.webp';
-import moaDsIcons from './assets/cases/moa-design-system-icons.webp';
-import moaDsBadges from './assets/cases/moa-design-system-badges.webp';
-import moaDsInput from './assets/cases/moa-design-system-input.webp';
-import moaDsButtonStates from './assets/cases/moa-design-system-button-states.webp';
-import moaDsDaynight from './assets/cases/moa-design-system-daynight.webp';
 import moaDsJondeugiGrowth from './assets/cases/moa-design-system-jondeugi-growth.webp';
-import moaDsNamhaeGrowth from './assets/cases/moa-design-system-namhae-growth.webp';
+import moaDsCropStages from './assets/cases/moa-ds/ds-crop-stages.webp';
+import moaDsAssetBoard from './assets/cases/moa-ds/ds-crop-asset-board.webp';
+import moaDsEyeStages from './assets/cases/moa-ds/ds-eye-stages.webp';
+import moaDsFigmaProps1 from './assets/cases/moa-ds/ds-figma-props-1.webp';
+import moaDsFigmaProps2 from './assets/cases/moa-ds/ds-figma-props-2.webp';
+import moaDsFdsCover from './assets/cases/moa-ds/ds-fds-cover.webp';
+import moaDsFileCover from './assets/cases/moa-ds/ds-file-cover.webp';
+import moaDsIconsCrops from './assets/cases/moa-ds/ds-icons-crops.webp';
+import moaDsIconsTrucks from './assets/cases/moa-ds/ds-icons-trucks.webp';
+import moaDsIconsRewards from './assets/cases/moa-ds/ds-icons-rewards.webp';
 import moaEntryShot from './assets/story/03-moa-entry.webp';
 import moaCropShot from './assets/story/04-moa-crop.webp';
 import moaTourWater from './assets/cases/moa-tour/water-loop.mp4';
@@ -81,11 +84,11 @@ export const careerCases: Project[] = [
         { title: '비료주기', desc: '물주기와 짝을 이루는 보상 루프입니다. 단계별로 비료를 주면 영양분이 쌓이고, 다 쓰면 아래 미션 목록이 이어서 열립니다.', media: { type: 'video', src: moaTourFertilizer } },
         { title: '미션 수행하기', desc: '광고 상품을 일정 시간 보거나 생방송을 시청하면 앱으로 자동 복귀하며 보상을 받습니다. 외부 트래픽을 끌어오면서도 적립이라는 보상으로 복귀 동선을 설계한 루프입니다.', media: { type: 'video', src: moaTourMissionExt } },
       ] }] },
-      { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰, 공용 아이콘, 뱃지·탭 컴포넌트, 인풋 상태, 버튼 상태표를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 기준으로 작업해, 화면마다 색과 컴포넌트가 따로 노는 일을 줄였습니다.'], blocks: [{ kind: 'cards', items: [
-        { tag: 'Foundations', title: '색상 · 아이콘', text: 'Primary/Secondary/System/Dim/Common Color 토큰과 공용 시스템 아이콘 세트를 기준으로 정리했습니다.' },
-        { tag: 'Components', title: '뱃지 · 탭 · 인풋 · 버튼 상태표', text: '미션 버튼처럼 비즈니스 조건에 따라 모양이 달라지는 요소는 참여가능·대기·불가능·보상획득 상태와 가능/불가능 조건을 교차한 상태표로 먼저 정의하고, 그 기준으로 화면을 만들었습니다.' },
-        { tag: 'Characters', title: '낮/밤 배경 · 캐릭터 성장 단계', text: '작물 캐릭터는 낮과 밤 배경, 레벨에 따라 커지는 성장 단계로 보상을 눈에 보이게 했습니다. 협찬 상품처럼 낯선 소재는 홍조와 수줍은 표정으로 의인화해 친근하게 만들었습니다.' },
-      ] }], images: [{ src: moaDsColor, alt: '모아농장 Figma 색상 토큰(Primary/Secondary/System/Dim/Common Color) 스펙' }, { src: moaDsIcons, alt: '모아농장 공용 시스템 아이콘 세트' }, { src: moaDsBadges, alt: '뱃지, 카운트 N, 탭과 서브탭 컴포넌트 스펙' }, { src: moaDsInput, alt: '글자 수 제한이 있는 인풋/텍스트영역의 기본·에러·입력 중 상태' }, { src: moaDsButtonStates, alt: '미션 버튼의 상태(참여가능/대기/불가능/보상획득) × 조건(가능/불가능) 상태표' }, { src: moaDsDaynight, alt: '낮과 밤에 따라 배경이 바뀌는 농장 화면. 같은 작물 캐릭터가 시간대를 알려 줍니다.' }, { src: moaDsJondeugiGrowth, alt: '협찬 상품 캐릭터 쫀드기의 성장 단계 7종. 레벨이 오를수록 모습이 바뀌며 홍조와 표정으로 낯선 상품을 친근하게 보여 줍니다.' }, { src: moaDsNamhaeGrowth, alt: '남해 마늘 캐릭터의 성장 단계 7종. 새싹부터 수확까지 레벨에 따라 커지는 모습으로 성장 상태를 보여 줍니다.' }] },
+      { id: 'system', title: '직접 운영한 디자인 시스템', body: ['신규 작물과 이벤트가 계속 추가되는 구조라, 화면마다 성장 단계·아이콘·컴포넌트를 다시 그리지 않도록 Figma에 기준을 만들어 운영했습니다. 작물 7단계 성장 스프라이트부터 반복 아이콘 세트, variant로 쪼갠 컴포넌트 구조까지 공용 자산으로 관리했습니다.'], blocks: [{ kind: 'cards', items: [
+        { tag: 'Foundations', title: '작물 성장 단계 · 눈 유무 가이드', text: '마늘·토마토·당근·양파 등 전 작물 공통으로 7단계 성장 스프라이트시트를 만들고, 눈(표정)이 필요한 유닛과 필요 없는 유닛을 구분한 가이드를 따로 정리했습니다. 신규 작물이 추가될 때마다 같은 기준으로 그렸습니다.' },
+        { tag: 'Components', title: 'Variant 속성 · 중첩 인스턴스', text: '상자·트럭처럼 반복되는 요소는 Property와 Nested instances로 쪼개 variant로 관리했습니다. 분수대 같은 배경 요소도 낮/밤, 기본/숏컷 같은 속성으로 노출해 화면마다 다시 그리지 않게 했습니다.' },
+        { tag: 'Characters', title: '작물 · 보상 · 배송 아이콘 세트', text: '작물·수확물, 보상 상자, 배송 트럭 아이콘을 세트로 만들어 신규 이벤트나 협찬 작물이 추가돼도 같은 톤으로 빠르게 조합할 수 있게 했습니다.' },
+      ] }], images: [{ src: moaDsCropStages, alt: '작물 성장 단계 스프라이트시트 — 마늘·토마토·당근·양파의 레벨별 상태' }, { src: moaDsAssetBoard, alt: '작물별 성장 에셋 보드 — 사과·방울토마토·고구마·커피 등 14종의 단계별 리소스' }, { src: moaDsEyeStages, alt: '눈(표정) 필요 단계와 필요 없는 단계를 구분한 캐릭터 가이드' }, { src: moaDsFigmaProps1, alt: 'Figma 컴포넌트 속성 캡처 — 분수대(Fountain) variant 구조' }, { src: moaDsFigmaProps2, alt: 'Figma 컴포넌트 속성 캡처 — 상자·트럭 nested instance 구조' }, { src: moaDsFdsCover, alt: '모아농장 디자인시스템 FDS 표지' }, { src: moaDsFileCover, alt: '작물원본분리 파일 표지 — 서비스_24Q1_작물분리' }, { src: moaDsIconsCrops, alt: '작물·수확물 아이콘 세트' }, { src: moaDsIconsTrucks, alt: '배송 트럭 아이콘 세트' }, { src: moaDsIconsRewards, alt: '보상·결제 아이콘 세트' }] },
     ],
   },
   {
