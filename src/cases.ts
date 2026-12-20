@@ -40,6 +40,8 @@ import moaTourGift from './assets/cases/moa-tour/gift-pick.mp4';
 import moaTourWheel from './assets/cases/moa-tour/wheel-spin.mp4';
 import moaTourFertilizer from './assets/cases/moa-tour/fertilizer.mp4';
 import moaTourMissionExt from './assets/cases/moa-tour/mission-ext.mp4';
+import moaTourMissionList from './assets/cases/moa-tour/mission-list.mp4';
+import moaTourDailySurvey from './assets/cases/moa-tour/daily-survey.mp4';
 
 // 제출 포트폴리오(26쪽)와 이력서에서 옮긴 사례입니다. 수치는 원문 그대로이며, 확인이 필요한 부분은 [확인 필요]로 남겼습니다.
 // 쪽 번호는 제출 포트폴리오 PDF 기준입니다. 아직 공개 전이므로 이 파일에서 문장과 이미지를 바로 고치면 됩니다.
@@ -86,6 +88,10 @@ export const careerCases: Project[] = [
         { tag: 'Components', title: 'Variant 속성 · 중첩 인스턴스', text: '상자·트럭처럼 반복되는 요소는 Property와 Nested instances로 쪼개 variant로 관리했습니다. 분수대 같은 배경 요소도 낮/밤, 기본/숏컷 같은 속성으로 노출해 화면마다 다시 그리지 않게 했습니다.' },
         { tag: 'Characters', title: '작물 · 보상 · 배송 아이콘 세트', text: '작물·수확물, 보상 상자, 배송 트럭 아이콘을 세트로 만들어 신규 이벤트나 협찬 작물이 추가돼도 같은 톤으로 빠르게 조합할 수 있게 했습니다.' },
       ] }], images: [{ src: moaDsCropStages, alt: '작물 성장 단계 스프라이트시트 — 마늘·토마토·당근·양파의 레벨별 상태' }, { src: moaDsAssetBoard, alt: '작물별 성장 에셋 보드 — 사과·방울토마토·고구마·커피 등 14종의 단계별 리소스' }, { src: moaDsEyeStages, alt: '눈(표정) 필요 단계와 필요 없는 단계를 구분한 캐릭터 가이드' }, { src: moaDsFigmaProps1, alt: 'Figma 컴포넌트 속성 캡처 — 분수대(Fountain) variant 구조' }, { src: moaDsFigmaProps2, alt: 'Figma 컴포넌트 속성 캡처 — 상자·트럭 nested instance 구조' }, { src: moaDsFdsCover, alt: '모아농장 디자인시스템 FDS 표지' }, { src: moaDsFileCover, alt: '작물원본분리 파일 표지 — 서비스_24Q1_작물분리' }, { src: moaDsIconsCrops, alt: '작물·수확물 아이콘 세트' }, { src: moaDsIconsTrucks, alt: '배송 트럭 아이콘 세트' }, { src: moaDsIconsRewards, alt: '보상·결제 아이콘 세트' }] },
+      { id: 'mission-tab', title: '미션 탭', body: ['물주기·비료주기 루프 바깥에서 보상을 채워 주는 미션 탭입니다. 무료미션 목록 전체를 둘러보는 흐름과, 그 중 상품을 평가하고 알림을 설정하는 유료미션형 하나를 따로 담았습니다.'], blocks: [{ kind: 'tour', items: [
+        { title: '미션함 둘러보기', desc: '방문·시청·설문형 무료미션이 한 목록에 쌓여 있고, 완료하면 바로 물로 보상받습니다. 매일 들어와 훑어볼 이유를 만드는 리텐션용 목록입니다.', media: { type: 'video', src: moaTourMissionList } },
+        { title: '일일 설정 미션 · 상품 평가', desc: '알림을 설정하고 제시된 상품 중 마음에 드는 것을 고르면 미션이 완료되며 물을 받습니다. 광고주 상품 노출과 알림 수신 동의를 함께 얻는 유료미션형 구조입니다.', media: { type: 'video', src: moaTourDailySurvey } },
+      ] }] },
     ],
   },
   {
