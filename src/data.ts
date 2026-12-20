@@ -40,6 +40,7 @@ import worxEsgSojae3Cut3 from './assets/cases/worx-esg-panels/sojae3-05-cut3.web
 import worxEsgSojae3Cut4 from './assets/cases/worx-esg-panels/sojae3-06-cut4.webp';
 import worxEsgSojae3End from './assets/cases/worx-esg-panels/sojae3-07-end.webp';
 import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
+import worxshiftTobeHero from './assets/cases/worxshift-tobe-hero.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
 import { careerCases } from './cases';
@@ -336,7 +337,7 @@ const published: Project[] = [
     company: 'worxphere',
     status: 'published',
     category: 'growth',
-    thumb: worxshiftCourseCards,
+    thumb: worxshiftTobeHero,
     title: '기업과 재직자의 다음 행동을 나눈 WorxShift 신청 페이지 개선',
     summary: '중소기업 재직자 대상 AI 직무교육 브랜드 WorxShift의 공개 페이지를, 기업 담당자와 재직자라는 서로 다른 두 방문자의 다음 행동 기준으로 다시 짚어봤습니다.',
     role: '정보구조·신청 흐름 검토',
@@ -371,9 +372,11 @@ const published: Project[] = [
         title: '검토한 방향',
         body: [
           '기업 담당자에게는 "30초 안에 도입 문의"로 진입 장벽을 낮춘 경로를, 재직자에게는 직무 고민에서 시작해 과정 카드, 일정·장소, 신청 자격 확인을 거쳐 신청으로 이어지는 순서형 경로를 제안하고 다듬었습니다.',
+          '예를 들어 첫 화면(히어로)에서는 작은 로고만으로는 브랜드가 바로 읽히지 않는 점을 글자로 풀어 쓰고, CTA 버튼도 "도입 문의하기"에서 "30초 안에 도입하기"로 바꿔 다음 행동과 소요 시간이 바로 보이게 제안했습니다.',
           '이 페이지의 전체 설계와 개발은 나인하이어가 맡고 있어, 제안한 항목 중 실제로 반영된 범위는 수정 전 화면 캡처를 확보하는 대로 정리할 예정입니다.',
         ],
         images: [
+          { src: worxshiftTobeHero, alt: '제안한 히어로 영역 수정안. 로고만 있던 뱃지를 브랜드명이 읽히는 텍스트로 풀고, CTA 버튼 문구를 "30초 안에 도입하기"로 구체화했습니다.' },
           { src: worxshiftEmployeeIntro, alt: '현재 공개된 WorxShift 페이지의 재직자 인트로 화면. 본인 작업 여부를 아직 구분하지 못해, 제안한 순서형 경로를 설명하기 위한 참고 화면으로만 싣습니다.' },
           { src: worxshiftCourseCards, alt: '현재 공개된 WorxShift 페이지의 대표 교육 과정 카드 화면. 과정별 45명 선착순 모집을 안내하는 구조를 보여주는 참고 화면입니다.' },
           { src: worxshiftEligibility, alt: '현재 공개된 WorxShift 페이지의 신청 전 자격 확인 화면. 신청 자격 확인을 거쳐 신청으로 이어지는 순서형 경로의 한 단계를 보여주는 참고 화면입니다.' },
