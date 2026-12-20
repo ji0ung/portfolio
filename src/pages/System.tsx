@@ -80,7 +80,7 @@ export function System() {
           <div className="stack-lg">
             <div>
               <h2 className="h2">워드마크</h2>
-              <p className="body muted measure">로고 대신 "{'{연도} Portfolio'}" 텍스트를 Pretendard SemiBold로 씁니다. 그림 기호나 이니셜 마크는 만들지 않았습니다 — 매 사례의 결과와 글이 알아보는 기준이라고 봤기 때문입니다.</p>
+              <p className="body muted measure">로고 대신 "{'{연도} Portfolio'}" 텍스트를 Pretendard SemiBold로 씁니다. 그림 기호나 이니셜 마크는 만들지 않았습니다. 로고보다 사례의 결과와 글로 기억되길 바랐기 때문입니다.</p>
               <div className="demo">
                 <span className="h3" style={{ fontWeight: 600 }}>2026 Portfolio</span>
               </div>
@@ -107,7 +107,7 @@ export function System() {
             </div>
             <div>
               <h2 className="h2">말투</h2>
-              <p className="body muted measure">확인 안 된 수치는 "확인하지 못했습니다"라고 그대로 적고, 효과를 과장하는 대신 비교 조건의 한계를 먼저 밝힙니다. 이 정직함이 이 포트폴리오의 브랜드입니다.</p>
+              <p className="body muted measure">확인 안 된 수치는 "확인하지 못했습니다"라고 그대로 적고, 효과를 과장하는 대신 비교 조건의 한계를 먼저 밝힙니다. 이 포트폴리오에서 가장 지키려 한 원칙입니다.</p>
             </div>
           </div>
         )}
