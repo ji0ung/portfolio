@@ -26,8 +26,20 @@ import worxEsgCoverSojae1 from './assets/cases/worx-esg-cover-sojae1.webp';
 import worxEsgCoverSojae3 from './assets/cases/worx-esg-cover-sojae3.webp';
 import worxEsgProcessRaw from './assets/cases/worx-esg-process-raw.webp';
 import worxEsgProcessFinal from './assets/cases/worx-esg-process-final.webp';
-import worxEsgFullSojae1 from './assets/cases/worx-esg-full-sojae1.webp';
-import worxEsgFullSojae3 from './assets/cases/worx-esg-full-sojae3.webp';
+import worxEsgSojae1Thumb from './assets/cases/worx-esg-panels/sojae1-01-thumb.webp';
+import worxEsgSojae1Chars from './assets/cases/worx-esg-panels/sojae1-02-chars.webp';
+import worxEsgSojae1Cut1 from './assets/cases/worx-esg-panels/sojae1-03-cut1.webp';
+import worxEsgSojae1Cut2 from './assets/cases/worx-esg-panels/sojae1-04-cut2.webp';
+import worxEsgSojae1Cut3 from './assets/cases/worx-esg-panels/sojae1-05-cut3.webp';
+import worxEsgSojae1Cut4 from './assets/cases/worx-esg-panels/sojae1-06-cut4.webp';
+import worxEsgSojae1End from './assets/cases/worx-esg-panels/sojae1-07-end.webp';
+import worxEsgSojae3Thumb from './assets/cases/worx-esg-panels/sojae3-01-thumb.webp';
+import worxEsgSojae3Chars from './assets/cases/worx-esg-panels/sojae3-02-chars.webp';
+import worxEsgSojae3Cut1 from './assets/cases/worx-esg-panels/sojae3-03-cut1.webp';
+import worxEsgSojae3Cut2 from './assets/cases/worx-esg-panels/sojae3-04-cut2.webp';
+import worxEsgSojae3Cut3 from './assets/cases/worx-esg-panels/sojae3-05-cut3.webp';
+import worxEsgSojae3Cut4 from './assets/cases/worx-esg-panels/sojae3-06-cut4.webp';
+import worxEsgSojae3End from './assets/cases/worx-esg-panels/sojae3-07-end.webp';
 import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
@@ -434,13 +446,31 @@ const published: Project[] = [
       {
         id: 'design',
         title: '디자인 결정',
-        blocks: [{ kind: 'compare', before: { title: '소재 3', items: ['추상적인 제목', '사무실 배경', '기존 캐릭터 색'] }, after: { title: '소재 1', items: ['타깃 키워드를 앞세운 질문형 제목', '스마트팜 현장 배경', '초록 계열 캐릭터'] } }],
-        body: ['바꾼 것은 제목, 배경, 캐릭터 세 가지입니다. 제목을 추상적인 문장에서 타깃이 바로 자기 이야기로 읽을 수 있는 질문형으로, 배경을 일반 사무실에서 특정 현장(강북 스마트팜)으로, 캐릭터 색을 기존 톤에서 초록 계열로 바꿔 캠페인이 말하는 대상과 장소를 더 구체적으로 보이게 하려 했습니다.'],
+        blocks: [
+          { kind: 'compare', before: { title: '소재 3', items: ['추상적인 제목', '사무실 배경', '기존 캐릭터 색'] }, after: { title: '소재 1', items: ['타깃 키워드를 앞세운 질문형 제목', '스마트팜 현장 배경', '초록 계열 캐릭터'] } },
+          { kind: 'tour', items: [
+            { title: '① 썸네일', desc: '"우리 회사에 특별한 신입사원이 들어왔다" — 잡코 팀장이 모니 청년을 소개하며 시작합니다.', media: { type: 'flow', frames: [worxEsgSojae1Thumb] } },
+            { title: '② 캐릭터 소개', desc: '잡코 팀장(스마트팜 팀장), 모니 청년(포기하지 않고 도전하는 경계선 지능 청년), 동행코치(업무 수행을 돕는 동행코치) 세 사람을 소개합니다.', media: { type: 'flow', frames: [worxEsgSojae1Chars] } },
+            { title: '③ 일상 4컷 · 어느 출근날', desc: '첫 출근부터 새로운 업무 앞에서 긴장하던 모니가 "그래도 하나씩 해보자"며 적응해 가는 모습입니다.', media: { type: 'flow', frames: [worxEsgSojae1Cut1] } },
+            { title: '④ 회상: 첫 출근날', desc: '점심시간에 동료들이 모니를 처음 만났던 날을 떠올리며, 업무 순서대로 정확히 하면 된다고 서로 다독이는 장면입니다.', media: { type: 'flow', frames: [worxEsgSojae1Cut2] } },
+            { title: '⑤ 모니의 방법', desc: '할 일을 하나씩 적어 순서대로 끝내는 모니만의 업무 방식을 보여 주고, 팀장이 완료 보고를 받는 장면입니다.', media: { type: 'flow', frames: [worxEsgSojae1Cut3] } },
+            { title: '⑥ 함께 일해 보니', desc: '한 달이 지난 뒤 동료가 모니에게 고맙다는 인사를 건네고, "서로 다름을 이해하고 소통하는 게 가장 중요한 것 같다"는 소감으로 마무리됩니다.', media: { type: 'flow', frames: [worxEsgSojae1Cut4] } },
+            { title: '⑦ 마무리 카드', desc: '"경계선 지능 청년, 우리 곁의 동료가 될 수 있어요"라는 메시지와 전용관 유입 버튼으로 끝맺습니다.', media: { type: 'flow', frames: [worxEsgSojae1End] } },
+          ] },
+          { kind: 'tour', items: [
+            { title: '① 썸네일 · 소재 3', desc: '"잡코 팀장의 오만과 편견 — 정신없이 바쁜 잡코와 모니의 한 달"이라는 문학적 제목으로 시작합니다.', media: { type: 'flow', frames: [worxEsgSojae3Thumb] } },
+            { title: '② 캐릭터 소개', desc: '모든 일을 처리하는 잡코 팀장과, 하루 일과를 꼼꼼히 챙기는 모니 청년을 소개합니다.', media: { type: 'flow', frames: [worxEsgSojae3Chars] } },
+            { title: '③ 첫 달, 익숙해지는 시간', desc: '인터뷰 형식으로 잡코 팀장이 "처음엔 걱정이 많았지만 노트를 보고 꼼꼼히 따라해줬다"고 회고합니다.', media: { type: 'flow', frames: [worxEsgSojae3Cut1] } },
+            { title: '④ 기억보다 정확한 회의록', desc: '회의 내용을 받아 적기 어려워하던 동료 대신, 모니가 정리한 회의록이 팀에 도움이 되는 장면입니다.', media: { type: 'flow', frames: [worxEsgSojae3Cut2] } },
+            { title: '⑤ 모니 매뉴얼', desc: '모니가 정리한 업무 매뉴얼을 동료들이 참고하며 "덕분에 빠르게 끝낼 수 있었다"고 말하는 장면입니다.', media: { type: 'flow', frames: [worxEsgSojae3Cut3] } },
+            { title: '⑥ 한 달 뒤, 우리 팀 동료', desc: '인터뷰에서 잡코 팀장이 "모니는 저와 비슷한 모습을 가진 팀원"이라며 동료로 인정하는 소감을 밝힙니다.', media: { type: 'flow', frames: [worxEsgSojae3Cut4] } },
+            { title: '⑦ 마무리 카드', desc: '"배려는 대신 해 주는 게 아니라 스스로 해낼 환경을 만드는 것"이라는 메시지로 마무리됩니다.', media: { type: 'flow', frames: [worxEsgSojae3End] } },
+          ] },
+        ],
+        body: ['바꾼 것은 제목, 배경, 캐릭터 세 가지입니다. 제목을 추상적인 문장에서 타깃이 바로 자기 이야기로 읽을 수 있는 질문형으로, 배경을 일반 사무실에서 특정 현장(강북 스마트팜)으로, 캐릭터 색을 기존 톤에서 초록 계열로 바꿔 캠페인이 말하는 대상과 장소를 더 구체적으로 보이게 하려 했습니다. 아래는 소재 1과 소재 3을 컷별로 나눠, 각 컷에서 어떤 이야기가 전개되는지 보여 줍니다.'],
         images: [
           { src: worxEsgCoverSojae1, alt: '소재 1 커버. 질문형 제목과 스마트팜 현장 배경을 앞세웠습니다.' },
           { src: worxEsgCoverSojae3, alt: '소재 3 커버. 반응이 움직이지 않았던 추상적인 제목의 1주차 소재입니다.' },
-          { src: worxEsgFullSojae1, alt: '소재 1 전체 컷. 썸네일, 캐릭터 소개, 일상 4컷 3편, 한 달 뒤, 마무리 카드까지 이어지는 완성본입니다.' },
-          { src: worxEsgFullSojae3, alt: '소재 3 전체 컷. 썸네일, 캐릭터 소개, 첫 출근 4컷, 한 달 뒤 4컷, 마무리 카드로 이어지는 완성본입니다.' },
         ],
       },
       {
