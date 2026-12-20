@@ -14,7 +14,6 @@ import pixoFunnelBreakdown from './assets/cases/pixo-funnel-breakdown.webp';
 import pixoAiPortraitTheme from './assets/cases/pixo-ai-portrait-theme.webp';
 import pixoAppHome from './assets/cases/pixo-app-home.webp';
 import pixoStudioBeforeAfter from './assets/cases/pixo-studio-before-after.webp';
-import pixoOnboardingFlow from './assets/cases/pixo-tour/onboarding-flow.mp4';
 import pixoCatalogBrowse from './assets/cases/pixo-tour/catalog-browse.mp4';
 import pixoOnboardingFunnel from './assets/cases/onboarding-funnel.webp';
 import pixoMagicalPortrait from './assets/career/pixo-drive-magical-portrait.webp';
@@ -272,7 +271,6 @@ const published: Project[] = [
         title: '내가 디자인한 것',
         body: ['템플릿 선택부터 결과물을 받아보기까지의 화면과, 품질을 비교해 보여주는 화면을 디자이너와 협업해 설계했습니다.'],
         blocks: [{ kind: 'tour', items: [
-          { title: '온보딩 흐름 (개선 전) · 가입 전 설득', desc: '개선 작업 이전 온보딩 흐름입니다. 소개 카드와 4.9점 리뷰로 신뢰를 먼저 보여준 뒤, 아기 생일을 묻고 추적 동의(ATT)를 요청하고, "흩어진 아기의 순간들을 한 곳에 모아보세요"로 가입을 설득했습니다. 이 흐름의 단계별 이탈을 분석한 것이 아래 결과 섹션의 온보딩 퍼널입니다.', media: { type: 'video', src: pixoOnboardingFlow } },
           { title: '홈 · AI 포트레이트 진입', desc: '하단 탭에 AI 포트레이트·아트워크·스토리를 두고, 상단 배너와 내 디자인 목록으로 바로 다음 생성을 유도하는 홈 화면입니다.', media: { type: 'flow', frames: [pixoAppHome] } },
           { title: '테마 상세 · 생성 시작', desc: '템플릿 하나(오로라 장미)를 고르면 "지금 만들기" 버튼으로 바로 생성을 시작합니다. 제가 운영을 맡았던 AI 생성·구독 흐름이 실제로 보이는 화면입니다.', media: { type: 'flow', frames: [pixoAiPortraitTheme] } },
           { title: '결과물 카탈로그 둘러보기', desc: '마일스톤·계절·텍스처 배경 등 테마별로 같은 아기 사진으로 만든 여러 컨셉을 그리드로 먼저 보여줘, 구독 전 사용자가 페이월에 닿기 전에 결과물의 다양성을 체감하게 했습니다.', media: { type: 'video', src: pixoCatalogBrowse } },
