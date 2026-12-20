@@ -478,14 +478,14 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .career-what { max-width: 720px; font-size: 15px; line-height: 24px; color: var(--color-text-secondary); }
 
 /* ---------- about intro: copy with a cut-out portrait standing on the section's bottom line ---------- */
-.intro { padding-bottom: 0; }
+.intro { padding-bottom: 0; gap: var(--space-10); }
 .intro-copy { display: grid; gap: var(--space-6); align-content: start; min-width: 0; }
-.intro-photo { justify-self: end; width: min(300px, 78%); margin: 0 auto; line-height: 0; }
+.intro-photo { justify-self: end; width: min(300px, 78%); margin: var(--space-4) auto 0; line-height: 0; }
 .intro-photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.06) brightness(1.03); }
 @media (min-width: 1024px) {
   .intro { grid-template-columns: minmax(0, 1fr) 460px; column-gap: var(--space-12); align-items: end; }
   .intro-copy { align-self: start; padding-bottom: var(--space-12); }
-  .intro-photo { width: 100%; }
+  .intro-photo { width: 100%; margin-top: 0; }
 }
 
 .career-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
