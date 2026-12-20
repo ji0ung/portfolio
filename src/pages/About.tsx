@@ -154,6 +154,7 @@ export function About() {
                 {c.what && <p className="career-what">{c.what}</p>}
                 <p className="body-strong">{c.role}</p>
                 {c.badge && <p className="career-badge">{c.badge}</p>}
+                {c.why && <p className="career-why"><span>{c.whyLabel ?? '지원 이유'}</span> {c.why}</p>}
                 <p className="body muted">{c.body}</p>
                 {c.shots && (
                   <ul className={c.shots.length === 1 ? 'career-shots is-solo' : 'career-shots'}>
@@ -169,7 +170,6 @@ export function About() {
                     ))}
                   </ul>
                 )}
-                {c.why && <p className="career-why"><span>{c.whyLabel ?? '지원 이유'}</span> {c.why}</p>}
               </div>
             </li>
           ))}
