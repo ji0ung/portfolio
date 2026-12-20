@@ -396,12 +396,12 @@ const published: Project[] = [
           '이 페이지의 전체 설계와 개발은 나인하이어와 협업해 진행했으며, 위 개선안은 공개 페이지의 탐색·신청 동선을 기준으로 제안한 내용입니다.',
         ],
         images: [
-          { src: worxshiftTobeHero, alt: '제안한 히어로 영역 수정안. 로고만 있던 뱃지를 브랜드명이 읽히는 텍스트로 풀고, CTA 버튼 문구를 "30초 안에 도입 문의하기"로 구체화했습니다.' },
+          { src: worxshiftTobeHero, alt: '제안한 히어로 영역 수정안. 로고만 있던 뱃지를 브랜드명이 읽히는 텍스트로 풀고, CTA 버튼 문구를 "30초 안에 도입하기"로 구체화했습니다.' },
           { src: worxshiftEmployeeIntro, alt: 'WorxShift 공개 페이지 재직자 인트로 화면 (참고)' },
           { src: worxshiftCourseCards, alt: '현재 공개된 WorxShift 페이지의 대표 교육 과정 카드 화면. 과정별 45명 선착순 모집을 안내하는 구조를 보여주는 참고 화면입니다.' },
           { src: worxshiftMauBadgeAsis, alt: '변경 전 · 신뢰 지표 영역. 하단에 뱃지 3개가 작게 묶여 있어 눈에 잘 띄지 않습니다.', group: 'mau' },
           { src: worxshiftMauBadgeTobe, alt: '변경 후 · 제목 위에 "MAU 1,000만" 뱃지 하나를 올리고, 하단 뱃지 3개와 안내 문구를 지워 핵심만 남겼습니다.', group: 'mau' },
-          { src: worxshiftEligibilityTobe, alt: '제안한 신청 영역 레이아웃. 신청 조건 4가지는 체크 카드로, 신청 절차 6단계는 번호가 붙은 아이콘 카드형 타임라인으로 영역을 나눴습니다.' },
+          { src: worxshiftEligibilityTobe, alt: '제안한 신청 영역 레이아웃. 신청 조건 세 가지는 체크 카드로, 신청 절차 5단계는 번호가 붙은 세로 타임라인으로 영역을 나눴습니다.' },
         ],
       },
       {
@@ -415,7 +415,7 @@ const published: Project[] = [
           '과정 정보 섹션은 타이틀을 "업무에 바로 쓰는 것만 담아"에서 "업무에 쓰기까지 4회면 충분합니다"로 바꿔, 학습 이후 실무 적용까지 이어지는 과정을 강조하자고 제안했습니다.',
         ],
         images: [
-          { src: worxshiftProblemTimelineTobe, alt: '제안한 문제 인사이트 영역. 세로로 쌓여 있던 통계 카드 3개를 "못 뽑는다 → 뽑아도 떠난다 → 막을 여력이 없다"로 이어지는 가로 타임라인으로 바꿨습니다.' },
+          { src: worxshiftProblemTimelineTobe, alt: '제안한 문제 인사이트 영역. 통계 카드 3개를 "못 뽑는다 → 뽑아도 떠난다 → 막을 여력이 없다"로 이어지는 세로 3단 타임라인으로 정리했습니다.' },
         ],
       },
       {
