@@ -23,6 +23,9 @@ import pixoMilestoneSeason from './assets/career/pixo-drive-milestone-season.web
 import worxshiftEmployeeIntro from './assets/cases/worxshift-employee-intro.webp';
 import worxshiftCourseCards from './assets/cases/worxshift-course-cards.webp';
 import worxEsgCoverSojae1 from './assets/cases/worx-esg-cover-sojae1.webp';
+import worxEsgCoverSojae3 from './assets/cases/worx-esg-cover-sojae3.webp';
+import worxEsgProcessRaw from './assets/cases/worx-esg-process-raw.webp';
+import worxEsgProcessFinal from './assets/cases/worx-esg-process-final.webp';
 import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
@@ -385,6 +388,36 @@ const published: Project[] = [
         body: [
           '12월 14일, 1주차 내내 반응이 없던 추상적인 소재를 핵심 키워드와 구체적인 상황 질문을 앞세운 소재로 교체했습니다. 캐릭터는 같은 그림체·원칙(모니를 같은 눈높이의 동료로 그리고, 심부름·허드렛일 장면은 넣지 않는 것)을 유지하면서 배경과 훅만 바꿨습니다.',
           '제작은 기획·대사·프롬프트는 Claude로, 이미지 생성은 Gemini 나노바나나로 나눠 진행했고, 원하는 그림이 나올 때까지 기획→생성→검토→재생성을 반복했습니다. 말풍선은 비워 두고 캔버스에서 대사를 텍스트로 얹어, 문구 수정 시 이미지를 다시 만들지 않아도 되게 했습니다.',
+        ],
+      },
+      {
+        id: 'design',
+        title: '디자인 결정',
+        blocks: [{ kind: 'compare', before: { title: '소재 3', items: ['추상적인 제목', '사무실 배경', '기존 캐릭터 색'] }, after: { title: '소재 1', items: ['타깃 키워드를 앞세운 질문형 제목', '스마트팜 현장 배경', '초록 계열 캐릭터'] } }],
+        body: ['바꾼 것은 제목, 배경, 캐릭터 세 가지입니다. 제목을 추상적인 문장에서 타깃이 바로 자기 이야기로 읽을 수 있는 질문형으로, 배경을 일반 사무실에서 특정 현장(강북 스마트팜)으로, 캐릭터 색을 기존 톤에서 초록 계열로 바꿔 캠페인이 말하는 대상과 장소를 더 구체적으로 보이게 하려 했습니다.'],
+        images: [
+          { src: worxEsgCoverSojae1, alt: '소재 1 커버. 질문형 제목과 스마트팜 현장 배경을 앞세웠습니다.' },
+          { src: worxEsgCoverSojae3, alt: '소재 3 커버. 반응이 움직이지 않았던 추상적인 제목의 1주차 소재입니다.' },
+        ],
+      },
+      {
+        id: 'process',
+        title: '제작 방식',
+        blocks: [
+          {
+            kind: 'steps',
+            items: [
+              { title: 'PRD 한 문서로 시작', text: '소재마다 기획 의도, 컷별 흐름표, 컷별 프롬프트, 원칙과 금지문, 근거 자료, 대본 확인을 같은 구성의 PRD 문서로 작성했습니다.' },
+              { title: '반복 규칙은 공통 룰북으로', text: '캐릭터 외형, 그림체, 말풍선을 비워두는 규칙처럼 소재마다 반복되는 부분은 공통 룰북으로 모으고, 이 룰북을 Claude 스킬로 저장해 다음 소재부터는 기획 의도와 흐름만 새로 쓰면 되게 했습니다.' },
+              { title: '생성은 나노바나나, 기획·검수는 Claude', text: 'Claude로 스토리·대사·영문 프롬프트를 쓰고 Gemini 나노바나나로 컷을 생성한 뒤, 틀어진 부분을 Claude로 다시 찾아 프롬프트를 고치는 과정을 2~4회 반복했습니다.' },
+              { title: '판단은 사람의 몫', text: '모니가 허드렛일하는 것처럼 보일 수 있는 장면은 회의록·감사 자료 에피소드로 바꾸는 식으로, 연출 의도와 훅, 완성도는 직접 정했습니다.' },
+            ],
+          },
+        ],
+        body: ['실제 사례 수집 → PRD 작성 → 이미지 생성 → 대사와 검수 순서로 만들었습니다. 소재 1은 강북 스마트팜센터의 실제 사연을, 소재 3은 덤벙대는 팀장과 꼼꼼한 청년의 대비에서 출발했습니다. 말풍선은 비워 두고 캔버스에서 대사를 텍스트로 얹어, 문구 수정 시 이미지를 다시 만들지 않아도 되게 했습니다.'],
+        images: [
+          { src: worxEsgProcessRaw, alt: '나노바나나로 생성한 컷. 말풍선은 비워 둔 채로 받습니다.' },
+          { src: worxEsgProcessFinal, alt: '대사와 텍스트를 얹어 완성한 카드. 회의록 에피소드로 바꿔 모니가 허드렛일하는 것처럼 보이지 않게 했습니다.' },
         ],
       },
       {
