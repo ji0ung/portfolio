@@ -70,7 +70,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               {b.items.map((it, n) => (
                 <li key={it.title} className={n % 2 ? 'is-flip' : ''}>
                   <i aria-hidden="true">{String(n + 1).padStart(2, '0')}</i>
-                  <div className="bk-tour-media">
+                  <div className={'bk-tour-media' + (it.aspect === 'square' ? ' is-square' : '')}>
                     {it.media.type === 'video' ? (
                       <video
                         src={it.media.src}
