@@ -67,7 +67,7 @@ const companyHighlights: { id: CompanyId; caseId: string; metric: string; label:
   { id: 'buzzni', caseId: 'moa-ad-inventory', metric: '4.18배', label: '농장 전체 직접매출 · 2,683만 → 1억 1,204만 원' },
   { id: 'buzzni', caseId: 'moa-mvp', metric: '일 35,000명', label: '모아농장 DAU' },
   { id: 'worxphere', caseId: 'worx-esg-campaign', metric: '+1.04%p', label: 'ESG 캠페인 인스타툰 CTR · 1주차 1.77% → 교체 직후 2.81%' },
-  { id: 'pixo', caseId: 'pixo-behavior', metric: '68.3%→77.4%', label: '구독 페이지 도달률 · 온보딩 시작 → 구독 페이지' },
+  { id: 'pixo', caseId: 'pixo-behavior', metric: '+9.1%p', label: '구독 페이지 도달률 · 온보딩 시작 68.3% → 구독 페이지 77.4%' },
 ];
 
 function CompanyHighlights() {
