@@ -27,9 +27,6 @@ import moaDsCropStages from './assets/cases/moa-ds/ds-crop-stages.webp';
 import moaDsAssetBoard from './assets/cases/moa-ds/ds-crop-asset-board.webp';
 import moaDsEyeStages from './assets/cases/moa-ds/ds-eye-stages.webp';
 import moaDsFigmaProps1 from './assets/cases/moa-ds/ds-figma-props-1.webp';
-import moaDsFigmaProps2 from './assets/cases/moa-ds/ds-figma-props-2.webp';
-import moaDsFdsCover from './assets/cases/moa-ds/ds-fds-cover.webp';
-import moaDsFileCover from './assets/cases/moa-ds/ds-file-cover.webp';
 import moaDsIconsCrops from './assets/cases/moa-ds/ds-icons-crops.webp';
 import moaDsIconsTrucks from './assets/cases/moa-ds/ds-icons-trucks.webp';
 import moaDsIconsRewards from './assets/cases/moa-ds/ds-icons-rewards.webp';
@@ -90,7 +87,7 @@ export const careerCases: Project[] = [
         { tag: 'Foundations', title: '작물 성장 단계 · 눈 유무 가이드', text: '마늘·토마토·당근·양파 등 전 작물 공통으로 7단계 성장 스프라이트시트를 만들고, 눈(표정)이 필요한 유닛과 필요 없는 유닛을 구분한 가이드를 따로 정리했습니다. 신규 작물이 추가될 때마다 같은 기준으로 그렸습니다.' },
         { tag: 'Components', title: 'Variant 속성 · 중첩 인스턴스', text: '상자·트럭처럼 반복되는 요소는 Property와 Nested instances로 쪼개 variant로 관리했습니다. 분수대 같은 배경 요소도 낮/밤, 기본/숏컷 같은 속성으로 노출해 화면마다 다시 그리지 않게 했습니다.' },
         { tag: 'Characters', title: '작물 · 보상 · 배송 아이콘 세트', text: '작물·수확물, 보상 상자, 배송 트럭 아이콘을 세트로 만들어 신규 이벤트나 협찬 작물이 추가돼도 같은 톤으로 빠르게 조합할 수 있게 했습니다.' },
-      ] }], images: [{ src: moaDsCropStages, alt: '작물 성장 단계 스프라이트시트 — 마늘·토마토·당근·양파의 레벨별 상태' }, { src: moaDsAssetBoard, alt: '작물별 성장 에셋 보드 — 사과·방울토마토·고구마·커피 등 14종의 단계별 리소스' }, { src: moaDsEyeStages, alt: '눈(표정) 필요 단계와 필요 없는 단계를 구분한 캐릭터 가이드' }, { src: moaDsFigmaProps1, alt: 'Figma 컴포넌트 속성 캡처 — 분수대(Fountain) variant 구조' }, { src: moaDsFigmaProps2, alt: 'Figma 컴포넌트 속성 캡처 — 상자·트럭 nested instance 구조' }, { src: moaDsFdsCover, alt: '모아농장 디자인시스템 FDS 표지' }, { src: moaDsFileCover, alt: '작물원본분리 파일 표지 — 서비스_24Q1_작물분리' }, { src: moaDsIconsCrops, alt: '작물·수확물 아이콘 세트' }, { src: moaDsIconsTrucks, alt: '배송 트럭 아이콘 세트' }, { src: moaDsIconsRewards, alt: '보상·결제 아이콘 세트' }] },
+      ] }], images: [{ src: moaDsCropStages, alt: '작물 성장 단계 스프라이트시트 — 마늘·토마토·당근·양파의 레벨별 상태' }, { src: moaDsAssetBoard, alt: '작물별 성장 에셋 보드 — 사과·방울토마토·고구마·커피 등 14종의 단계별 리소스' }, { src: moaDsEyeStages, alt: '눈(표정) 필요 단계와 필요 없는 단계를 구분한 캐릭터 가이드' }, { src: moaDsFigmaProps1, alt: 'Figma 컴포넌트 속성 캡처 — 분수대(Fountain) variant 구조' }, { src: moaDsIconsCrops, alt: '작물·수확물 아이콘 세트' }, { src: moaDsIconsTrucks, alt: '배송 트럭 아이콘 세트' }, { src: moaDsIconsRewards, alt: '보상·결제 아이콘 세트' }] },
       { id: 'mission-tab', title: '미션 탭', body: ['물주기·비료주기 루프 바깥에서 보상을 채워 주는 장치들입니다. 미션 탭에는 무료미션 목록 전체를 둘러보는 흐름과, 그 중 상품을 평가하고 알림을 설정하는 유료미션형 하나를 담았습니다. 그 밖에 거북이가 매일 조금씩 물을 채워 주는 장치와, 낙엽을 주워 양분을 얻고 친구를 초대해 레벨을 올리는 장치도 같은 축에서 운영했습니다.'], blocks: [{ kind: 'tour', items: [
         { title: '미션함 둘러보기', desc: '방문·시청·설문형 무료미션이 한 목록에 쌓여 있고, 완료하면 바로 물로 보상받습니다. 매일 들어와 훑어볼 이유를 만드는 리텐션용 목록입니다.', media: { type: 'video', src: moaTourMissionList } },
         { title: '일일 설정 미션 · 상품 평가', desc: '알림을 설정하고 제시된 상품 중 마음에 드는 것을 고르면 미션이 완료되며 물을 받습니다. 광고주 상품 노출과 알림 수신 동의를 함께 얻는 유료미션형 구조입니다.', media: { type: 'video', src: moaTourDailySurvey } },
