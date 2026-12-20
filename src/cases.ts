@@ -41,8 +41,6 @@ import moaTourMission2 from './assets/cases/moa-tour/mission-2.webp';
 import moaTourMission3 from './assets/cases/moa-tour/mission-3.webp';
 import moaTourMission4 from './assets/cases/moa-tour/mission-4.webp';
 import moaTourMission5 from './assets/cases/moa-tour/mission-5.webp';
-import moaTourOverviewDesktop from './assets/cases/moa-tour/tour-overview-desktop.webp';
-import moaTourOverviewMobile from './assets/cases/moa-tour/tour-overview-mobile.webp';
 import moaTourFertilizer from './assets/cases/moa-tour/fertilizer.mp4';
 import moaTourMissionExt from './assets/cases/moa-tour/mission-ext.mp4';
 
@@ -84,7 +82,7 @@ export const careerCases: Project[] = [
         { title: '돌려돌려 돌림판', desc: '룰렛을 돌려 무작위 보상을 받고, 카카오톡 공유로 추가 기회를 얻습니다.', media: { type: 'video', src: moaTourWheel } },
         { title: '비료주기', desc: '물주기와 짝을 이루는 보상 루프입니다. 단계별로 비료를 주면 영양분이 쌓이고, 다 쓰면 아래 미션 목록이 이어서 열립니다.', media: { type: 'video', src: moaTourFertilizer } },
         { title: '미션 수행하기', desc: '광고 상품을 일정 시간 보거나 생방송을 시청하면 앱으로 자동 복귀하며 보상을 받습니다. 외부 트래픽을 끌어오면서도 적립이라는 보상으로 복귀 동선을 설계한 루프입니다.', media: { type: 'video', src: moaTourMissionExt } },
-      ] }], images: [{ src: moaTourOverviewDesktop, alt: '핵심 루프 둘러보기 섹션 데스크톱 전체 화면' }, { src: moaTourOverviewMobile, alt: '핵심 루프 둘러보기 섹션 모바일 전체 화면' }] },
+      ] }] },
       { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰, 공용 아이콘, 뱃지·탭 컴포넌트, 인풋 상태, 버튼 상태표를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 기준으로 작업해, 화면마다 색과 컴포넌트가 따로 노는 일을 줄였습니다.'], blocks: [{ kind: 'cards', items: [
         { tag: 'Foundations', title: '색상 · 아이콘', text: 'Primary/Secondary/System/Dim/Common Color 토큰과 공용 시스템 아이콘 세트를 기준으로 정리했습니다.' },
         { tag: 'Components', title: '뱃지 · 탭 · 인풋 · 버튼 상태표', text: '미션 버튼처럼 비즈니스 조건에 따라 모양이 달라지는 요소는 참여가능·대기·불가능·보상획득 상태와 가능/불가능 조건을 교차한 상태표로 먼저 정의하고, 그 기준으로 화면을 만들었습니다.' },
