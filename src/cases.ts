@@ -42,6 +42,7 @@ import moaTourDailySurvey from './assets/cases/moa-tour/daily-survey.mp4';
 import moaTourTurtleSpring from './assets/cases/moa-tour/turtle-spring.mp4';
 import moaTourLeafCollecting from './assets/cases/moa-tour/leaf-collecting.mp4';
 import moaTourLiveAd from './assets/cases/moa-tour/live-ad.mp4';
+import moaTourFriendGift from './assets/cases/moa-tour/friend-gift.mp4';
 
 // 제출 포트폴리오(26쪽)와 이력서에서 옮긴 사례입니다. 수치는 원문 그대로이며, 확인이 필요한 부분은 [확인 필요]로 남겼습니다.
 // 쪽 번호는 제출 포트폴리오 PDF 기준입니다. 아직 공개 전이므로 이 파일에서 문장과 이미지를 바로 고치면 됩니다.
@@ -93,6 +94,7 @@ export const careerCases: Project[] = [
         { title: '일일 설정 미션 · 상품 평가', desc: '알림을 설정하고 제시된 상품 중 마음에 드는 것을 고르면 미션이 완료되며 물을 받습니다. 광고주 상품 노출과 알림 수신 동의를 함께 얻는 유료미션형 구조입니다.', media: { type: 'video', src: moaTourDailySurvey } },
         { title: '거북이 약수터', desc: '작물 옆의 거북이를 클릭하면 매일 신선한 물을 조금씩 채워 줍니다. 접속하지 않아도 보상이 쌓이게 해 복귀 동기를 만든 장치이고, 약수터를 레벨업하면 채워지는 양도 늘어납니다.', media: { type: 'video', src: moaTourTurtleSpring } },
         { title: '낙엽 줍기 · 친구 초대', desc: '떨어진 낙엽을 주우면 양분을 얻어 낙엽의 등급을 올릴 수 있습니다. 다음 단계로 올리려면 친구 초대가 필요해, 양분 수집과 초대를 함께 유도하는 구조입니다.', media: { type: 'video', src: moaTourLeafCollecting } },
+        { title: '펠리컨의 선물가게 · 친구에게 물 선물하기', desc: '내 물을 덜어 친구에게 선물할 수 있는 기능입니다. 보낼 양을 직접 정하되 최소 발송량 아래로는 보낼 수 없게 막아, 소액으로 쪼개 반복 전송하는 어뷰징을 막았습니다.', media: { type: 'video', src: moaTourFriendGift } },
       ] }] },
     ],
   },
