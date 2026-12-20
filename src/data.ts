@@ -5,6 +5,16 @@ import worxBooth from './assets/career/worx-booth.webp';
 import worxSession from './assets/career/worx-session.webp';
 import worxKnewdeal from './assets/career/worx-knewdeal.webp';
 import worxAds from './assets/career/worx-ads.webp';
+import worxShiftHero from './assets/cases/worxshift-final-hero.webp';
+import worxShiftProblem from './assets/cases/worxshift-final-problem.webp';
+import worxShiftPainPoints from './assets/cases/worxshift-final-pain-points.webp';
+import worxShiftBeforeAfter from './assets/cases/worxshift-final-before-after.webp';
+import worxShiftCoupon from './assets/cases/worxshift-final-coupon.webp';
+import worxShiftCourseInfo from './assets/cases/worxshift-final-course-info.webp';
+import worxShiftEligibility from './assets/cases/worxshift-final-eligibility.webp';
+import worxShiftPricing from './assets/cases/worxshift-final-pricing.webp';
+import worxShiftStats from './assets/cases/worxshift-final-mau-stats.webp';
+import worxShiftSteps from './assets/cases/worxshift-final-steps.webp';
 import moaCheckin from './assets/career/moa-special-checkin.webp';
 import moaGift from './assets/career/moa-farm-gift.webp';
 import moaLeaf from './assets/career/moa-leaf-popup.webp';
@@ -419,6 +429,26 @@ const published: Project[] = [
         ],
       },
       {
+        id: 'shipped',
+        title: '실제 배포된 화면',
+        body: [
+          '2026년 12월 기준으로 실제 배포돼 있는 WorxShift 신청 페이지 화면입니다. 신청 조건을 체크 카드로, 신청 절차를 번호가 붙은 단계로 나누자고 제안했던 구조는 실제 화면에서도 비슷하게 확인됩니다.',
+          '그 밖의 화면은 현재 페이지를 그대로 기록한 참고 자료입니다. 제안한 항목이 구체적으로 어디까지, 어떤 형태로 반영됐는지는 항목별로 대조하지 않았습니다.',
+        ],
+        images: [
+          { src: worxShiftHero, alt: 'WorxShift 신청 페이지 히어로 화면 · 중소기업 재직자 대상 2주 전문가 AX 교육 소개' },
+          { src: worxShiftPainPoints, alt: '재직자 커리어 고민 공감 영역 · "내 직무에 맞는 역량을 키우기 어렵다" 등 재직자 인용구' },
+          { src: worxShiftProblem, alt: '중소기업 AI 전환 문제 제기 영역 · 참여 완료율 1/3, 홍보 부족 17.1%, 직원 여력 부족 34.5%' },
+          { src: worxShiftBeforeAfter, alt: '교육 전후 변화 비교 영역 · 업무 시간, 실무 적용, 회사·직원 성장 세 항목의 before/after' },
+          { src: worxShiftCourseInfo, alt: '교육 구성 안내 영역 · 4회 총 12시간, 과정별 45명' },
+          { src: worxShiftStats, alt: '누적 운영 지표 영역 · 교육 콘텐츠 56,000여 개, 수료 기업 740여 곳, 누적 수료 인원 18,800여 명' },
+          { src: worxShiftPricing, alt: '기업 실부담 비용 안내 영역 · 1인 교육비 50만 원에서 국비 지원 45만 원을 뺀 기업 실부담 5만 원' },
+          { src: worxShiftEligibility, alt: '신청 전 확인 사항 체크 카드 영역 · 기업 규모, 사업주 훈련 지원 한도, 고용보험 가입 여부' },
+          { src: worxShiftSteps, alt: '신청 진행 단계 안내 영역 · 신청서 제출부터 담당자 검토, 교육비 납부, 위임동의서 제출, 교육 수강, 교육비 환급까지 6단계' },
+          { src: worxShiftCoupon, alt: '잡코리아 채용지원 쿠폰 제공 이벤트 영역 · 70건, 60일 한정, 선착순 10개 기업' },
+        ],
+      },
+      {
         id: 'result',
         title: '결과',
         blocks: [
@@ -429,7 +459,7 @@ const published: Project[] = [
       {
         id: 'next',
         title: '한계와 다음 단계',
-        body: ['개선안의 실제 반영 범위와 신청 전환 데이터는 후속 검증 과제로 남아 있습니다.', '신청 전환 데이터(GA4·Ninehire)는 로그인 절차가 없어 세션마다 사용자 토큰이 달라지고, 그 기준으로는 재방문 여부를 안정적으로 측정하기 어려웠다는 한계가 있습니다.'],
+        body: ['위 "실제 배포된 화면"에서 확인한 구조 외에, 제안한 항목이 구체적으로 어디까지 반영됐는지와 신청 전환 데이터는 후속 검증 과제로 남아 있습니다.', '신청 전환 데이터(GA4·Ninehire)는 로그인 절차가 없어 세션마다 사용자 토큰이 달라지고, 그 기준으로는 재방문 여부를 안정적으로 측정하기 어려웠다는 한계가 있습니다.'],
       },
     ],
   },

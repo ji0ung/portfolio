@@ -23,7 +23,7 @@ const SHOT: Record<string, { src: string; alt: string }> = {
   lightDark: { src: lightDark, alt: '모아농장 친구 농장 화면의 낮 버전과 밤 버전' },
   gameUi: { src: gameUi, alt: '모아농장 농장 화면 네 가지와 아이콘, 버튼 등 게임 UI' },
   farmMain: { src: farmMain, alt: '모아농장 쇼핑라이브 LIVE 방송 보고 물 30g 획득 화면' },
-  farmLeaf: { src: farmLeaf, alt: '모아농장 친구초대 출석 도장판 화면' },
+  farmLeaf: { src: farmLeaf, alt: '모아농장 친구초대 둘이함께선물 출석 보상 표 화면' },
   ai: { src: ai, alt: '이 포트폴리오의 썸네일로 쓴, AI로 만든 유리 카드 3D 이미지' },
   pixo: { src: pixoLogo, alt: '픽소 로고' },
   pixoPortrait: { src: pixoMagicalPortrait, alt: 'AI 포트레이트 홈 화면과 생성 결과' },
