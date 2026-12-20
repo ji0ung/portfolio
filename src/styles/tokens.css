@@ -4,6 +4,8 @@
 @font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url('/fonts/Pretendard-SemiBold.woff2') format('woff2'); }
 @font-face { font-family: Pretendard; font-weight: 700; font-display: swap; src: url('/fonts/Pretendard-Bold.woff2') format('woff2'); }
 
+html { color-scheme: light; }
+
 :root {
   /* primitives: use through the semantic tokens below */
   --gray-0: #ffffff; --gray-50: #f7f8fa; --gray-100: #f1f3f5; --gray-200: #e3e6eb; --gray-400: #a7aebb; --gray-500: #7d8594;
