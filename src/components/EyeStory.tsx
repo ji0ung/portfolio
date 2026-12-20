@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { about } from '../data';
 import portrait from '../assets/story/01-portrait.webp';
 import daeum from '../assets/story/02-daeum-app.webp';
-import entry from '../assets/story/03-moa-entry.webp';
-import crop from '../assets/story/04-moa-crop.webp';
+import farmMain from '../assets/career/moa-farm-main.webp';
+import farmLeaf from '../assets/career/moa-leaf-popup.webp';
 import santa from '../assets/story/05-santa.webp';
 import character from '../assets/story/06-character.webp';
 import gameUi from '../assets/story/07-moa-game-ui.webp';
@@ -22,8 +22,8 @@ const SHOT: Record<string, { src: string; alt: string }> = {
   character: { src: character, alt: '이어폰을 끼고 스트레칭하는 인물을 도형으로 그린 벡터 일러스트' },
   lightDark: { src: lightDark, alt: '모아농장 친구 농장 화면의 낮 버전과 밤 버전' },
   gameUi: { src: gameUi, alt: '모아농장 농장 화면 네 가지와 아이콘, 버튼 등 게임 UI' },
-  entry: { src: entry, alt: '모아농장 첫 진입 화면의 개선 전과 개선 후 비교' },
-  crop: { src: crop, alt: '모아농장 작물 선택 화면의 개선 전과 개선 후, 바꾼 점 세 가지' },
+  farmMain: { src: farmMain, alt: '모아농장 메인 화면에서 바나나 나무에 물을 주는 모습' },
+  farmLeaf: { src: farmLeaf, alt: '낙엽 줍기 안내 팝업' },
   ai: { src: ai, alt: '이 포트폴리오의 썸네일로 쓴, AI로 만든 유리 카드 3D 이미지' },
   pixo: { src: pixoLogo, alt: '픽소 로고' },
   pixoPortrait: { src: pixoMagicalPortrait, alt: 'AI 포트레이트 홈 화면과 생성 결과' },
