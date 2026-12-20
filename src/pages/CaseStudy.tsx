@@ -80,16 +80,20 @@ export function CaseStudy({ id }: { id: string }) {
 
       <div className="case-body">
         <nav className="toc" aria-label="사례 목차">
-          {project.sections.map((s) => (
+          {project.sections.map((s, i) => (
             <button key={s.id} type="button" className="toc-item" aria-current={active === s.id ? 'true' : undefined} onClick={() => jump(s.id)}>
+              <span className="toc-item-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               {s.title}
             </button>
           ))}
         </nav>
         <article className="case-article">
-          {project.sections.map((s) => (
+          {project.sections.map((s, i) => (
             <section key={s.id} id={'sec-' + s.id} tabIndex={-1} className="case-section reveal">
-              <h2 className="h2">{s.title}</h2>
+              <div className="case-section-head">
+                <span className="case-section-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h2 className="h2">{s.title}</h2>
+              </div>
               {s.body.map((b, i) => (
                 <p className="body-lg" key={i}>
                   {b}

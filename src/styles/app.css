@@ -206,9 +206,14 @@ main:focus { outline: none; }
 .toc-item { flex: none; min-height: 44px; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-full); background: none; font-size: 14px; font-weight: 500; color: var(--color-text-secondary); cursor: pointer; text-align: left; }
 .toc-item:hover { color: var(--color-text-primary); }
 .toc-item[aria-current] { background: var(--color-accent-subtle); color: var(--color-text-primary); font-weight: 600; }
+.toc-item-num { margin-right: var(--space-2); font-size: 12px; font-weight: 700; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.toc-item[aria-current] .toc-item-num { color: var(--color-text-accent); }
 .case-article { display: grid; gap: var(--layout-section-gap); max-width: var(--layout-content-max); min-width: 0; }
 .case-section { display: grid; gap: var(--space-4); min-width: 0; }
 .case-section:focus { outline: none; }
+.case-section:not(:first-child) { border-top: 1px solid var(--color-border-default); padding-top: var(--layout-section-gap); margin-top: calc(var(--layout-section-gap) * -1); }
+.case-section-head { display: flex; align-items: baseline; gap: var(--space-3); }
+.case-section-num { flex: none; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--color-text-accent); font-variant-numeric: tabular-nums; }
 .next-case { display: grid; gap: var(--space-2); justify-items: start; padding-top: var(--space-8); border-top: 1px solid var(--color-border-default); }
 @media (min-width: 1280px) {
   .case-body { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-16); }
