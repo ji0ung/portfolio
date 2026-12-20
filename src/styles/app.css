@@ -381,15 +381,19 @@ main:focus { outline: none; }
 .contents-wrap { display: grid; gap: var(--space-12); align-items: center; }
 .contents-deck { display: none; }
 
-.card.aurora { --c-bg: #0b0c10; --c-fg: #f7f8fa; align-items: center; text-align: center; justify-content: flex-end; gap: var(--space-2); padding-bottom: 28px; }
-.card.aurora::after { content: ''; position: absolute; left: -20%; right: -20%; bottom: -10%; top: auto; width: auto; height: 46%; opacity: 1; filter: blur(28px); background: radial-gradient(60% 70% at 50% 100%, rgba(36, 72, 199, 0.95), transparent 70%), radial-gradient(40% 50% at 15% 100%, rgba(143, 176, 255, 0.6), transparent 70%), radial-gradient(36% 46% at 88% 100%, rgba(95, 136, 245, 0.5), transparent 70%); z-index: 0; }
+/* 썸네일 이미지와 글자가 겹치지 않도록, 위쪽 이미지와 아래쪽 어두운 솔리드 텍스트 영역을 분리 */
+.card.aurora { --c-bg: #0b0c10; --c-fg: #f7f8fa; flex-direction: column; align-items: stretch; text-align: left; justify-content: flex-start; gap: 0; padding: 0; }
+.card.aurora::after { display: none; }
 .card.aurora > * { position: relative; z-index: 1; }
-.card.aurora .card-top { position: absolute; left: 28px; right: 28px; top: 28px; align-items: center; }
-.card.aurora .card-num { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
-.card.aurora .card-kind { border-color: rgba(255, 255, 255, 0.55); color: #fff; background: rgba(7, 8, 11, 0.4); backdrop-filter: blur(3px); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
-.card.aurora .card-link { justify-content: flex-end; }
-.card.aurora h3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 40px; line-height: 48px; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
-.card.aurora p { padding: 0; margin-top: 8px; font-size: 16px; opacity: 0.92; -webkit-line-clamp: 2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.card.aurora .card-art { position: relative; inset: auto; flex: 0 0 56%; min-height: 0; border-radius: 0; }
+.card.aurora .card-art img { opacity: 1; object-position: 50% 12%; }
+.card.aurora .card-art::after { display: none; }
+.card.aurora .card-link { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 16px 22px 22px; background: #0b0c10; }
+.card.aurora .card-top { position: static; align-items: center; margin: 0; }
+.card.aurora .card-num { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: rgba(247, 248, 250, 0.55); text-shadow: none; }
+.card.aurora .card-kind { border-color: rgba(255, 255, 255, 0.22); color: #f7f8fa; background: transparent; backdrop-filter: none; text-shadow: none; }
+.card.aurora h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 600; text-shadow: none; margin-top: 6px; }
+.card.aurora p { padding: 0; margin-top: 6px; font-size: 15px; line-height: 22px; opacity: 0.78; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-shadow: none; }
 
 
 /* ---------- about: featured projects as large cards ---------- */
@@ -461,7 +465,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .deck-hero .card.aurora { border: 1px solid rgba(255, 255, 255, 0.12); background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, -30%), rgba(255, 255, 255, 0.14), transparent 62%); box-shadow: 0 40px 80px -40px rgba(36, 72, 199, 0.55); }
 .deck-hero .card.aurora::before { content: ''; position: absolute; inset: 0; z-index: 2; padding: 1.5px; border-radius: inherit; pointer-events: none; opacity: 0.4; background: conic-gradient(from 210deg at var(--mx, 50%) var(--my, 50%), var(--blue-300), #c9a6ff, var(--amber-300), var(--green-300), var(--blue-300)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 700ms var(--ease-move); }
 .deck-hero .deck:active .card.aurora::before { opacity: 1; transition-duration: 90ms; }
-.deck-hero .card.aurora h3 { font-size: clamp(32px, 9vw, 44px); line-height: 1.2; }
+.deck-hero .card.aurora h3 { font-size: clamp(22px, 5.5vw, 28px); line-height: 1.3; }
 .deck-hero .deck-live { color: var(--gray-400); }
 .deck-auto { min-height: 32px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-full); background: none; font-size: 13px; color: var(--gray-400); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .deck-auto:hover { color: var(--gray-50); }
@@ -849,7 +853,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
   .tile-use { font-size: 13px; line-height: 19px; }
   .tile-where { font-size: 12px; line-height: 18px; }
   .deck-hero .deck { width: min(340px, 74vw); }
-  .deck-hero .card.aurora h3 { font-size: clamp(26px, 8vw, 32px); }
+  .deck-hero .card.aurora h3 { font-size: clamp(20px, 6vw, 24px); }
 }
 
 /* ---------- "보는 눈이 먼저 자랐습니다" on a phone: a plain swipe row ---------- */
@@ -1065,11 +1069,8 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 /* 모바일: 인물 사진이 섹션 아래 선 위에 붙어 서도록(모바일 .section 하단 여백이 .intro를 덮어쓰던 문제) */
 @media (max-width: 1023px) { .section.intro { padding-bottom: 0; } }
 
-/* 첫 화면 카드: 긴 제목과 설명이 잘리지 않도록 영역 확보 */
-.deck-hero .card.aurora { padding-bottom: 92px; }
-.deck-hero .card.aurora h3 { font-size: clamp(28px, 8vw, 38px); line-height: 1.25; }
-.deck-hero .card.aurora p { -webkit-line-clamp: 5; line-clamp: 5; }
-@media (max-width: 767px) { .deck-hero .deck { aspect-ratio: 5 / 7.4; } .deck-hero .card.aurora p { -webkit-line-clamp: 7; line-clamp: 7; } .deck-hero .card.aurora h3 { font-size: clamp(22px, 6.8vw, 28px); } .deck-hero .card.aurora p { font-size: 15px; line-height: 22px; } }
+/* 첫 화면 카드: 이미지와 텍스트 영역이 분리돼 있어 모바일에서도 세로 비율만 살짝 키우면 됨 */
+@media (max-width: 767px) { .deck-hero .deck { aspect-ratio: 4 / 5.6; } .deck-hero .card.aurora p { font-size: 14.5px; line-height: 21px; } }
 
 /* 소개 타임라인: 회사 로고. 이름 줄 수가 항목마다 달라도(한 줄/두 줄) 아래 역할 글이 같은 높이에서 시작하도록 로고는 위쪽에 맞추고 이름 영역은 두 줄 높이를 항상 확보 */
 .htl-name { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -1084,9 +1085,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .contents-contact a svg { width: 16px; height: 16px; }
 @media (max-width: 480px) { .contents-contact a { font-size: 13.5px; gap: 4px; } .contents-contact a svg { width: 14px; height: 14px; } }
 
-/* 첫 화면 카드: 상단 번호 줄과 제목 사이 최소 간격 확보 */
-.deck-hero .card.aurora { padding-top: 84px; }
-@media (max-width: 400px) { .deck-hero .deck { aspect-ratio: 5 / 8.6; } }
+@media (max-width: 400px) { .deck-hero .deck { aspect-ratio: 4 / 6; } }
 
 /* 화면에는 숨기고 스크린리더에는 읽히는 텍스트 */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
