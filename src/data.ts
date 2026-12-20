@@ -53,8 +53,7 @@ import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
 import { careerCases } from './cases';
 
-// All portfolio content lives here. Replace the bracketed placeholders with real content.
-// Every project below is a CONCEPT project: no real company, user research or performance numbers.
+// All portfolio content lives here.
 
 export const profile = {
   name: '손지영',
