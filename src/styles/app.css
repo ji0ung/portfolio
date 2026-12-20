@@ -997,9 +997,9 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 @media (max-width: 767px) { .deck-hero .deck { aspect-ratio: 5 / 7.4; } .deck-hero .card.aurora p { -webkit-line-clamp: 7; line-clamp: 7; } .deck-hero .card.aurora h3 { font-size: clamp(22px, 6.8vw, 28px); } .deck-hero .card.aurora p { font-size: 15px; line-height: 22px; } }
 
 /* 소개 타임라인: 회사 로고. 이름 줄 수가 항목마다 달라도(한 줄/두 줄) 아래 역할 글이 같은 높이에서 시작하도록 로고는 위쪽에 맞추고 이름 영역은 두 줄 높이를 항상 확보 */
-.htl-name { display: flex; align-items: flex-start; gap: 8px; }
+.htl-name { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .htl-name-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.htl-logo { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--color-border-default); }
+.htl-logo { flex: none; width: 20px; height: 20px; margin-top: 0; border-radius: 6px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--color-border-default); }
 @media (max-width: 767px) { .htl-logo { width: 18px; height: 18px; } }
 
 /* 목차 연락처: 이메일과 전화번호를 각각 두 줄로 나눠 표시 */

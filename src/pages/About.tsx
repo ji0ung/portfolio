@@ -74,8 +74,8 @@ export function About() {
                   <li key={p.name} style={{ ['--k' as string]: k }}>
                     <span className="htl-years">{p.years}</span>
                     <span className="htl-name">
-                      {logo && <img className="htl-logo" src={logo} alt="" width={22} height={22} loading="lazy" />}
                       <span className="htl-name-text">{p.name}</span>
+                      {logo && <img className="htl-logo" src={logo} alt="" width={22} height={22} loading="lazy" />}
                     </span>
                     <span className="htl-role">{p.role}</span>
                   </li>
