@@ -928,8 +928,18 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 
 /* 사례 본문의 발표 자료 이미지 */
 .case-fig { margin: 20px 0 8px; }
-.case-fig a { display: block; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; overflow: hidden; background: #fff; }
+.case-fig-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
 .case-fig img { display: block; width: 100%; height: auto; }
+.case-fig figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.5; }
+
+/* 이미지 확대 보기 */
+.lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(10,10,12,.82); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.lightbox-inner { position: relative; max-width: min(960px, 92vw); max-height: 90vh; display: flex; flex-direction: column; gap: 12px; cursor: default; }
+.lightbox-inner img { display: block; width: 100%; max-height: 78vh; object-fit: contain; border-radius: 8px; background: #fff; }
+.lightbox-caption { margin: 0; color: #fff; font-size: 14.5px; line-height: 1.55; text-align: center; }
+.lightbox-close { position: absolute; top: -40px; right: 0; width: 32px; height: 32px; border-radius: 999px; border: none; background: rgba(255,255,255,.14); color: #fff; font-size: 16px; cursor: pointer; }
+.lightbox-close:hover { background: rgba(255,255,255,.26); }
+@media (max-width: 767px) { .lightbox-close { top: 0; right: 0; } .lightbox-inner { padding-top: 40px; } }
 .featured { margin: 8px 0 40px; display: grid; gap: 8px; }
 /* 회사별 대표 성과: 로고/회사명, 큰 수치, 한 줄 설명, 사례 링크가 담긴 카드 그리드 */
 .co-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-2); padding: 0; list-style: none; max-width: 960px; }
@@ -1009,7 +1019,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .bk-callout { margin: 20px 0; padding: 16px 18px; border-left: 3px solid var(--color-accent-default); background: var(--color-bg-subtle); border-radius: 0 12px 12px 0; font-size: 16px; line-height: 1.65; color: var(--color-text-primary); word-break: keep-all; }
 .bk-callout em { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: var(--color-text-accent); margin-bottom: 4px; }
 .case-fig { margin: 24px 0 12px; }
-.case-fig a { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+.case-fig-btn { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
 @media (max-width: 767px) { .bk-compare { grid-template-columns: 1fr; } .bk-stats b { font-size: 22px; } }
 
 /* 기능 투어: 영상 루프와 이미지 플로우를 좌우로 교차 배치 */

@@ -9,7 +9,17 @@ import { useReveal } from '../lib/motion';
 export function CaseStudy({ id }: { id: string }) {
   const project = projects.find((p) => p.id === id);
   const [active, setActive] = useState(project?.sections[0].id ?? '');
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const ref = useReveal<HTMLDivElement>();
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   // scroll spy for the table of contents
   useEffect(() => {
@@ -89,9 +99,10 @@ export function CaseStudy({ id }: { id: string }) {
               {s.charts?.map((c) => <Chart key={c.title} spec={c} />)}
               {s.images?.map((im) => (
                 <figure className="case-fig" key={im.src}>
-                  <a href={im.src} target="_blank" rel="noreferrer" aria-label={im.alt + ' 크게 보기'}>
+                  <button type="button" className="case-fig-btn" aria-label={im.alt + ' 크게 보기'} onClick={() => setLightbox(im)}>
                     <img src={im.src} alt={im.alt} loading="lazy" />
-                  </a>
+                  </button>
+                  {im.alt ? <figcaption className="caption muted">{im.alt}</figcaption> : null}
                 </figure>
               ))}
               {s.id === 'approach' && project.creatives && <InstaDeck creatives={project.creatives} />}
@@ -113,6 +124,18 @@ export function CaseStudy({ id }: { id: string }) {
           </div>
         </article>
       </div>
+
+      {lightbox ? (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={lightbox.alt} onClick={() => setLightbox(null)}>
+          <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="lightbox-close" aria-label="닫기" onClick={() => setLightbox(null)}>
+              ✕
+            </button>
+            <img src={lightbox.src} alt={lightbox.alt} />
+            {lightbox.alt ? <p className="lightbox-caption">{lightbox.alt}</p> : null}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
