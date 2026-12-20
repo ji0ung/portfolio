@@ -64,6 +64,38 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               </div>
             </div>
           );
+        if (b.kind === 'tour')
+          return (
+            <ul className="bk-tour" key={i}>
+              {b.items.map((it, n) => (
+                <li key={it.title} className={n % 2 ? 'is-flip' : ''}>
+                  <i aria-hidden="true">{String(n + 1).padStart(2, '0')}</i>
+                  <div className="bk-tour-media">
+                    {it.media.type === 'video' ? (
+                      <video
+                        src={it.media.src}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <div className="bk-tour-flow">
+                        {it.media.frames.map((f, fi) => (
+                          <img key={f} src={f} alt="" loading="lazy" className="crop-reveal" style={{ ['--d' as string]: `${fi * 60}ms` }} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="bk-tour-copy">
+                    <b>{it.title}</b>
+                    <p>{it.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          );
         return (
           <p className="bk-callout" key={i}>
             <em>{b.label}</em>

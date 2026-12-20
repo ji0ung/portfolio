@@ -33,6 +33,14 @@ import moaDsJondeugiGrowth from './assets/cases/moa-design-system-jondeugi-growt
 import moaDsNamhaeGrowth from './assets/cases/moa-design-system-namhae-growth.webp';
 import moaEntryShot from './assets/story/03-moa-entry.webp';
 import moaCropShot from './assets/story/04-moa-crop.webp';
+import moaTourWater from './assets/cases/moa-tour/water-loop.mp4';
+import moaTourGift from './assets/cases/moa-tour/gift-pick.mp4';
+import moaTourWheel from './assets/cases/moa-tour/wheel-spin.mp4';
+import moaTourMission1 from './assets/cases/moa-tour/mission-1.webp';
+import moaTourMission2 from './assets/cases/moa-tour/mission-2.webp';
+import moaTourMission3 from './assets/cases/moa-tour/mission-3.webp';
+import moaTourMission4 from './assets/cases/moa-tour/mission-4.webp';
+import moaTourMission5 from './assets/cases/moa-tour/mission-5.webp';
 
 // 제출 포트폴리오(26쪽)와 이력서에서 옮긴 사례입니다. 수치는 원문 그대로이며, 확인이 필요한 부분은 [확인 필요]로 남겼습니다.
 // 쪽 번호는 제출 포트폴리오 PDF 기준입니다. 아직 공개 전이므로 이 파일에서 문장과 이미지를 바로 고치면 됩니다.
@@ -65,6 +73,12 @@ export const careerCases: Project[] = [
       { id: 'constraint', title: '제약', body: ['기존 신사업이 실패한 직후였고, 농장 게임이라는 형태가 낯설어 내부에 의구심이 있었습니다.', '빠른 개발과 배포 주기로 앱이 리부트되는 가운데 TF 형태로 새로 꾸려진 팀이었습니다.'] },
       { id: 'approach', title: '접근', body: ['시장 조사로 앱테크 형태의 가능성을 보고, 성공 사례를 분석했습니다. 올웨이즈의 11개월 리텐션 70~80%와 월 거래액 400억 돌파를 참고했습니다.', '실제 기능을 만들기 전에 가상 페이지로 4주간 반응을 확인했습니다. 럭키드로우 가설은 이벤트가 끝난 뒤 잔존과 구매로 이어지지 않아 접었고, 농장을 키우는 방향으로 옮겼습니다.', '프리토타이핑 페이지로 일주일 동안 농장 오픈 알림 설정을 유도해 400명이 참여했습니다.', '전략은 방문 목적을 미션과 보상 중심의 탐색으로 바꾸는 쪽이었습니다. 평균 수확 기간 60일, 아침·점심·저녁 하루 3회 방문을 기준으로 두었고, 레벨 4~5와 6~7에 이탈이 몰리는 구간을 따로 보았습니다.'], images: [fig(p03, 3, '시장 가능성 검증과 MVP'), fig(p04, 4, '방문 목적 전환 전략'), fig(p05, 5, '성장 단계별 전략')] },
       { id: 'result', title: '결과', body: ['검증 단계에서 확인된 수치는 알림 설정 400명(10% 전환)입니다. 발표 자료 5쪽의 DAU 곡선에는 수치가 없고, 이후 인력 재정비와 마케팅 중단 표기가 있습니다.', '이력서에는 마케팅 비용 없이 론칭 4개월 만에 활성 유저 8만 명, 재방문율 80%로 적혀 있지만, 정의와 집계 기준을 담은 원본 자료는 찾지 못해 참고 기록으로만 남겨 둡니다.'] },
+      { id: 'tour', title: '핵심 루프 둘러보기', body: ['직접 녹화한 화면으로 출시 버전의 핵심 보상 루프 4가지를 모았습니다. 반복 재생되는 루프는 영상으로, 목록형 화면은 넘겨 보는 스틸컷으로 담아 교차 배치했습니다.'], blocks: [{ kind: 'tour', items: [
+        { title: '물주기 · 메인 루프', desc: '하루 3번 방문의 중심이 되는 기본 행동입니다. 물을 부으면 영양분이 쌓이고 작물이 자랍니다.', media: { type: 'video', src: moaTourWater } },
+        { title: '미션함 · 물받기', desc: '물이 부족하면 미션 목록을 열어 광고 시청, 방문, 스트레칭 같은 행동으로 물을 채웁니다.', media: { type: 'flow', frames: [moaTourMission1, moaTourMission2, moaTourMission3, moaTourMission4, moaTourMission5] } },
+        { title: '선물뽑기', desc: '상자 3개 중 하나를 골라 물을 얻고, 영상을 보면 한 번 더 뽑을 기회가 주어집니다.', media: { type: 'video', src: moaTourGift } },
+        { title: '돌려돌려 돌림판', desc: '룰렛을 돌려 무작위 보상을 받고, 카카오톡 공유로 추가 기회를 얻습니다.', media: { type: 'video', src: moaTourWheel } },
+      ] }] },
       { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰, 공용 아이콘, 뱃지·탭 컴포넌트, 인풋 상태, 버튼 상태표를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 기준으로 작업해, 화면마다 색과 컴포넌트가 따로 노는 일을 줄였습니다.', '미션 버튼처럼 비즈니스 조건에 따라 모양이 달라지는 요소는 참여가능·대기·불가능·보상획득 상태와 가능/불가능 조건을 교차한 상태표로 먼저 정의하고, 그 기준으로 화면을 만들었습니다.', '작물 캐릭터는 낮과 밤 배경, 레벨에 따라 커지는 성장 단계로 보상을 눈에 보이게 했습니다. 협찬 상품처럼 낯선 소재는 홍조와 수줍은 표정으로 의인화해 친근하게 만들었습니다.'], images: [{ src: moaDsColor, alt: '모아농장 Figma 색상 토큰(Primary/Secondary/System/Dim/Common Color) 스펙' }, { src: moaDsIcons, alt: '모아농장 공용 시스템 아이콘 세트' }, { src: moaDsBadges, alt: '뱃지, 카운트 N, 탭과 서브탭 컴포넌트 스펙' }, { src: moaDsInput, alt: '글자 수 제한이 있는 인풋/텍스트영역의 기본·에러·입력 중 상태' }, { src: moaDsButtonStates, alt: '미션 버튼의 상태(참여가능/대기/불가능/보상획득) × 조건(가능/불가능) 상태표' }, { src: moaDsDaynight, alt: '낮과 밤에 따라 배경이 바뀌는 농장 화면. 같은 작물 캐릭터가 시간대를 알려 줍니다.' }, { src: moaDsJondeugiGrowth, alt: '협찬 상품 캐릭터 쫀드기의 성장 단계 7종. 레벨이 오를수록 모습이 바뀌며 홍조와 표정으로 낯선 상품을 친근하게 보여 줍니다.' }, { src: moaDsNamhaeGrowth, alt: '남해 마늘 캐릭터의 성장 단계 7종. 새싹부터 수확까지 레벨에 따라 커지는 모습으로 성장 상태를 보여 줍니다.' }] },
     ],
   },

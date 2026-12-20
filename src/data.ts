@@ -163,7 +163,17 @@ export type Block =
   | { kind: 'steps'; items: { title: string; text: string }[] }
   | { kind: 'flow'; items: string[] }
   | { kind: 'compare'; before: { title: string; items: string[] }; after: { title: string; items: string[] } }
-  | { kind: 'callout'; label: string; text: string };
+  | { kind: 'callout'; label: string; text: string }
+  | { kind: 'tour'; items: TourItem[] };
+
+// 영상 루프 또는 스틸컷 플로우로 기능 하나를 보여 주는 카드.
+export type TourItem = {
+  title: string;
+  desc: string;
+  media:
+    | { type: 'video'; src: string }
+    | { type: 'flow'; frames: string[] };
+};
 
 export type Section = { id: string; title: string; body: string[]; blocks?: Block[]; images?: { src: string; alt: string }[]; charts?: ChartSpec[] };
 
