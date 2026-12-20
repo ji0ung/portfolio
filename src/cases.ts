@@ -43,6 +43,7 @@ import moaTourMission4 from './assets/cases/moa-tour/mission-4.webp';
 import moaTourMission5 from './assets/cases/moa-tour/mission-5.webp';
 import moaTourOverviewDesktop from './assets/cases/moa-tour/tour-overview-desktop.webp';
 import moaTourOverviewMobile from './assets/cases/moa-tour/tour-overview-mobile.webp';
+import moaTourFertilizer from './assets/cases/moa-tour/fertilizer.mp4';
 
 // 제출 포트폴리오(26쪽)와 이력서에서 옮긴 사례입니다. 수치는 원문 그대로이며, 확인이 필요한 부분은 [확인 필요]로 남겼습니다.
 // 쪽 번호는 제출 포트폴리오 PDF 기준입니다. 아직 공개 전이므로 이 파일에서 문장과 이미지를 바로 고치면 됩니다.
@@ -80,6 +81,7 @@ export const careerCases: Project[] = [
         { title: '미션함 · 물받기', desc: '물이 부족하면 미션 목록을 열어 광고 시청, 방문, 스트레칭 같은 행동으로 물을 채웁니다.', media: { type: 'flow', frames: [moaTourMission1, moaTourMission2, moaTourMission3, moaTourMission4, moaTourMission5] } },
         { title: '선물뽑기', desc: '상자 3개 중 하나를 골라 물을 얻고, 영상을 보면 한 번 더 뽑을 기회가 주어집니다.', media: { type: 'video', src: moaTourGift } },
         { title: '돌려돌려 돌림판', desc: '룰렛을 돌려 무작위 보상을 받고, 카카오톡 공유로 추가 기회를 얻습니다.', media: { type: 'video', src: moaTourWheel } },
+        { title: '비료주기', desc: '물주기와 짝을 이루는 보상 루프입니다. 단계별로 비료를 주면 영양분이 쌓이고, 다 쓰면 아래 미션 목록이 이어서 열립니다.', media: { type: 'video', src: moaTourFertilizer } },
       ] }], images: [{ src: moaTourOverviewDesktop, alt: '핵심 루프 둘러보기 섹션 데스크톱 전체 화면' }, { src: moaTourOverviewMobile, alt: '핵심 루프 둘러보기 섹션 모바일 전체 화면' }] },
       { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰, 공용 아이콘, 뱃지·탭 컴포넌트, 인풋 상태, 버튼 상태표를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 기준으로 작업해, 화면마다 색과 컴포넌트가 따로 노는 일을 줄였습니다.'], blocks: [{ kind: 'cards', items: [
         { tag: 'Foundations', title: '색상 · 아이콘', text: 'Primary/Secondary/System/Dim/Common Color 토큰과 공용 시스템 아이콘 세트를 기준으로 정리했습니다.' },
