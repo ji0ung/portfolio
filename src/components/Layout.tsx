@@ -6,6 +6,9 @@ import { IconButton } from './ui';
 const links = contents.map((c) => ({ to: c.to, label: c.title }));
 
 function useTheme() {
+  // Always defaults to light regardless of the device's system theme, so mobile
+  // (often set to dark at the OS level) matches desktop instead of forking per device.
+  // There is currently no in-page toggle, so this only changes if localStorage['theme'] is set.
   const [dark, setDark] = useState(() => {
     try {
       const saved = localStorage.getItem('theme');
@@ -13,7 +16,7 @@ function useTheme() {
     } catch {
       /* storage may be unavailable */
     }
-    return matchMedia('(prefers-color-scheme: dark)').matches;
+    return false;
   });
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';

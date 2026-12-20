@@ -12,7 +12,6 @@ import moaWater from './assets/career/moa-water-missions.webp';
 import pixoAbPaywall from './assets/cases/pixo-ab-paywall.webp';
 import pixoFunnelBreakdown from './assets/cases/pixo-funnel-breakdown.webp';
 import pixoAiPortraitTheme from './assets/cases/pixo-ai-portrait-theme.webp';
-import pixoAppHome from './assets/cases/pixo-app-home.webp';
 import pixoStudioBeforeAfter from './assets/cases/pixo-studio-before-after.webp';
 import pixoCatalogBrowse from './assets/cases/pixo-tour/catalog-browse.mp4';
 import pixoOnboardingFunnel from './assets/cases/onboarding-funnel.webp';
@@ -284,7 +283,6 @@ const published: Project[] = [
         title: '제가 디자인한 화면',
         body: ['템플릿 선택부터 결과물을 받아보기까지의 화면과, 품질을 비교해 보여주는 화면을 디자이너와 협업해 설계했습니다.'],
         blocks: [{ kind: 'tour', items: [
-          { title: '홈 · AI 포트레이트 진입', desc: '하단 탭에 AI 포트레이트·아트워크·스토리를 두고, 상단 배너와 내 디자인 목록으로 바로 다음 생성을 유도하는 홈 화면입니다.', media: { type: 'flow', frames: [pixoAppHome] } },
           { title: '테마 상세 · 생성 시작', desc: '템플릿 하나(오로라 장미)를 고르면 "지금 만들기" 버튼으로 바로 생성을 시작합니다. 제가 운영을 맡았던 AI 생성·구독 흐름이 실제로 보이는 화면입니다.', media: { type: 'flow', frames: [pixoAiPortraitTheme] } },
           { title: '결과물 카탈로그 둘러보기', desc: '마일스톤·계절·텍스처 배경 등 테마별로 같은 아기 사진으로 만든 여러 컨셉을 그리드로 먼저 보여줘, 구독 전 사용자가 페이월에 닿기 전에 결과물의 다양성을 체감하게 했습니다.', media: { type: 'video', src: pixoCatalogBrowse } },
           { title: '스튜디오 전후 비교', desc: '원본 사진과 AI 생성 결과를 슬라이더로 비교해 보여줍니다. Trial 취소 사용자 분석에서 변수로 정리한 "결과물 품질"이 실제로 노출되는 화면입니다.', media: { type: 'flow', frames: [pixoStudioBeforeAfter] } },
