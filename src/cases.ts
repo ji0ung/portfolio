@@ -9,6 +9,8 @@ import moaAdLive30g from './assets/cases/moa-ad-live-30g.webp';
 import moaAdLive2x from './assets/cases/moa-ad-live-2x.webp';
 import moaInviteAttendance from './assets/cases/moa-invite-attendance.webp';
 import moaInviteBidirectional from './assets/cases/moa-invite-bidirectional.webp';
+import moaInviteTogetherTable from './assets/cases/moa-invite-together-table.webp';
+import moaCropChangeMethod from './assets/cases/moa-crop-change-method.webp';
 import moaThumbFarmMain from './assets/career/moa-farm-main.webp';
 import moaThumbWaterMissions from './assets/career/moa-water-missions.webp';
 import moaThumbStampRewards from './assets/career/moa-stamp-rewards.webp';
@@ -182,6 +184,7 @@ export const careerCases: Project[] = [
           { src: moaCheckinShot, alt: '모아농장 특별 출석체크 화면' },
           { src: moaInviteAttendance, alt: '친구초대 양방향 보상·출석 화면 · 이번 달 출석하면 선물(1~11번째 출석 도장판)', group: 'invite' },
           { src: moaInviteBidirectional, alt: '친구초대 양방향 보상·출석 화면 · 새로 데려온 친구가 10일 동안 물을 주면 받는 양방향 보상과 참여 방법', group: 'invite' },
+          { src: moaInviteTogetherTable, alt: '친구초대 양방향 보상·출석 화면 · 둘이함께선물 D+1~D+10 보상표(신규 초대 선물 물 3,000g·고급 15개)', group: 'invite' },
         ],
       },
       {
@@ -249,7 +252,7 @@ export const careerCases: Project[] = [
           { title: '작물 정보 안내 보강', text: '작물 선택 화면의 정보 순서를 정리하고, 작물별 이점을 뱃지와 참여자 수로 안내하면 클릭률이 오를 것이라고 봤습니다.' },
         ] }],
         body: ['세 가설을 순서대로 적용했습니다. 리뷰는 솔직한 응답을 유도하기 위해 이모지 평점(1~5점 척도)으로 받았고, 품질이 낮은 저평점 리뷰(이미지 없음, 비속어, 무관한 불만)는 노출에서 제외했습니다. 작물별 난이도 표시는 작물마다 필요 경험치가 달라 일정한 기준 없이 쉬움·보통·어려움으로 나누면 오히려 객관적이지 않은 정보가 될 수 있어 넣지 않았습니다.'],
-        images: [{ src: moaEntryShot, alt: '모아농장 첫 진입 화면의 개선 전과 개선 후 비교' }, { src: moaCropShot, alt: '모아농장 작물 선택 화면의 개선 전과 개선 후, 바꾼 점 세 가지' }],
+        images: [{ src: moaEntryShot, alt: '모아농장 첫 진입 화면의 개선 전과 개선 후 비교' }, { src: moaCropShot, alt: '모아농장 작물 선택 화면의 개선 전과 개선 후, 바꾼 점 세 가지' }, { src: moaCropChangeMethod, alt: '작물 변경 방법 선택 팝업 (물 5,000g 또는 신규 친구 1명 초대)' }],
       },
       {
         id: 'result',
