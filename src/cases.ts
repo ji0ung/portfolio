@@ -38,11 +38,6 @@ import moaCropShot from './assets/story/04-moa-crop.webp';
 import moaTourWater from './assets/cases/moa-tour/water-loop.mp4';
 import moaTourGift from './assets/cases/moa-tour/gift-pick.mp4';
 import moaTourWheel from './assets/cases/moa-tour/wheel-spin.mp4';
-import moaTourMission1 from './assets/cases/moa-tour/mission-1.webp';
-import moaTourMission2 from './assets/cases/moa-tour/mission-2.webp';
-import moaTourMission3 from './assets/cases/moa-tour/mission-3.webp';
-import moaTourMission4 from './assets/cases/moa-tour/mission-4.webp';
-import moaTourMission5 from './assets/cases/moa-tour/mission-5.webp';
 import moaTourFertilizer from './assets/cases/moa-tour/fertilizer.mp4';
 import moaTourMissionExt from './assets/cases/moa-tour/mission-ext.mp4';
 
@@ -78,7 +73,6 @@ export const careerCases: Project[] = [
       { id: 'result', title: '결과', body: ['검증 단계에서 확인된 수치는 알림 설정 400명(10% 전환)입니다. 발표 자료 5쪽의 DAU 곡선에는 수치가 없고, 이후 인력 재정비와 마케팅 중단 표기가 있습니다.', '이력서에는 마케팅 비용 없이 론칭 4개월 만에 활성 유저 8만 명, 재방문율 80%로 적혀 있지만, 정의와 집계 기준을 담은 원본 자료는 찾지 못해 참고 기록으로만 남겨 둡니다.'] },
       { id: 'tour', title: '핵심 루프 둘러보기', body: ['직접 녹화한 화면으로 출시 버전의 핵심 보상 루프 4가지를 모았습니다. 반복 재생되는 루프는 영상으로, 목록형 화면은 넘겨 보는 스틸컷으로 담아 교차 배치했습니다.'], blocks: [{ kind: 'tour', items: [
         { title: '물주기 · 메인 루프', desc: '하루 3번 방문의 중심이 되는 기본 행동입니다. 물을 부으면 영양분이 쌓이고 작물이 자랍니다.', media: { type: 'video', src: moaTourWater } },
-        { title: '미션함 · 물받기', desc: '물이 부족하면 미션 목록을 열어 광고 시청, 방문, 스트레칭 같은 행동으로 물을 채웁니다.', media: { type: 'flow', frames: [moaTourMission1, moaTourMission2, moaTourMission3, moaTourMission4, moaTourMission5] } },
         { title: '선물뽑기', desc: '상자 3개 중 하나를 골라 물을 얻고, 영상을 보면 한 번 더 뽑을 기회가 주어집니다.', media: { type: 'video', src: moaTourGift } },
         { title: '돌려돌려 돌림판', desc: '룰렛을 돌려 무작위 보상을 받고, 카카오톡 공유로 추가 기회를 얻습니다.', media: { type: 'video', src: moaTourWheel } },
         { title: '비료주기', desc: '물주기와 짝을 이루는 보상 루프입니다. 단계별로 비료를 주면 영양분이 쌓이고, 다 쓰면 아래 미션 목록이 이어서 열립니다.', media: { type: 'video', src: moaTourFertilizer } },
