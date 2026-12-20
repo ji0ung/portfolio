@@ -38,6 +38,26 @@ main:focus { outline: none; }
   .reveal { opacity: 1; transform: none; }
 }
 
+/* Hard-cropped photos (object-fit: cover): on touch devices, start a touch smaller
+   so the crop doesn't look like an abrupt cut, then settle to full size on scroll-in. */
+@media (hover: none) and (pointer: coarse) {
+  .career-shots img.crop-reveal,
+  .career-photos img.crop-reveal,
+  .eyem-media img.crop-reveal,
+  .card .card-art img.crop-reveal {
+    transition: transform var(--dur-slow) var(--ease-enter);
+    transform: scale(0.88);
+  }
+  .career-shots img.crop-reveal.is-in,
+  .career-photos img.crop-reveal.is-in,
+  .eyem-media img.crop-reveal.is-in,
+  .card .card-art img.crop-reveal.is-in {
+    transform: scale(1);
+  }
+  .feature-thumb img.crop-reveal { transition: transform var(--dur-slow) var(--ease-enter); transform: scale(1); }
+  .feature-thumb img.crop-reveal.is-in { transform: scale(1.14); }
+}
+
 /* ---------- nav ---------- */
 .nav { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; padding: var(--space-2) var(--layout-margin); background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--color-border-default); }
 .nav-name { font-size: 18px; line-height: 26px; font-weight: 700; color: var(--color-text-primary); text-decoration: none; }

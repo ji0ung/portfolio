@@ -227,7 +227,7 @@ export function CardDeck({ items, label, autoplay, className }: { items: DeckIte
           <>
             {it.image && (
               <div className="card-art" aria-hidden="true">
-                <img className={it.gray ? 'is-gray' : undefined} src={it.image} alt="" draggable={false} />
+                <img className={it.gray ? 'is-gray crop-reveal' : 'crop-reveal'} src={it.image} alt="" draggable={false} />
               </div>
             )}
             <Link to={it.to} className="card-link" draggable={false} tabIndex={isTop ? 0 : -1} aria-label={`${it.title} 보러 가기`}>

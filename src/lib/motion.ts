@@ -57,7 +57,7 @@ export function useReveal<T extends HTMLElement>() {
       },
       { rootMargin: '0px 0px -10% 0px' },
     );
-    el.querySelectorAll('.reveal').forEach((n) => io.observe(n));
+    el.querySelectorAll('.reveal, .crop-reveal').forEach((n) => io.observe(n));
     return () => io.disconnect();
   }, []);
   return ref;

@@ -322,7 +322,7 @@ function EyeStoryPhone() {
             <p className="eyem-when"><span>{String(i + 1).padStart(2, '0')}</span> {c.when}</p>
             <div className={'eyem-media n' + Math.min(c.shots.length, 3)}>
               {c.shots.slice(0, 3).map((k) => (
-                <img key={k} src={SHOT[k].src} alt={SHOT[k].alt} loading="lazy" draggable={false} />
+                <img key={k} className="crop-reveal" src={SHOT[k].src} alt={SHOT[k].alt} loading="lazy" draggable={false} />
               ))}
             </div>
             <h3 className="eyem-chapter">{c.head}</h3>

@@ -121,7 +121,7 @@ export function About() {
             return (
               <Link to={'work/' + p.id} className="feature-card glow reveal" style={{ transitionDelay: i * 80 + 'ms' }} key={p.id}>
                 <span className="feature-thumb">
-                  <img src={projectThumb(p, true)} alt="" width={800} height={600} loading="lazy" />
+                  <img className="crop-reveal" src={projectThumb(p, true)} alt="" width={800} height={600} loading="lazy" />
                 </span>
                 <span className="feature-body">
                   <span className="feature-co">
@@ -170,14 +170,14 @@ export function About() {
                 {c.shots && (
                   <ul className={c.shots.length === 1 ? 'career-shots is-solo' : 'career-shots'}>
                     {c.shots.map((sh) => (
-                      <li key={sh.alt} style={{ aspectRatio: sh.ratio }}><img src={sh.src} alt={sh.alt} loading="lazy" /></li>
+                      <li key={sh.alt} style={{ aspectRatio: sh.ratio }}><img className="crop-reveal" src={sh.src} alt={sh.alt} loading="lazy" /></li>
                     ))}
                   </ul>
                 )}
                 {c.photos && (
                   <ul className="career-photos">
                     {c.photos.map((ph) => (
-                      <li key={ph.alt}><img src={ph.src} alt={ph.alt} loading="lazy" /></li>
+                      <li key={ph.alt}><img className="crop-reveal" src={ph.src} alt={ph.alt} loading="lazy" /></li>
                     ))}
                   </ul>
                 )}
