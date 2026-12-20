@@ -145,7 +145,6 @@ export function Work() {
               <Mark className={'co-mark co-mark-l' + (c.id === 'sesac' ? ' is-sesac' : '')} text={c.mark} logo={companyLogo[c.id]} />
               <h3 className="h3 it-label-name">{c.name}</h3>
               <p className="body it-label-meta">{c.period} · {c.role}</p>
-              {c.what ? <p className="body it-label-what">{c.what}</p> : null}
             </div>
             <ol className="it-list">
               {projects.filter((p) => p.company === c.id).map((p) => (
