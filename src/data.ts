@@ -141,7 +141,7 @@ export const about = {
     { name: 'Google Sheets', logo: 'sheets', icon: 'copy', level: '', use: 'KPI 수치 원장 대조와 검증표 작성', where: '모아농장 KPI 검증' },
     { name: 'GitHub', logo: 'github', icon: 'copy', level: '', use: '포트폴리오 코드 저장소 관리', where: '이 포트폴리오' },
     { name: 'GA4', logo: '', icon: 'chart', level: '', use: '기업 유입·신청 데이터 확인', where: 'WorxShift' },
-    { name: 'Ninehire', logo: '', icon: 'chart', level: '', use: '신청·접수 현황 확인', where: 'WorxShift' },
+    { name: 'Ninehire', logo: '', icon: 'folder', level: '', use: '신청·접수 현황 확인', where: 'WorxShift' },
   ] as const,
 };
 

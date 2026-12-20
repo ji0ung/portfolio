@@ -132,7 +132,7 @@ export function Work() {
         </button>
         {companies.map((c) => (
           <button key={c.id} type="button" className="vtab" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>
-            <b><Mark className={'co-mark' + (c.id === 'sesac' ? ' is-sesac' : '')} text={c.mark} logo={companyLogo[c.id]} />{c.name}</b>
+            <b><Mark className={'co-mark' + (c.id === 'sesac' ? ' is-sesac' : '')} text={c.mark} logo={companyLogo[c.id]} />{c.name.split(' · ')[0]}</b>
             <span>{projects.filter((p) => p.company === c.id).length}개</span>
           </button>
         ))}

@@ -143,7 +143,7 @@ export function About() {
             );
           })}
         </div>
-        <p className="caption muted reveal">사례 페이지가 있는 프로젝트입니다. "공개 전 검토" 표시가 있는 사례는 수치와 이름의 공개 여부를 확인하는 중입니다.</p>
+        <p className="caption muted reveal">사례 페이지가 있는 프로젝트입니다.</p>
       </section>
 
       <section className="section">

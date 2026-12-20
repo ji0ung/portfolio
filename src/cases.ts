@@ -1,6 +1,4 @@
 import type { Project } from './data';
-import illGrowth from './assets/ill-growth.svg';
-import illCrm from './assets/ill-crm.svg';
 import p03 from './assets/cases/p03.webp';
 import p05 from './assets/cases/p05.webp';
 import p07 from './assets/cases/p07.webp';
@@ -12,7 +10,9 @@ import p12 from './assets/cases/p12.webp';
 import p13 from './assets/cases/p13.webp';
 import p14 from './assets/cases/p14.webp';
 import p15 from './assets/cases/p15.webp';
-import moaDsJondeugiGrowth from './assets/cases/moa-design-system-jondeugi-growth.webp';
+import moaThumbFarmMain from './assets/career/moa-farm-main.webp';
+import moaThumbWaterMissions from './assets/career/moa-water-missions.webp';
+import moaThumbLeafPopup from './assets/career/moa-leaf-popup.webp';
 import moaDsCropStages from './assets/cases/moa-ds/ds-crop-stages.webp';
 import moaDsAssetBoard from './assets/cases/moa-ds/ds-crop-asset-board.webp';
 import moaDsEyeStages from './assets/cases/moa-ds/ds-eye-stages.webp';
@@ -45,7 +45,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
-    thumb: moaDsJondeugiGrowth,
+    thumb: moaThumbFarmMain,
     title: '커머스형 농장 게임의 시장성 검증과 MVP',
     summary: '유입과 방문이 정체된 홈쇼핑 앱에서, 농장 게임이 통할지 가상 페이지로 먼저 확인한 뒤 MVP를 만들었습니다.',
     role: '리드 PM과 함께 시장 조사와 반응 검증에 참여',
@@ -96,7 +96,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
-    thumb: illGrowth,
+    thumb: moaThumbWaterMissions,
     title: '광고 인벤토리 확장으로 농장 월 직접매출 4.18배',
     summary: '단순 체류형 보상을 30~90초 행동 미션으로 바꾸고, 쇼핑라이브와 운세 앱 점신(포춘쿠키형 미션 제휴) 같은 새 수익원을 더해 광고주가 살 수 있는 상품을 늘렸습니다.',
     role: '문제 정의, 광고 정책·UX 설계, 미션탭 운영 기준 표준화, 신규 수익원 제안, 쇼핑라이브 구축과 개선, 모니터링',
@@ -127,7 +127,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'crm',
-    thumb: illCrm,
+    thumb: moaThumbLeafPopup,
     title: '친구초대 +57%와 이를 지탱한 자동 CRM 25종',
     summary: '초대한 사람과 초대받은 사람이 함께 출석할수록 보상이 커지도록 바꾸고, 행동 상태별 트리거 25종으로 자동 CRM을 운영해 친구초대와 재방문을 함께 끌어올렸습니다.',
     role: '문제 정의, 정책 설계, CRM 시나리오·트리거 조건 설계, UX 요구사항, 성과 모니터링 (PM과 PD 겸업)',
