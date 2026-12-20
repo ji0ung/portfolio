@@ -12,16 +12,6 @@ import p12 from './assets/cases/p12.webp';
 import p13 from './assets/cases/p13.webp';
 import p14 from './assets/cases/p14.webp';
 import p15 from './assets/cases/p15.webp';
-import p16 from './assets/cases/p16.webp';
-import p17 from './assets/cases/p17.webp';
-import p18 from './assets/cases/p18.webp';
-import p19 from './assets/cases/p19.webp';
-import p20 from './assets/cases/p20.webp';
-import p21 from './assets/cases/p21.webp';
-import p22 from './assets/cases/p22.webp';
-import p23 from './assets/cases/p23.webp';
-import p24 from './assets/cases/p24.webp';
-import p25 from './assets/cases/p25.webp';
 import moaDsJondeugiGrowth from './assets/cases/moa-design-system-jondeugi-growth.webp';
 import moaDsCropStages from './assets/cases/moa-ds/ds-crop-stages.webp';
 import moaDsAssetBoard from './assets/cases/moa-ds/ds-crop-asset-board.webp';
@@ -160,68 +150,6 @@ export const careerCases: Project[] = [
       { id: 'design', title: '내가 디자인한 것', blocks: [{"kind": "cards", "items": [{"title": "초대 팝업", "text": "10일 출석 보상을 보여 주는 초대 화면입니다."}, {"title": "이번 달 출석 보상 그리드", "text": "출석이 쌓이는 정도를 한눈에 보이게 했습니다."}, {"title": "깜짝선물 화면", "text": "출석 중간에 받는 보상 화면입니다."}, {"title": "둘이 함께 받는 선물", "text": "초대자와 신규 사용자가 같이 받는 보상 화면입니다."}, {"title": "D+1~D+10 보상 표", "text": "단계별 보상량을 정리한 표입니다."}, {"title": "CRM 푸시 정책 시트", "text": "초대자와 신규 사용자별 시나리오를 정리한 시트입니다."}]}], body: ['화면과 CRM 정책을 직접 설계했습니다. 개발과 지표 집계는 팀이 맡았습니다.'] },
       { id: 'result', title: '결과', charts: [{ kind: 'grouped', title: '친구초대 일평균 신규 초대 수', unit: '명', series: ['적용 전', '적용 후'], groups: [{ label: '일평균', values: [70, 110] }], note: '약 +68%. 같은 기간 유료 유입이 병행됐고 대조군은 없습니다.' }, { kind: 'hbars', title: '두 지표는 측정 기준이 달라 서로 비교하지 않습니다', max: 100, rows: [{ label: '문제 정의 시점의 정착률', value: 22.27, display: '22.27%' }, { label: '농장 최초 시작 사용자의 7일 이후 방문율', value: 48, display: '약 48%' }], note: '측정 기준이 레벨 6~7 도달률에서 최초 시작 후 7일 이후 방문율로 바뀌었습니다.' }], blocks: [{"kind": "stats", "items": [{"value": "+68%", "label": "친구초대 건수", "sub": "일평균 70명 → 110명"}, {"value": "약 48%", "label": "농장 최초 시작 사용자 7일 이후 방문율"}, {"value": "1.6만 → 2.1만", "label": "같은 기간 DAU", "sub": "유료 유입 병행"}]}], body: ['한계를 먼저 밝힙니다. 이 수치는 이 설계만의 효과로 볼 수 없습니다.'], images: [fig(p15, 15, '결과와 배운 점')] },
       { id: 'learned', title: '배운 점', blocks: [{"kind": "cards", "items": [{"title": "행동 구조가 금액보다 중요", "text": "보상은 금액을 키우는 것보다 어떤 행동을 반복하게 하느냐가 중요했습니다."}, {"title": "초대만으로는 한계", "text": "친구초대만으로 전체 성장을 만들기에는 한계가 있었습니다."}, {"title": "측정을 먼저 정의", "text": "측정 대상, 분모, 비교군을 시작 전에 정해야 합니다."}]}], body: [] },
-    ],
-  },
-  {
-    id: 'moa-cpa-poc',
-    company: 'buzzni',
-    status: 'published',
-    category: 'growth',
-    thumb: illGrowth,
-    title: 'CPA 광고 0→1 가능성 진단과 중단 결정',
-    summary: '사용자 행동을 광고주 KPI와 연결한 참여형 광고를 작은 범위로 시험하고, 목표에 못 미친다고 판단해 확대를 멈춘 과제.',
-    role: '문제 정의, 광고 수익 목표·KPI 설정, 보상·미션 정책 설계, POC 전략과 확장·중단 판단',
-    roleScope: 'PM·PD 겸업',
-    teamSize: 3,
-    team: 'PM·PD 겸업 1 · FE 1 · BE 1',
-    period: '2025.09 – 2025.12',
-    badge: '공개 전 검토',
-    tags: ['성과형 광고', 'MMP', 'POC'],
-    metrics: [
-      { label: '진행한 4곳의 유료 CPA 건당 단가 중앙값', value: '2,500원' },
-      { label: '홈플러스 첫구매형 CPS가 4개 광고사 수익에서 차지한 비중', value: '50%' },
-      { label: 'CPA 참여 목표 대비 달성금액', value: '26.7%' },
-    ],
-    note: '신규 광고 네트워크 대신 기존 미션과 MMP로 작게 시험했고, A/B 테스트 대신 기간 비교로 5차례 검증했습니다(원문). 전체 매출도 분기 목표의 약 50% 수준에 그쳤습니다. 광고주 이름과 단가는 공개 전 검토 대상이며, 프로젝트 기간은 다음 사례와 같게 적혀 있어, 이 기간 표기는 그대로 옮기되 겹침 여부는 밝히지 않습니다. 이력서에는 이 작업을 3개월 동안 광고주·대행사·에어브릿지·개발자 10명 이상과 연동했고, 첫 달 400만 원의 광고 매출을 냈다고 적혀 있습니다. 다만 위 결과와 같은 작업을 가리키는지 확인하지 못해 별도 기록으로만 남깁니다.',
-    sections: [
-      { id: 'overview', title: '한눈에 보기', blocks: [{"kind": "stats", "items": [{"value": "2025.09 – 12", "label": "기간"}, {"value": "3명", "label": "PM·PD 겸업 1 · FE 1 · BE 1", "sub": "광고팀, 대행사, 광고주, MMP사와 협업"}, {"value": "2개", "label": "KPI", "sub": "CPA 참여 목표 달성률 · 광고사별 매출 기여"}]}], body: ['광고 수익 목표를 배경으로 한 프로젝트입니다.'], images: [fig(p16, 16, '프로젝트 개요')] },
-      { id: 'problem', title: '문제', blocks: [{"kind": "stats", "items": [{"value": "1,803원", "label": "보상형 eCPM 평균"}, {"value": "12,000명", "label": "광고 일별 참여 유저"}, {"value": "1위", "label": "일 광고 소진 VOC 문의량"}]}, {"kind": "callout", "label": "추가 제약", "text": "새 광고 네트워크는 SDK 업데이트 이슈로 도입이 늦어지고 있었습니다."}], body: ['노출형 광고는 공급량과 단가 모두 한계가 있었습니다.'], images: [fig(p17, 17, '노출형 광고의 한계')] },
-      { id: 'goal', title: '목표', blocks: [{"kind": "callout", "label": "가설", "text": "동일 트래픽 → 전환 행동 ↑ × 건당 수익 ↑ → 광고 매출 확장 가능성 ↑"}], body: [] },
-      { id: 'constraint', title: '제약', body: ['SDK를 새로 붙이지 않고 기존 미션과 MMP 연동으로 시험해야 했습니다. 동시 비교군을 만들 수 없어 기간 비교로 검증했습니다.'] },
-      { id: 'approach', title: '접근', blocks: [{"kind": "steps", "items": [{"title": "사업성 검증", "text": "입점 시장의 상품 구조를 조사해 단가 리스트 300여 개를 모으고, 광고 단가와 사용자 보상과 내부 원가로 손익을 계산해 CPA, CPI, CPS를 비교했습니다."}, {"title": "선택 기준", "text": "동종 앱테크이거나, 주 사용자가 관심 없거나, 시장 규모와 효과가 모자라면 제외했습니다."}, {"title": "MMP 연동", "text": "전환 추적 기준과 포스트백 구조를 정하고, 추적 오류 실시간 알림과 비용 대시보드를 만들었습니다."}, {"title": "계속 · 보류 · 중단", "text": "한 크로스 마케팅은 실제 회원가입 성과가 30배 차이 나서 중단했습니다."}]}], body: ['사업성 검증, 실제 구축, 계속·보류·중단 판단의 순서로 진행했습니다.'], images: [fig(p18, 18, '사업성 검증'), fig(p19, 19, '실제 구축과 운영')] },
-      { id: 'result', title: '결과', charts: [{ kind: 'hbars', title: 'CPA 광고 POC 결과', max: 100, rows: [{ label: 'CPA 참여 목표 대비 달성금액', value: 26.7, display: '26.7%' }, { label: '4개 광고사 수익 중 홈플러스 첫구매형 CPS', value: 50, display: '50%' }], note: '진행한 4곳의 유료 CPA 건당 단가 중앙값은 2,500원이었습니다.' }], blocks: [{"kind": "stats", "items": [{"value": "2,500원", "label": "4곳 유료 CPA 건당 단가 중앙값"}, {"value": "50%", "label": "4개 광고사 수익 중 홈플러스 첫구매형 CPS"}, {"value": "26.7%", "label": "CPA 참여 목표 대비 달성금액"}, {"value": "약 50%", "label": "전체 매출의 분기 목표 대비"}]}], body: [], images: [fig(p20, 20, '결과와 배운 점')] },
-      { id: 'learned', title: '배운 점', blocks: [{"kind": "callout", "label": "배운 점", "text": "높은 단가만으로는 사업성이 성립하지 않았습니다. 참여할 수 있는 모수와 반복 가능성을 함께 봐야 합니다."}], body: [] },
-    ],
-  },
-  {
-    id: 'moa-sponsor-kpi',
-    company: 'buzzni',
-    status: 'published',
-    category: 'growth',
-    thumb: illGrowth,
-    title: '원가 절감을 넘어선 파트너 KPI 기반 광고 구조 설계',
-    summary: '협찬을 비용 절감 수단에서 파트너의 판매 목표를 사용자 행동으로 연결하는 구조로 바꾸고, 영업과 운영의 수작업을 줄인 과제.',
-    role: '문제 정의, 제휴 사업성 검증, 파트너 KPI·보상 정책 설계, MVP 운영과 확장 판단',
-    roleScope: 'PM·PD 겸업',
-    teamSize: 3,
-    team: 'PM·PD 겸업 1 · FE 1 · BE 1',
-    period: '2025.09 – 2025.12',
-    badge: '공개 전 검토',
-    tags: ['제휴', '협찬 패키지', '운영 자동화'],
-    metrics: [
-      { label: '협찬 작물 선택 비중', value: '40% → 73%' },
-      { label: '약 100곳 발굴 → 20곳 협의 → 광고·협찬 확보', value: '15곳' },
-      { label: '행동형 제휴 미션 누적 참여', value: '1,300명 이상' },
-    ],
-    note: '문서 안에서 단계 표기가 다릅니다(100곳 접촉과 발굴, 미팅 10곳 이상 성사). 작물과 리포트 제작 기간은 4일에서 자동 생성으로 줄었다고 적혀 있으나 전후 시간 로그는 없습니다. 프로젝트 기간은 앞 사례와 동일하게 표기돼 있습니다. 다만 박람회 일정(2025.8.30)이 이 기간보다 앞서 있어, 두 날짜가 실제로 어떻게 겹치는지는 확인해 밝히지 않았습니다. 파트너 이름과 협찬비는 공개 전 검토 대상입니다.',
-    sections: [
-      { id: 'overview', title: '한눈에 보기', blocks: [{"kind": "stats", "items": [{"value": "2025.09 – 12", "label": "기간"}, {"value": "3명", "label": "PM·PD 겸업 1 · FE 1 · BE 1", "sub": "엔지니어링, 광고팀, MD팀, 파트너사와 협업"}, {"value": "3개", "label": "KPI", "sub": "협찬 작물 선택률 · 제휴 확보 수 · 미션 참여율"}]}], body: [], images: [fig(p21, 21, '프로젝트 개요')] },
-      { id: 'problem', title: '문제', blocks: [{"kind": "stats", "items": [{"value": "7.6%", "label": "작물 제휴로 줄인 연간 작물비"}, {"value": "주 1회 · 2명", "label": "영업 투입 (성수기 기준)"}]}, {"kind": "cards", "items": [{"title": "수기 영업과 운영", "text": "전화와 지인 중심 영업, 수기 리포트로 일했습니다."}, {"title": "파트너가 원한 것", "text": "대량 판매와 자사몰, 스마트스토어 활성화였습니다."}]}], body: ['협찬을 노출만 제공하는 방식으로는 오래 넓히기 어려웠습니다.'], images: [fig(p22, 22, '단순 노출 협찬의 한계')] },
-      { id: 'goal', title: '목표', blocks: [{"kind": "callout", "label": "가설", "text": "사용자 행동 → 파트너 KPI ↑ → 제휴 가치 ↑ → Reward 비용 ↓"}], body: [] },
-      { id: 'constraint', title: '제약', body: ['수기 영업과 수기 리포트 중심의 운영이었고, 새 작물을 넣을 때마다 디자이너를 기다리는 병목이 있었습니다.'] },
-      { id: 'approach', title: '접근', blocks: [{"kind": "compare", "before": {"title": "처음 가설", "items": ["무료 마케팅과 일정 금액의 광고 상품 제공"]}, "after": {"title": "현장에서 확인한 것", "items": ["사장님들은 무료 마케팅을 믿지 않고 판매를 원했다", "그래서 대량 판매를 해 주고 할인된 매입가를 받는 방식으로 바꿨다"]}}, {"kind": "steps", "items": [{"title": "선택 조건 완화", "text": "작물 변경 기능을 홈으로 옮기고, 협찬 작물을 먼저 보여 주고, 무료로 바꿀 수 있게 했습니다."}, {"title": "사진 인증 행동형 미션 MVP", "text": "승인과 반려를 관리하는 어드민과 슬랙 검토 흐름을 만들었습니다."}, {"title": "운영 자동화", "text": "검색과 생성형 AI를 이은 7단계 작물 이미지 자동 생성, 데이터 연결과 PDF 추출로 성과 리포트 자동 생성."}]}], body: ['영업, 화면, 운영 세 곳을 함께 바꿨습니다.'], images: [fig(p23, 23, '제휴 구조 검증'), fig(p24, 24, '운영 구조 확장')] },
-      { id: 'result', title: '결과', charts: [{ kind: 'grouped', title: '협찬 작물 선택 비중', unit: '%', series: ['적용 전', '적용 후'], groups: [{ label: '선택 비중', values: [40, 73] }], note: '+33%p. 분자와 분모의 원장 확인이 필요합니다.' }, { kind: 'hbars', title: '파트너 발굴 단계', max: 100, rows: [{ label: '박람회 기반 발굴', value: 100, display: '약 100곳' }, { label: '협의', value: 20, display: '20곳' }, { label: '광고·협찬 확보', value: 15, display: '15곳' }], note: '문서 안에서 단계 표기가 서로 달라 확인이 필요합니다.' }], blocks: [{"kind": "stats", "items": [{"value": "15곳", "label": "광고·협찬 확보", "sub": "약 100곳 발굴 → 20곳 협의"}, {"value": "+33%p", "label": "협찬 작물 선택 비중", "sub": "40% → 73%"}, {"value": "1,300명+", "label": "행동형 제휴 미션 누적 참여"}, {"value": "4일 → 자동", "label": "작물 이미지와 리포트 제작"}]}], body: [], images: [fig(p25, 25, '결과와 배운 점')] },
-      { id: 'learned', title: '배운 점', blocks: [{"kind": "callout", "label": "배운 점", "text": "파트너십은 파트너의 KPI를 사용자 행동으로 연결하는 일이었습니다. 협찬을 비용 절감으로만 보면 오래 가기 어렵습니다."}], body: [] },
     ],
   },
   {
