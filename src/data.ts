@@ -107,7 +107,7 @@ export const about = {
   educations: [
     { period: '2017 – 2022', school: '상명대학교', major: '시각디자인 전공 · 학사' },
     { period: '2013 – 2016', school: '둔산여자고등학교', major: '' },
-  ],
+  ] as { period: string; school: string; major: string; why?: string; whyLabel?: string }[],
   // 직접 쓰는 도구만 적습니다(SDK, API 같은 연동 대상은 제외).
   // use(무엇을 했는지)와 where(어느 프로젝트)는 Notion의 공개용 경력기술서에 적힌 내용만 옮겼습니다. 수치는 넣지 않았습니다.
   // level(숙련도)은 본인 판단이 필요해 비워 두었습니다. '기본' | '실무' | '능숙' 중 하나를 적으면 타일에 표시됩니다.

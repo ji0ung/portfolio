@@ -179,6 +179,7 @@ export function About() {
               <div className="stack-sm">
                 <h3 className="h3">{e.school}</h3>
                 {e.major && <p className="body muted">{e.major}</p>}
+                {e.why && <p className="career-why"><span>{e.whyLabel ?? '커리어 선택 이유'}</span> {e.why}</p>}
               </div>
             </li>
           ))}
