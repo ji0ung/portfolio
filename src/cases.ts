@@ -4,6 +4,11 @@ import p05 from './assets/cases/p05.webp';
 import p09 from './assets/cases/p09.webp';
 import p10 from './assets/cases/p10.webp';
 import p14 from './assets/cases/p14.webp';
+import moaAdMissionTab from './assets/cases/moa-ad-mission-tab.webp';
+import moaAdLive30g from './assets/cases/moa-ad-live-30g.webp';
+import moaAdLive2x from './assets/cases/moa-ad-live-2x.webp';
+import moaInviteAttendance from './assets/cases/moa-invite-attendance.webp';
+import moaInviteBidirectional from './assets/cases/moa-invite-bidirectional.webp';
 import moaThumbFarmMain from './assets/career/moa-farm-main.webp';
 import moaThumbWaterMissions from './assets/career/moa-water-missions.webp';
 import moaThumbStampRewards from './assets/career/moa-stamp-rewards.webp';
@@ -115,7 +120,11 @@ export const careerCases: Project[] = [
       { id: 'problem', title: '문제', blocks: [{"kind": "stats", "items": [{"value": "80%", "label": "농장 미션탭 진입률", "sub": "트래픽은 충분"}, {"value": "20+개", "label": "광고 선택지", "sub": "탐색 비용이 높음"}]}, {"kind": "cards", "items": [{"title": "메인 노출 구좌 부족", "text": "광고를 사려는 쪽이 원하는 메인 자리가 모자랐습니다.", "tag": "원인 1"}, {"title": "행동 가치 제한", "text": "내부 광고와 배너, 단순 체류형 미션이 중심이었습니다.", "tag": "원인 2"}, {"title": "판매 가능한 상품 제한", "text": "광고주가 사는 상품의 종류가 한정돼 있었습니다.", "tag": "원인 3"}]}], body: ['트래픽은 충분했지만 광고주가 살 만한 상품이 부족했습니다.'] },
       { id: 'goal', title: '목표와 제약', blocks: [{"kind": "callout", "label": "가설", "text": "트래픽이 같아도 메인 구좌를 만들고, 실제로 보고 움직여야 끝나는 미션과 팔 수 있는 광고 상품을 늘리면 매출이 오를 것이라고 봤습니다."}, {"kind": "cards", "items": [{"title": "수익 구조", "text": "내부 광고와 체류형 미션, 배너 중심이었습니다.", "tag": "제약 1"}, {"title": "점신", "text": "높은 수수료 때문에 내부에 우려가 있었습니다.", "tag": "제약 2"}]}], body: ['같은 트래픽에서 판매할 수 있는 인벤토리를 늘리는 것이 목표였습니다.', '운세 앱 점신(포춘쿠키형 미션 제휴)을 포함한 신규 제휴 후보를 함께 검토했습니다.'] },
       { id: 'approach', title: '접근', blocks: [{"kind": "steps", "items": [{"title": "인벤토리 확장", "text": "쇼핑라이브 생방송 시청형, 영상 20초 브랜드형, 이미지 배너형을 두고 광고 진입 → 30·60·90초 행동 → 완료 확인 → 보상 수령 순서로 맞췄습니다."}, {"title": "노출 우선순위", "text": "계약 조건, 예상 수익, 보장 노출, 운영 비용 기준으로 직접 광고를 먼저 쓰고, 없으면 코비 네트워크(CPM 1,500원)를 채웠습니다."}, {"title": "운영 기준 표준화", "text": "광고팀 설정 기준, 광고주 세팅 가이드, 사용자 장애 보상 기준을 만들어 캠페인마다 따로 대응하던 일을 반복해서 팔 수 있는 상품으로 바꿨습니다."}]}, {"kind": "compare", "before": {"title": "이전", "items": ["단순 체류형 보상", "배너 중심의 수익 구조", "광고 선택지 20개 이상"]}, "after": {"title": "이후", "items": ["30~90초 행동 미션", "4종 광고 상품 카드(이미지 배너형·영상 20초 브랜드형·포춘쿠키 미션·쇼핑라이브 전용)", "노출 우선순위 규칙과 운영 기준"]}}, {"kind": "cards", "items": [{"title": "점신", "text": "온·오프 이벤트가 커뮤니티 반응 2위인 것을 확인하고 포춘쿠키 미션을 더해 정식 제휴 계약으로 이어졌습니다.", "tag": "사례 1"}, {"title": "쇼핑라이브 전용 상품", "text": "이벤트 브릿지 페이지로 전용 광고 상품을 만들었습니다.", "tag": "사례 2"}, {"title": "생방송 2배 알림", "text": "알림 설정과 생방송 시청을 필수 조건으로 묶었습니다.", "tag": "사례 3"}]}], body: ['세 단계로 인벤토리, 노출 순서, 운영 기준을 차례로 바꿨습니다.'], images: [fig(p09, 9, '광고 상품 재설계 3단계'), fig(p10, 10, '신규 광고·제휴 수익원 발굴')] },
-      { id: 'design', title: '제가 디자인한 화면', blocks: [{"kind": "cards", "items": [{"title": "행동 미션 흐름", "text": "광고 진입, 30·60·90초 행동, 완료 확인, 보상 수령 흐름과 4종 광고 상품 카드."}, {"title": "이미지 배너형 구좌", "text": "체류형 노출 중심의 배너 구좌입니다. 계약 조건과 예상 수익 기준에서 우선순위가 밀리면 코비 네트워크(CPM 1,500원)로 채워지는 기본 구좌로 운영했습니다."}, {"title": "영상 20초 브랜드형 구좌", "text": "20초 분량의 브랜드 영상을 끝까지 보면 완료되는 행동형 구좌입니다. 배너보다 체류 시간이 길어 직접 광고 계약의 우선 노출 대상으로 삼았습니다."}, {"title": "포춘쿠키 미션 카드", "text": "점신 제휴용 미션 구좌 화면."}, {"title": "쇼핑라이브 전용 페이지", "text": "이벤트 브릿지 페이지와 생방송 2배 알림 이벤트 화면."}, {"title": "운영 문서", "text": "광고팀 설정 기준, 광고주 세팅 가이드, 노출 우선순위 규칙."}]}, {"kind": "tour", "items": [{"title": "쇼핑라이브 생방송 시청형", "desc": "예정 방송에 알림을 설정하면 완료 보상을 주고, 생방송 중 시청하면 2배 보상을 추가로 받습니다. 알림 유지와 실시청을 함께 유도하도록 설계했습니다.", "media": {"type": "video", "src": moaTourLiveAd}}]}], body: ['만든 화면과 정리한 문서입니다.'] },
+      { id: 'design', title: '제가 디자인한 화면', blocks: [{"kind": "cards", "items": [{"title": "행동 미션 흐름", "text": "광고 진입, 30·60·90초 행동, 완료 확인, 보상 수령 흐름과 4종 광고 상품 카드."}, {"title": "이미지 배너형 구좌", "text": "체류형 노출 중심의 배너 구좌입니다. 계약 조건과 예상 수익 기준에서 우선순위가 밀리면 코비 네트워크(CPM 1,500원)로 채워지는 기본 구좌로 운영했습니다."}, {"title": "영상 20초 브랜드형 구좌", "text": "20초 분량의 브랜드 영상을 끝까지 보면 완료되는 행동형 구좌입니다. 배너보다 체류 시간이 길어 직접 광고 계약의 우선 노출 대상으로 삼았습니다."}, {"title": "포춘쿠키 미션 카드", "text": "점신 제휴용 미션 구좌 화면."}, {"title": "쇼핑라이브 전용 페이지", "text": "이벤트 브릿지 페이지와 생방송 2배 알림 이벤트 화면."}, {"title": "운영 문서", "text": "광고팀 설정 기준, 광고주 세팅 가이드, 노출 우선순위 규칙."}]}, {"kind": "tour", "items": [{"title": "쇼핑라이브 생방송 시청형", "desc": "예정 방송에 알림을 설정하면 완료 보상을 주고, 생방송 중 시청하면 2배 보상을 추가로 받습니다. 알림 유지와 실시청을 함께 유도하도록 설계했습니다.", "media": {"type": "video", "src": moaTourLiveAd}}]}], body: ['만든 화면과 정리한 문서입니다.'], images: [
+        { src: moaAdMissionTab, alt: '광고 인벤토리·쇼핑라이브 실제 화면 · 물 받기 미션탭(케이뱅크·홈플러스·쇼핑라이브 X2 목록)', group: 'ad-live' },
+        { src: moaAdLive30g, alt: '광고 인벤토리·쇼핑라이브 실제 화면 · 쇼핑라이브 LIVE 방송 보고 물 30g 획득', group: 'ad-live' },
+        { src: moaAdLive2x, alt: '광고 인벤토리·쇼핑라이브 실제 화면 · 쇼핑라이브 생방송 물 2배 추가 획득', group: 'ad-live' },
+      ] },
       { id: 'result', title: '결과', charts: [{ kind: 'grouped', title: '농장 전체 직접매출', unit: '만 원', series: ['2024년 1월', '2024년 11월'], groups: [{ label: '월 직접매출', values: [2683, 11204] }], note: '4.18배. 광고 UX 단독 효과가 아니라 광고, 제휴, 커머스 수익화 전체의 결과입니다.' }], blocks: [{"kind": "stats", "items": [{"value": "약 234개", "label": "보상 신설 구좌가 쓰인 광고"}, {"value": "139건", "label": "쇼핑라이브 3개월 집행", "sub": "매출 7,860만 원"}, {"value": "+14% · +6%", "label": "알림 설정 · 생방송 시청"}, {"value": "최대 46%", "label": "점신이 차지한 분기 광고 매출 비중", "sub": "포춘쿠키 미션 도입 직후 일 수익 +31%"}]}, {"kind": "callout", "label": "해석", "text": "쇼핑라이브 지표는 30초 미션, 보상 이벤트, UX 개선이 함께 적용돼 개별로 집계되지 않았습니다."}], body: [] },
       { id: 'learned', title: '배운 점', blocks: [{"kind": "cards", "items": [{"title": "판매 가능한 행동", "text": "단순 체류형 보상보다, 끝까지 완료해야 끝나는 30~90초 행동 미션이 광고주에게 더 잘 팔렸습니다."}, {"title": "보상 설계", "text": "포춘쿠키 미션처럼 조건을 걸어야 완료되는 상품이, 단순 노출형 배너보다 수익 기여가 컸습니다(도입 직후 일 수익 +31%)."}, {"title": "출시 뒤까지 지켜보기", "text": "4.18배라는 결과도 광고 UX만의 효과가 아니라, 출시 이후 제휴·커머스까지 함께 바뀐 결과였습니다."}]}], body: [] },
     ],
@@ -169,7 +178,11 @@ export const careerCases: Project[] = [
           { kind: 'callout', label: '한계', text: '지표는 홈쇼핑모아 전체가 아니라 모아농장 트리거 25종으로 범위를 한정했습니다. 발송량이 적은 일부 트리거(연속 출석 등)는 표본이 작아 이 집계에서 제외했습니다.' },
         ],
         body: ['화면과 CRM 정책을 직접 설계했습니다. 개발과 지표 집계는 팀이 맡았습니다.', '친구초대의 CRM 시나리오에서 출발해, 행동 상태별 조건을 건 자동 트리거 25종으로 운영 범위를 넓혔습니다. 물병 미회수, 친구 출석 알림, 리뷰 미작성처럼 사용자의 행동 상태를 조건으로 잡아 발송 시점을 정하고, 상태마다 문구를 따로 써서 운영했습니다. 그중 스페셜 친구초대(스친초: 함께 출석할수록 보상이 커지는 이벤트) 트리거는 초대자 기준으로 당일 물을 5회 이상 준 친구가 1명 이상 있으면 매일 10:30에 자동 발송되도록 만들어, 친구초대 구조와 직접 이어집니다.'],
-        images: [{ src: moaCheckinShot, alt: '모아농장 특별 출석체크 화면' }],
+        images: [
+          { src: moaCheckinShot, alt: '모아농장 특별 출석체크 화면' },
+          { src: moaInviteAttendance, alt: '친구초대 양방향 보상·출석 화면 · 이번 달 출석하면 선물(1~11번째 출석 도장판)', group: 'invite' },
+          { src: moaInviteBidirectional, alt: '친구초대 양방향 보상·출석 화면 · 새로 데려온 친구가 10일 동안 물을 주면 받는 양방향 보상과 참여 방법', group: 'invite' },
+        ],
       },
       {
         id: 'push-copy',
