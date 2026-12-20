@@ -156,8 +156,8 @@ export const about = {
 // 사이트 전체 목차. 홈의 목차 섹션, 목차 카드, 상단 메뉴가 이 순서를 따릅니다.
 export const contents = [
   { to: 'about', title: '소개', desc: '어떤 사람이고 어떻게 일하는지' },
-  { to: 'system', title: '디자인 시스템', desc: '이 사이트를 만든 토큰, 컴포넌트, 모션 규칙' },
   { to: 'work', title: '프로젝트', desc: '문제, 가설, 디자인, 결과 순서로 정리한 사례' },
+  { to: 'system', title: '디자인 시스템', desc: '이 사이트를 만든 토큰, 컴포넌트, 모션 규칙' },
   { to: 'contact', title: '연락처', desc: '함께 일할 방법' },
 ];
 

@@ -576,10 +576,8 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .htl-nav:hover, .htl-nav:focus-visible { background: var(--color-accent-default); color: var(--color-text-on-accent); border-color: var(--color-accent-default); }
 .htl-nav-prev { left: -10px; }
 .htl-nav-next { right: -10px; }
-@media (max-width: 639px) {
-  .htl-nav { display: none; }
-  .htl-wrap::before { content: '← 좌우로 넘겨 보세요 →'; display: block; margin-bottom: var(--space-2); font-size: 12px; line-height: 16px; color: var(--color-text-tertiary, var(--color-text-secondary)); }
-}
+/* 모바일에서는 .htl-nav 화살표 대신, 스크립트가 .htl 바로 아래에 붙이는 이전/다음 버튼 + "좌우로 넘기거나 드래그하세요" 안내(.htl-ctl)가 항상 보이므로 중복 힌트를 넣지 않습니다. */
+@media (max-width: 639px) { .htl-nav { display: none; } }
 .htl { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); gap: 0; margin: var(--space-4) 0 0; padding: 0 0 var(--space-2); list-style: none; overflow-x: auto; scrollbar-width: none; }
 .htl::-webkit-scrollbar { display: none; }
 .htl li { position: relative; display: grid; align-content: start; gap: 2px; padding: var(--space-6) var(--space-4) 0 0; }
