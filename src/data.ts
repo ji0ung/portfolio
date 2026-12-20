@@ -290,7 +290,7 @@ const published: Project[] = [
       },
       {
         id: 'design',
-        title: '제가 디자인한 화면',
+        title: '디자이너와 협업하며 바꾼 화면',
         body: ['템플릿 선택부터 결과물을 받아보기까지의 화면과, 품질을 비교해 보여주는 화면을 디자이너와 협업해 설계했습니다.'],
         blocks: [{ kind: 'tour', items: [
           { title: '테마 상세 · 생성 시작', desc: '템플릿 하나(오로라 장미)를 고르면 "지금 만들기" 버튼으로 바로 생성을 시작합니다. 제가 운영을 맡았던 AI 생성·구독 흐름이 실제로 보이는 화면입니다.', media: { type: 'flow', frames: [pixoAiPortraitTheme] } },
