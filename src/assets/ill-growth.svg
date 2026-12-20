@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" fill="none"><path d="M43.6 119.6 L160.0 186.8 L160.0 195.2 L43.6 128.0Z" fill="#e3e6eb"/><path d="M276.4 119.6 L160.0 186.8 L160.0 195.2 L276.4 128.0Z" fill="#cfd4dc"/><path d="M160.0 52.4 L276.4 119.6 L160.0 186.8 L43.6 119.6Z" fill="#ffffff"/><path d="M126.1 97.2 L160.0 116.8 L160.0 139.2 L126.1 119.6Z" fill="#2c313c"/><path d="M193.9 97.2 L160.0 116.8 L160.0 139.2 L193.9 119.6Z" fill="#1a1d24"/><path d="M160.0 77.6 L193.9 97.2 L160.0 116.8 L126.1 97.2Z" fill="#5a6170"/><path d="M97.0 66.4 L160.0 102.8 L160.0 125.2 L97.0 88.8Z" fill="#2448c7"/><path d="M223.0 66.4 L160.0 102.8 L160.0 125.2 L223.0 88.8Z" fill="#1c399e"/><path d="M160.0 30.0 L223.0 66.4 L160.0 102.8 L97.0 66.4Z" fill="#8fb0ff"/><path d="M63.0 35.6 L160.0 91.6 L160.0 114.0 L63.0 58.0Z" fill="#b9cbff"/><path d="M257.0 35.6 L160.0 91.6 L160.0 114.0 L257.0 58.0Z" fill="#8fb0ff"/><path d="M160.0 -20.4 L257.0 35.6 L160.0 91.6 L63.0 35.6Z" fill="#eef3ff"/></svg>
+<svg width="320" height="180" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_17_4)">
+<path d="M308 0H12C5.37258 0 0 5.37258 0 12V168C0 174.627 5.37258 180 12 180H308C314.627 180 320 174.627 320 168V12C320 5.37258 314.627 0 308 0Z" fill="#F1F3F5"/>
+<path d="M43.6 119.6L160 186.8V195.2L43.6 128V119.6Z" fill="#E3E6EB"/>
+<path d="M276.4 119.6L160 186.8V195.2L276.4 128V119.6Z" fill="#CFD4DC"/>
+<path d="M160 52.4L276.4 119.6L160 186.8L43.6 119.6L160 52.4Z" fill="white"/>
+<path d="M126.1 97.2L160 116.8V139.2L126.1 119.6V97.2Z" fill="#2C313C"/>
+<path d="M193.9 97.2L160 116.8V139.2L193.9 119.6V97.2Z" fill="#1A1D24"/>
+<path d="M160 77.6L193.9 97.2L160 116.8L126.1 97.2L160 77.6Z" fill="#5A6170"/>
+<path d="M97 66.4L160 102.8V125.2L97 88.8V66.4Z" fill="#2448C7"/>
+<path d="M223 66.4L160 102.8V125.2L223 88.8V66.4Z" fill="#1C399E"/>
+<path d="M160 30L223 66.4L160 102.8L97 66.4L160 30Z" fill="#8FB0FF"/>
+<path d="M63 35.6L160 91.6V114L63 58V35.6Z" fill="#B9CBFF"/>
+<path d="M257 35.6L160 91.6V114L257 58V35.6Z" fill="#8FB0FF"/>
+<path d="M160 -20.4L257 35.6L160 91.6L63 35.6L160 -20.4Z" fill="#EEF3FF"/>
+</g>
+<defs>
+<clipPath id="clip0_17_4">
+<rect width="320" height="180" fill="white"/>
+</clipPath>
+</defs>
+</svg>
