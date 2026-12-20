@@ -83,7 +83,6 @@ export function Layout({ active, children }: { active: string; children: ReactNo
         <span>
           {profile.name} · {profile.role}
         </span>
-        <span>"정리 중" 표시가 있는 사례는 제목과 요약만 공개하며, 확인된 수치만 싣습니다.</span>
         <span>마지막 업데이트 · 2026.12</span>
       </footer>
     </>
