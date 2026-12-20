@@ -110,11 +110,13 @@ main:focus { outline: none; }
 /* ---------- hero: dark first screen with a blue aurora and a cluster of glass cards ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--space-10); align-items: center; padding: var(--space-16) var(--layout-margin) var(--space-16); background: #07080b; color: var(--color-text-primary); }
 .hero-aurora { position: absolute; z-index: -1; left: -10%; right: -10%; bottom: -8%; height: 60%; filter: blur(44px); background: radial-gradient(55% 60% at 50% 100%, rgba(36, 72, 199, 0.95), transparent 70%), radial-gradient(38% 48% at 18% 100%, rgba(143, 176, 255, 0.55), transparent 70%), radial-gradient(34% 44% at 86% 100%, rgba(95, 136, 245, 0.5), transparent 70%); }
-.hero-hint { position: absolute; left: 50%; bottom: var(--space-6); z-index: 1; display: flex; align-items: center; gap: var(--space-2); padding: 7px 16px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--color-text-secondary); font-size: 13px; white-space: nowrap; opacity: 0; transform: translate(-50%, 6px); pointer-events: none; transition: opacity var(--dur-base) var(--ease-move), transform var(--dur-base) var(--ease-move); backdrop-filter: blur(6px); }
-.hero-hint.is-on { opacity: 1; transform: translate(-50%, 0); animation: hero-hint-nudge 1800ms var(--ease-move) 300ms 1; }
-.hero-hint-keys { display: flex; align-items: center; gap: 1px; color: var(--color-text-accent); }
-@keyframes hero-hint-nudge { 0%, 100% { transform: translate(-50%, 0); } 20% { transform: translate(-50%, -3px); } 40% { transform: translate(-50%, 0); } 60% { transform: translate(-50%, -2px); } 80% { transform: translate(-50%, 0); } }
-@media (hover: none) { .hero-hint { display: none; } }
+/* In normal flow (not absolutely pinned over the card deck's own ← → buttons), centered under
+   everything else in the hero grid, with contrast that holds up on the dark hero background. */
+.hero-hint { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: var(--space-2); margin-top: calc(-1 * var(--space-4)); padding: 9px 18px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); color: var(--color-text-primary); font-size: 13px; font-weight: 500; white-space: nowrap; backdrop-filter: blur(6px); cursor: pointer; animation: hero-hint-bounce 2200ms var(--ease-move) 600ms infinite; }
+.hero-hint:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); }
+.hero-hint svg { color: var(--color-text-accent); }
+@keyframes hero-hint-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .hero-hint { animation: none; } }
 .hero-copy { display: grid; gap: var(--space-5); justify-items: start; max-width: 780px; }
 .hero-copy .display { white-space: pre-line; }
 @media (max-width: 479px) { .hero-copy .display { font-size: 26px; line-height: 34px; } }

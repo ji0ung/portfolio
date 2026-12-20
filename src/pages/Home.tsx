@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import peekSystem from '../assets/peek-system.webp';
 import peekAbout from '../assets/peek-about.webp';
 import peekWork from '../assets/peek-work.webp';
@@ -10,7 +10,7 @@ import { contents, profile, publishedProjects } from '../data';
 import { useCoarsePointer, useReveal } from '../lib/motion';
 import { installSectionKeys } from '../lib/sectionKeys';
 import { Link } from '../lib/router';
-import { SECTION_IDS, type SectionId } from '../lib/sections';
+import { SECTION_IDS, scrollToSection, type SectionId } from '../lib/sections';
 import { About } from './About';
 import { Contact } from './Contact';
 import { System } from './System';
@@ -30,52 +30,15 @@ const sections: Record<SectionId, () => JSX.Element> = { about: About, work: Wor
 // The nav scrolls here; only a project's case study opens as its own page.
 const peek: Record<string, string> = { about: peekAbout, work: peekWork, system: peekSystem, contact: character };
 
-// A quiet nudge toward installSectionKeys' arrow-key navigation: shows once per visit after a few
-// idle seconds on the first screen, then fades out again on its own or at the first key/scroll/touch.
-function KeyHint() {
-  const [show, setShow] = useState(false);
-  const shownOnce = useRef(false);
-
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    if (sessionStorage.getItem('keyHintSeen')) return undefined;
-    const IDLE = 4000;
-    let idleTimer = 0;
-    let hideTimer = 0;
-    const arm = () => {
-      clearTimeout(idleTimer);
-      if (shownOnce.current) return;
-      idleTimer = window.setTimeout(() => {
-        shownOnce.current = true;
-        sessionStorage.setItem('keyHintSeen', '1');
-        setShow(true);
-        hideTimer = window.setTimeout(() => setShow(false), 2600);
-      }, IDLE);
-    };
-    const onAct = () => {
-      clearTimeout(hideTimer);
-      setShow(false);
-      arm();
-    };
-    const names = ['keydown', 'wheel', 'touchstart', 'pointerdown'] as const;
-    names.forEach((e) => addEventListener(e, onAct, { passive: true }));
-    arm();
-    return () => {
-      clearTimeout(idleTimer);
-      clearTimeout(hideTimer);
-      names.forEach((e) => removeEventListener(e, onAct));
-    };
-  }, []);
-
+// A single, legible affordance at the bottom of the hero: click (or tap) scrolls smoothly to the
+// next section. Desktop keyboard arrow-key navigation (installSectionKeys) still works — this button
+// just stops insisting on it in the copy, and no longer overlaps the card deck's own ← → buttons.
+function ScrollHint() {
   return (
-    <div className={'hero-hint' + (show ? ' is-on' : '')} aria-hidden="true">
-      <span className="hero-hint-keys">
-        <Icon name="arrowLeft" size={14} />
-        <Icon name="arrowDown" size={14} />
-        <Icon name="arrowRight" size={14} />
-      </span>
-      방향키로 화면을 둘러보세요
-    </div>
+    <button type="button" className="hero-hint" onClick={() => scrollToSection('about', true)}>
+      <Icon name="arrowDown" size={14} />
+      스크롤해서 보기
+    </button>
   );
 }
 
@@ -119,7 +82,7 @@ export function Home({ onSection }: { onSection: (id: SectionId | '') => void })
           <div className="hero-stage">
             <CardDeck items={deckItems} label="목차 카드" autoplay={touch ? undefined : 3200} className="deck-hero" />
           </div>
-          <KeyHint />
+          <ScrollHint />
         </section>
 
         <section className="section" aria-labelledby="contents-title">
