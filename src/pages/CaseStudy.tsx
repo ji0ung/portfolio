@@ -152,6 +152,7 @@ export function CaseStudy({ id }: { id: string }) {
                 프로젝트 목록으로
               </Button>
             )}
+            <Button variant="text" href="#/contact" icon="mail">이 사례가 궁금하다면 · 연락하기</Button>
           </div>
         </article>
       </div>

@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Button, useToast, SectionHeader } from '../components/ui';
 import { profile } from '../data';
 
 export function Contact() {
   const toast = useToast();
+  const [showPhone, setShowPhone] = useState(false);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -26,13 +28,23 @@ export function Contact() {
           </div>
           <div>
             <dt>전화</dt>
-            <dd className="selectable"><a href={'tel:' + profile.phone.replace(/-/g, '')}>{profile.phone}</a></dd>
+            <dd className="selectable">
+              {showPhone ? (
+                <a href={'tel:' + profile.phone.replace(/-/g, '')}>{profile.phone}</a>
+              ) : (
+                <button type="button" className="link-reveal" onClick={() => setShowPhone(true)}>연락처 보기</button>
+              )}
+            </dd>
           </div>
         </dl>
         <div className="row wrap">
           <Button className="glow" icon="mail" href={'mailto:' + profile.email}>바로 연락하기</Button>
           <Button variant="secondary" icon="copy" onClick={copy}>이메일 복사</Button>
-          <Button variant="text" href={'tel:' + profile.phone.replace(/-/g, '')}>전화 걸기</Button>
+          {showPhone ? (
+            <Button variant="text" href={'tel:' + profile.phone.replace(/-/g, '')}>전화 걸기</Button>
+          ) : (
+            <Button variant="text" onClick={() => setShowPhone(true)}>연락처 보기</Button>
+          )}
         </div>
       </div>
       {links.some((l) => l.url) && (

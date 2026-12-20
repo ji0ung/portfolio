@@ -507,10 +507,11 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 @media (min-width: 1280px) { .sh-title { font-size: 48px; line-height: 60px; } .sh-detail { font-size: 24px; line-height: 32px; } }
 .hero-year { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-3); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius-full); font-size: 14px; line-height: 20px; font-weight: 600; color: #f7f8fa; font-variant-numeric: tabular-nums; }
 .hero-contact { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin: 0; padding: 0; list-style: none; }
-.hero-contact a { display: inline-flex; align-items: center; min-height: 44px; color: #f7f8fa; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast) var(--ease-move); }
-.hero-contact a { gap: var(--space-2); }
-.hero-contact a:hover, .hero-contact a:focus-visible { text-decoration-color: #ffffff; }
+.hero-contact a, .hero-contact button { display: inline-flex; align-items: center; min-height: 44px; color: #f7f8fa; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 4px; transition: text-decoration-color var(--dur-fast) var(--ease-move); background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.hero-contact a, .hero-contact button { gap: var(--space-2); }
+.hero-contact a:hover, .hero-contact a:focus-visible, .hero-contact button:hover, .hero-contact button:focus-visible { text-decoration-color: #ffffff; }
 .hero-by { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--gray-400); }
+.hero-sub { margin-top: 2px; font-size: 13px; line-height: 19px; font-weight: 400; color: var(--gray-500); }
 
 .career-what { max-width: 720px; font-size: 15px; line-height: 24px; color: var(--color-text-secondary); }
 
@@ -631,6 +632,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .contact-rows dd { margin: 0; font-size: 24px; line-height: 34px; font-weight: 700; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .contact-rows a { color: var(--color-text-primary); text-decoration: none; }
 .contact-rows a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.link-reveal { background: none; border: 0; padding: 0; margin: 0; font: inherit; font-size: 17px; font-weight: 500; color: var(--color-text-accent); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 @media (max-width: 400px) { .contact-rows dd { font-size: 19px; line-height: 27px; } }
 @media (min-width: 768px) { .contact-rows { grid-template-columns: auto auto; justify-content: start; column-gap: var(--space-16); } .contact-rows dd { font-size: 28px; line-height: 38px; } }
 
@@ -761,8 +763,8 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 
 /* contact row in the contents lists the email and phone directly, instead of a photo (edited in the page) */
 .contents-contact { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin: 0; padding: 0 var(--space-2) var(--space-5) calc(48px + var(--space-4) + var(--space-2)); list-style: none; border-bottom: 1px solid var(--color-border-default); }
-.contents-contact a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: 17px; font-weight: 600; color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 4px; font-variant-numeric: tabular-nums; }
-.contents-contact a:hover { color: var(--color-text-accent); }
+.contents-contact a, .contents-contact button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: 17px; font-weight: 600; color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 4px; font-variant-numeric: tabular-nums; background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.contents-contact a:hover, .contents-contact button:hover { color: var(--color-text-accent); }
 @media (min-width: 768px) { .contents-contact { padding-left: calc(64px + var(--space-4) + var(--space-4)); } }
 
 /* draft project rows share the card layout (edited in the page) */
@@ -820,7 +822,7 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
   .section { padding-top: var(--space-8); padding-bottom: var(--space-8); gap: var(--space-5); }
   .hero { padding-top: var(--space-12); padding-bottom: var(--space-12); gap: var(--space-8); }
   .hero-copy { gap: var(--space-4); }
-  .hero-contact a { font-size: 15px; min-height: 40px; }
+  .hero-contact a, .hero-contact button { font-size: 15px; min-height: 40px; }
   .nav-name { font-size: 16px; }
   .sh-title { font-size: 26px; line-height: 34px; }
   .sh-detail { font-size: 16px; line-height: 24px; }
@@ -1094,9 +1096,9 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 /* 목차 연락처: 이메일과 전화번호를 각각 두 줄로 나눠 표시 */
 .contents-contact { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
 .contents-contact li { min-width: 0; width: 100%; }
-.contents-contact a { font-size: 15px; white-space: nowrap; gap: 6px; }
-.contents-contact a svg { width: 16px; height: 16px; }
-@media (max-width: 480px) { .contents-contact a { font-size: 13.5px; gap: 4px; } .contents-contact a svg { width: 14px; height: 14px; } }
+.contents-contact a, .contents-contact button { font-size: 15px; white-space: nowrap; gap: 6px; }
+.contents-contact a svg, .contents-contact button svg { width: 16px; height: 16px; }
+@media (max-width: 480px) { .contents-contact a, .contents-contact button { font-size: 13.5px; gap: 4px; } .contents-contact a svg, .contents-contact button svg { width: 14px; height: 14px; } }
 
 @media (max-width: 400px) { .deck-hero .deck { aspect-ratio: 4 / 6; min-height: 480px; } }
 

@@ -137,6 +137,27 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// Phone number, shown only after a click (spam/crawling mitigation on the public page).
+// Renders as a <button> until clicked, then swaps to the real tel: link; the caller's own
+// "a"-scoped CSS also targets "button" so the two states share one look.
+export function PhoneReveal({ phone, label = '연락처 보기' }: { phone: string; label?: string }) {
+  const [shown, setShown] = useState(false);
+  if (shown) {
+    return (
+      <a href={'tel:' + phone.replace(/-/g, '')}>
+        <Icon name="phone" size={18} />
+        {phone}
+      </a>
+    );
+  }
+  return (
+    <button type="button" onClick={() => setShown(true)}>
+      <Icon name="phone" size={18} />
+      {label}
+    </button>
+  );
+}
+
 // Section header: one large title, an optional trailing detail on the same line, and an optional subheading.
 // Modelled on the section headers of iOS (title + trailing accessory) and Material 3 (title + trailing action),
 // and the heading + subheading pair of Figma's Simple Design System. No uppercase kicker above the title.

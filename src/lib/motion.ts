@@ -16,6 +16,20 @@ export function useReducedMotion(): boolean {
   return reduced;
 }
 
+// True on a touch device (no hover, coarse pointer) — used to turn off autoplay
+// where a moving carousel would fight a finger mid-read, in favor of manual swipe/buttons.
+export function useCoarsePointer(): boolean {
+  const q = '(hover: none) and (pointer: coarse)';
+  const [coarse, setCoarse] = useState(() => typeof matchMedia === 'function' && matchMedia(q).matches);
+  useEffect(() => {
+    const mq = matchMedia(q);
+    const on = () => setCoarse(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return coarse;
+}
+
 // Time of the last real user input, shared by every attract demo.
 let lastInput = -1;
 const listeners = new Set<() => void>();

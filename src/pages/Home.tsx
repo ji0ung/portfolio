@@ -4,10 +4,10 @@ import peekAbout from '../assets/peek-about.webp';
 import peekWork from '../assets/peek-work.webp';
 import character from '../assets/story/06-character.webp';
 import { CardDeck, type DeckItem } from '../components/CardDeck';
-import { Button, Icon, SectionHeader } from '../components/ui';
+import { Button, Icon, PhoneReveal, SectionHeader } from '../components/ui';
 import { projectThumb } from '../components/ProjectCard';
 import { contents, profile, publishedProjects } from '../data';
-import { useReveal } from '../lib/motion';
+import { useCoarsePointer, useReveal } from '../lib/motion';
 import { installSectionKeys } from '../lib/sectionKeys';
 import { Link } from '../lib/router';
 import { SECTION_IDS, type SectionId } from '../lib/sections';
@@ -81,6 +81,7 @@ function KeyHint() {
 
 export function Home({ onSection }: { onSection: (id: SectionId | '') => void }) {
   const ref = useReveal<HTMLDivElement>();
+  const touch = useCoarsePointer();
 
   // tell the nav which section is on screen
   useEffect(() => {
@@ -105,9 +106,10 @@ export function Home({ onSection }: { onSection: (id: SectionId | '') => void })
             <p className="hero-year">{profile.year}년 포트폴리오</p>
             <h1 className="display">{profile.headline}</h1>
             <p className="hero-by">{profile.name} · {profile.role}</p>
+            <p className="hero-sub">Product Design · PM/PO · Growth</p>
             <ul className="hero-contact" aria-label="연락처">
               <li><a href={`mailto:${profile.email}`}><Icon name="mail" size={18} />{profile.email}</a></li>
-              <li><a href={`tel:${profile.phone.replace(/-/g, '')}`}><Icon name="phone" size={18} />{profile.phone}</a></li>
+              <li><PhoneReveal phone={profile.phone} /></li>
             </ul>
             <div className="row wrap">
               <Button className="glow" href="#/work" icon="arrowDown">프로젝트 보기</Button>
@@ -115,7 +117,7 @@ export function Home({ onSection }: { onSection: (id: SectionId | '') => void })
             </div>
           </div>
           <div className="hero-stage">
-            <CardDeck items={deckItems} label="목차 카드" autoplay={3200} className="deck-hero" />
+            <CardDeck items={deckItems} label="목차 카드" autoplay={touch ? undefined : 3200} className="deck-hero" />
           </div>
           <KeyHint />
         </section>
@@ -135,7 +137,7 @@ export function Home({ onSection }: { onSection: (id: SectionId | '') => void })
                   {c.to === 'contact' ? (
                     <ul className="contents-contact" aria-label="연락처">
                       <li><a href={`mailto:${profile.email}`}><Icon name="mail" size={18} />{profile.email}</a></li>
-                      <li><a href={`tel:${profile.phone.replace(/-/g, '')}`}><Icon name="phone" size={18} />{profile.phone}</a></li>
+                      <li><PhoneReveal phone={profile.phone} /></li>
                     </ul>
                   ) : (
                     <div className={'contents-peek' + (c.to === 'system' ? ' contents-peek-system' : '')} aria-hidden="true"><div><img src={peek[c.to]} alt="" loading="lazy" decoding="async" /></div></div>
