@@ -41,6 +41,8 @@ import moaTourMission2 from './assets/cases/moa-tour/mission-2.webp';
 import moaTourMission3 from './assets/cases/moa-tour/mission-3.webp';
 import moaTourMission4 from './assets/cases/moa-tour/mission-4.webp';
 import moaTourMission5 from './assets/cases/moa-tour/mission-5.webp';
+import moaTourOverviewDesktop from './assets/cases/moa-tour/tour-overview-desktop.webp';
+import moaTourOverviewMobile from './assets/cases/moa-tour/tour-overview-mobile.webp';
 
 // 제출 포트폴리오(26쪽)와 이력서에서 옮긴 사례입니다. 수치는 원문 그대로이며, 확인이 필요한 부분은 [확인 필요]로 남겼습니다.
 // 쪽 번호는 제출 포트폴리오 PDF 기준입니다. 아직 공개 전이므로 이 파일에서 문장과 이미지를 바로 고치면 됩니다.
@@ -78,8 +80,12 @@ export const careerCases: Project[] = [
         { title: '미션함 · 물받기', desc: '물이 부족하면 미션 목록을 열어 광고 시청, 방문, 스트레칭 같은 행동으로 물을 채웁니다.', media: { type: 'flow', frames: [moaTourMission1, moaTourMission2, moaTourMission3, moaTourMission4, moaTourMission5] } },
         { title: '선물뽑기', desc: '상자 3개 중 하나를 골라 물을 얻고, 영상을 보면 한 번 더 뽑을 기회가 주어집니다.', media: { type: 'video', src: moaTourGift } },
         { title: '돌려돌려 돌림판', desc: '룰렛을 돌려 무작위 보상을 받고, 카카오톡 공유로 추가 기회를 얻습니다.', media: { type: 'video', src: moaTourWheel } },
-      ] }] },
-      { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰, 공용 아이콘, 뱃지·탭 컴포넌트, 인풋 상태, 버튼 상태표를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 기준으로 작업해, 화면마다 색과 컴포넌트가 따로 노는 일을 줄였습니다.', '미션 버튼처럼 비즈니스 조건에 따라 모양이 달라지는 요소는 참여가능·대기·불가능·보상획득 상태와 가능/불가능 조건을 교차한 상태표로 먼저 정의하고, 그 기준으로 화면을 만들었습니다.', '작물 캐릭터는 낮과 밤 배경, 레벨에 따라 커지는 성장 단계로 보상을 눈에 보이게 했습니다. 협찬 상품처럼 낯선 소재는 홍조와 수줍은 표정으로 의인화해 친근하게 만들었습니다.'], images: [{ src: moaDsColor, alt: '모아농장 Figma 색상 토큰(Primary/Secondary/System/Dim/Common Color) 스펙' }, { src: moaDsIcons, alt: '모아농장 공용 시스템 아이콘 세트' }, { src: moaDsBadges, alt: '뱃지, 카운트 N, 탭과 서브탭 컴포넌트 스펙' }, { src: moaDsInput, alt: '글자 수 제한이 있는 인풋/텍스트영역의 기본·에러·입력 중 상태' }, { src: moaDsButtonStates, alt: '미션 버튼의 상태(참여가능/대기/불가능/보상획득) × 조건(가능/불가능) 상태표' }, { src: moaDsDaynight, alt: '낮과 밤에 따라 배경이 바뀌는 농장 화면. 같은 작물 캐릭터가 시간대를 알려 줍니다.' }, { src: moaDsJondeugiGrowth, alt: '협찬 상품 캐릭터 쫀드기의 성장 단계 7종. 레벨이 오를수록 모습이 바뀌며 홍조와 표정으로 낯선 상품을 친근하게 보여 줍니다.' }, { src: moaDsNamhaeGrowth, alt: '남해 마늘 캐릭터의 성장 단계 7종. 새싹부터 수확까지 레벨에 따라 커지는 모습으로 성장 상태를 보여 줍니다.' }] },
+      ] }], images: [{ src: moaTourOverviewDesktop, alt: '핵심 루프 둘러보기 섹션 데스크톱 전체 화면' }, { src: moaTourOverviewMobile, alt: '핵심 루프 둘러보기 섹션 모바일 전체 화면' }] },
+      { id: 'system', title: '직접 운영한 디자인 시스템', body: ['MVP 이후에도 반복되는 화면 작업을 표준화하기 위해 Figma에 색상 토큰, 공용 아이콘, 뱃지·탭 컴포넌트, 인풋 상태, 버튼 상태표를 만들어 운영했습니다. 신규 이벤트나 기능을 추가할 때마다 이 기준으로 작업해, 화면마다 색과 컴포넌트가 따로 노는 일을 줄였습니다.'], blocks: [{ kind: 'cards', items: [
+        { tag: 'Foundations', title: '색상 · 아이콘', text: 'Primary/Secondary/System/Dim/Common Color 토큰과 공용 시스템 아이콘 세트를 기준으로 정리했습니다.' },
+        { tag: 'Components', title: '뱃지 · 탭 · 인풋 · 버튼 상태표', text: '미션 버튼처럼 비즈니스 조건에 따라 모양이 달라지는 요소는 참여가능·대기·불가능·보상획득 상태와 가능/불가능 조건을 교차한 상태표로 먼저 정의하고, 그 기준으로 화면을 만들었습니다.' },
+        { tag: 'Characters', title: '낮/밤 배경 · 캐릭터 성장 단계', text: '작물 캐릭터는 낮과 밤 배경, 레벨에 따라 커지는 성장 단계로 보상을 눈에 보이게 했습니다. 협찬 상품처럼 낯선 소재는 홍조와 수줍은 표정으로 의인화해 친근하게 만들었습니다.' },
+      ] }], images: [{ src: moaDsColor, alt: '모아농장 Figma 색상 토큰(Primary/Secondary/System/Dim/Common Color) 스펙' }, { src: moaDsIcons, alt: '모아농장 공용 시스템 아이콘 세트' }, { src: moaDsBadges, alt: '뱃지, 카운트 N, 탭과 서브탭 컴포넌트 스펙' }, { src: moaDsInput, alt: '글자 수 제한이 있는 인풋/텍스트영역의 기본·에러·입력 중 상태' }, { src: moaDsButtonStates, alt: '미션 버튼의 상태(참여가능/대기/불가능/보상획득) × 조건(가능/불가능) 상태표' }, { src: moaDsDaynight, alt: '낮과 밤에 따라 배경이 바뀌는 농장 화면. 같은 작물 캐릭터가 시간대를 알려 줍니다.' }, { src: moaDsJondeugiGrowth, alt: '협찬 상품 캐릭터 쫀드기의 성장 단계 7종. 레벨이 오를수록 모습이 바뀌며 홍조와 표정으로 낯선 상품을 친근하게 보여 줍니다.' }, { src: moaDsNamhaeGrowth, alt: '남해 마늘 캐릭터의 성장 단계 7종. 새싹부터 수확까지 레벨에 따라 커지는 모습으로 성장 상태를 보여 줍니다.' }] },
     ],
   },
   {
