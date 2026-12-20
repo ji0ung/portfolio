@@ -55,6 +55,7 @@ function EyeStoryDesktop() {
   const closing = useRef(false); // while scrolling back up to the banner, do not remember it as open again
   const [rolling, setRolling] = useState(true);
   const [auto, setAuto] = useState(true);
+  const [paused, setPaused] = useState(false); // stop the per-chapter auto-advance without skipping away, for a long chapter
   const lastAct = useRef(0);
   const reduced = useRef(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [card, setCard] = useState(false);
@@ -135,7 +136,7 @@ function EyeStoryDesktop() {
   }, []);
 
   useEffect(() => {
-    if (!auto || reduced.current) return;
+    if (!auto || reduced.current || paused) return;
     const IDLE = 1500; // ms without any action before it starts moving
     const PER = 6000; // ms for each chapter
     let raf = 0;
@@ -164,7 +165,7 @@ function EyeStoryDesktop() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [auto, n]);
+  }, [auto, paused, n]);
 
   // only the visible layer can be reached with the keyboard
   useEffect(() => {
@@ -273,6 +274,11 @@ function EyeStoryDesktop() {
                   ))}
                 </ul>
                 <button type="button" className="eye-step" aria-label="다음 장" disabled={idx === n - 1} onClick={() => go(idx + 1)}><Icon name="arrowRight" size={18} /></button>
+                {!reduced.current && auto && (
+                  <button type="button" className="eye-pause" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+                    {paused ? '이어보기' : '잠시 멈춤'}
+                  </button>
+                )}
                 {!reduced.current && (
                   <button type="button" className="eye-auto" aria-pressed={!auto} onClick={() => (auto ? skip() : setAuto(true))}>
                     {auto ? '스킵' : '자동 넘김 켜기'}
