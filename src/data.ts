@@ -22,6 +22,7 @@ import pixoTextureStudio from './assets/career/pixo-drive-texture-studio.webp';
 import pixoMilestoneSeason from './assets/career/pixo-drive-milestone-season.webp';
 import worxshiftEmployeeIntro from './assets/cases/worxshift-employee-intro.webp';
 import worxshiftCourseCards from './assets/cases/worxshift-course-cards.webp';
+import worxEsgCoverSojae1 from './assets/cases/worx-esg-cover-sojae1.webp';
 import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
@@ -347,6 +348,7 @@ const published: Project[] = [
     company: 'worxphere',
     status: 'published',
     category: 'creative',
+    thumb: worxEsgCoverSojae1,
     title: '경계선지능청년 ESG 캠페인, 인스타툰 소재 교체로 CTR·CPC 개선',
     summary: 'WorxShift가 아니라, 경계선지능청년과 협업하는 전용관 유입을 목적으로 한 2026 미래내일일경험(ESG) 사회인식개선캠페인입니다. 인스타툰 소재를 교체해 메타 광고 CTR·CPC를 개선한 단기 퍼포먼스 마케팅 과제입니다.',
     role: '캠페인 소재 기획·제작·매체 운영',
