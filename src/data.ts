@@ -23,7 +23,6 @@ import pixoMilestoneSeason from './assets/career/pixo-drive-milestone-season.web
 import worxshiftEmployeeIntro from './assets/cases/worxshift-employee-intro.webp';
 import worxshiftCourseCards from './assets/cases/worxshift-course-cards.webp';
 import worxEsgCoverSojae1 from './assets/cases/worx-esg-cover-sojae1.webp';
-import worxEsgCoverSojae3 from './assets/cases/worx-esg-cover-sojae3.webp';
 import worxEsgProcessRaw from './assets/cases/worx-esg-process-raw.webp';
 import worxEsgProcessFinal from './assets/cases/worx-esg-process-final.webp';
 import worxEsgSojae1Thumb from './assets/cases/worx-esg-panels/sojae1-01-thumb.webp';
@@ -448,7 +447,7 @@ const published: Project[] = [
         id: 'design',
         title: '디자인 결정',
         blocks: [
-          { kind: 'compare', before: { title: '소재 3', items: ['추상적인 제목', '사무실 배경', '기존 캐릭터 색'] }, after: { title: '소재 1', items: ['타깃 키워드를 앞세운 질문형 제목', '스마트팜 현장 배경', '초록 계열 캐릭터'] } },
+          { kind: 'compare', before: { title: '소재 3', items: ['제목: 추상적인 제목', '배경: 사무실 배경', '캐릭터: 기존 캐릭터 색'] }, after: { title: '소재 1', items: ['제목: 타깃 키워드를 앞세운 질문형 제목', '배경: 스마트팜 현장 배경', '캐릭터: 초록 계열 캐릭터'] } },
           { kind: 'tour', items: [
             { title: '① 썸네일', desc: '"우리 회사에 특별한 신입사원이 들어왔다" — 잡코 팀장이 모니 청년을 소개하며 시작합니다.', media: { type: 'flow', frames: [worxEsgSojae1Thumb] }, aspect: 'square' },
             { title: '② 캐릭터 소개', desc: '잡코 팀장(스마트팜 팀장), 모니 청년(포기하지 않고 도전하는 경계선 지능 청년), 동행코치(업무 수행을 돕는 동행코치) 세 사람을 소개합니다.', media: { type: 'flow', frames: [worxEsgSojae1Chars] }, aspect: 'square' },
@@ -469,10 +468,6 @@ const published: Project[] = [
           ] },
         ],
         body: ['바꾼 것은 제목, 배경, 캐릭터 세 가지입니다. 제목을 추상적인 문장에서 타깃이 바로 자기 이야기로 읽을 수 있는 질문형으로, 배경을 일반 사무실에서 특정 현장(강북 스마트팜)으로, 캐릭터 색을 기존 톤에서 초록 계열로 바꿔 캠페인이 말하는 대상과 장소를 더 구체적으로 보이게 하려 했습니다. 아래는 소재 1과 소재 3을 컷별로 나눠, 각 컷에서 어떤 이야기가 전개되는지 보여 줍니다.'],
-        images: [
-          { src: worxEsgCoverSojae1, alt: '소재 1 커버. 질문형 제목과 스마트팜 현장 배경을 앞세웠습니다.' },
-          { src: worxEsgCoverSojae3, alt: '소재 3 커버. 반응이 움직이지 않았던 추상적인 제목의 1주차 소재입니다.' },
-        ],
       },
       {
         id: 'process',
