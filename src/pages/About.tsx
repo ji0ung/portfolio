@@ -151,8 +151,8 @@ export function About() {
                     </a>
                   )}
                 </div>
+                <p className="career-role"><span>맡은 역할</span>{c.role}</p>
                 {c.what && <p className="career-what">{c.what}</p>}
-                <p className="body-strong">{c.role}</p>
                 {c.badge && <p className="career-badge">{c.badge}</p>}
                 {c.why && <p className="career-why"><span>{c.whyLabel ?? '지원 이유'}</span> {c.why}</p>}
                 <p className="body muted">{c.body}</p>

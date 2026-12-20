@@ -493,6 +493,9 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .career-site { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); font-size: 13px; font-weight: 500; color: var(--color-text-primary); text-decoration: none; transition: background var(--dur-fast) var(--ease-move), color var(--dur-fast) var(--ease-move), border-color var(--dur-fast) var(--ease-move); }
 .career-site:hover { background: var(--color-accent-default); border-color: var(--color-accent-default); color: var(--color-text-on-accent); }
 
+.career-role { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; max-width: 720px; font-size: 15px; line-height: 24px; font-weight: 700; color: var(--color-text-primary); }
+.career-role span { display: inline-flex; align-items: center; flex: none; padding: 2px var(--space-3); border-radius: var(--radius-full); background: var(--color-accent-subtle); color: var(--color-text-accent); font-size: 12px; font-weight: 600; }
+
 /* ---------- "보는 눈" chronicle: one long pinned card, chapters change as the page scrolls ---------- */
 .eye { position: relative; height: calc(var(--step, 55vh) * (var(--n) - 1) + 100vh - 64px); }
 .eye-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
