@@ -143,11 +143,9 @@ export function Work() {
           <li className="it-group" key={c.id}>
             <div className="it-label">
               <Mark className={'co-mark co-mark-l' + (c.id === 'sesac' ? ' is-sesac' : '')} text={c.mark} logo={companyLogo[c.id]} />
-              <h3 className="body-strong">{c.name}</h3>
-              <p className="caption muted">{c.period}</p>
-              <p className="caption muted">{c.role}</p>
-              {c.what ? <p className="caption muted co-what">{c.what}</p> : null}
-              {c.site ? <p className="caption muted">{c.site}</p> : null}
+              <h3 className="h3 it-label-name">{c.name}</h3>
+              <p className="body it-label-meta">{c.period} · {c.role}</p>
+              {c.what ? <p className="body it-label-what">{c.what}</p> : null}
             </div>
             <ol className="it-list">
               {projects.filter((p) => p.company === c.id).map((p) => (

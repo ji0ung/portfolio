@@ -339,7 +339,10 @@ main:focus { outline: none; }
 /* ---------- projects: itinerary-style timeline ---------- */
 .it { display: grid; gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
 .it-group { display: grid; gap: var(--space-5); }
-.it-label { display: grid; gap: 2px; align-content: start; }
+.it-label { display: grid; gap: var(--space-1); align-content: start; }
+.it-label-name { color: var(--color-text-primary); }
+.it-label-meta { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.it-label-what { color: var(--color-text-secondary); max-width: 560px; overflow-wrap: anywhere; }
 .it-list { position: relative; display: grid; margin: 0; padding: 0 0 0 40px; list-style: none; }
 .it-list::before { content: ''; position: absolute; left: 5px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--color-border-default); }
 .it-row { position: relative; display: grid; gap: var(--space-1); justify-items: start; padding-bottom: var(--space-10); }
