@@ -157,7 +157,7 @@ export const careerCases: Project[] = [
     company: 'buzzni',
     status: 'published',
     category: 'growth',
-    thumb: moaCropShot,
+    thumb: moaEntryShot,
     title: '작물 선택 전 이탈을 줄인 첫 진입 개선',
     summary: '로그인·작물 선택 단계에서 거의 절반이 멈추는 문제를, 리뷰·수확 현황·작물 정보로 신뢰와 방향을 보완해 줄인 과제.',
     role: '가설 수립, 하위 기획, 디자인 진행',

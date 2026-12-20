@@ -65,6 +65,7 @@ function ViewTabs({ view, onView }: { view: View; onView: (v: View) => void }) {
 // 회사별로 근거가 가장 뚜렷한 수치 하나씩. 사례 본문에 이미 있는 지표와 한계 설명을 그대로 가져다 씁니다.
 const companyHighlights: { id: CompanyId; caseId: string; metric: string; label: string }[] = [
   { id: 'buzzni', caseId: 'moa-ad-inventory', metric: '4.18배', label: '농장 전체 직접매출 · 2,683만 → 1억 1,204만 원' },
+  { id: 'buzzni', caseId: 'moa-mvp', metric: '일 35,000명', label: '모아농장 DAU' },
   { id: 'worxphere', caseId: 'worx-esg-campaign', metric: '+1.04%p', label: 'ESG 캠페인 인스타툰 CTR · 1주차 1.77% → 교체 직후 2.81%' },
   { id: 'pixo', caseId: 'pixo-behavior', metric: '68.3%→77.4%', label: '구독 페이지 도달률 · 온보딩 시작 → 구독 페이지' },
 ];
@@ -73,14 +74,14 @@ function CompanyHighlights() {
   return (
     <div className="featured">
       <h2 className="h2">회사별 대표 성과</h2>
-      <p className="caption muted">회사마다 근거가 가장 뚜렷한 수치 하나씩입니다. 전제와 한계는 각 사례 본문에 그대로 적었습니다.</p>
+      <p className="caption muted">근거가 가장 뚜렷한 수치들입니다. 전제와 한계는 각 사례 본문에 그대로 적었습니다.</p>
       <ol className="co-highlights">
         {companyHighlights.map((it, i) => {
           const c = companies.find((cc) => cc.id === it.id);
           if (!c) return null;
           const logo = companyLogo[it.id];
           return (
-            <li key={it.id} className="reveal" style={{ transitionDelay: i * 90 + 'ms' }}>
+            <li key={it.caseId} className="reveal" style={{ transitionDelay: i * 90 + 'ms' }}>
               <Link to={'work/' + it.caseId} className="co-highlight">
                 <span className="co-highlight-head">
                   {logo ? <img src={logo} alt="" width={22} height={22} loading="lazy" /> : null}
