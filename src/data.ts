@@ -20,12 +20,17 @@ import pixoMagicalPortrait from './assets/career/pixo-drive-magical-portrait.web
 import pixoArtworkHome from './assets/career/pixo-drive-artwork-home.webp';
 import pixoTextureStudio from './assets/career/pixo-drive-texture-studio.webp';
 import pixoMilestoneSeason from './assets/career/pixo-drive-milestone-season.webp';
+import pixoFathersDay from './assets/career/pixo-drive-fathers-day.webp';
+import pixoFruitGalactic from './assets/career/pixo-drive-fruit-galactic.webp';
+import pixoStudioFairytale from './assets/career/pixo-drive-studio-fairytale.webp';
+import pixoBirthdayFloral from './assets/career/pixo-drive-birthday-floral.webp';
 import worxshiftEmployeeIntro from './assets/cases/worxshift-employee-intro.webp';
 import worxshiftCourseCards from './assets/cases/worxshift-course-cards.webp';
 import worxEsgCoverSojae1 from './assets/cases/worx-esg-cover-sojae1.webp';
 import worxEsgProcessRaw from './assets/cases/worx-esg-process-raw.webp';
 import worxEsgProcessFinal from './assets/cases/worx-esg-process-final.webp';
 import worxEsgSojae1Thumb from './assets/cases/worx-esg-panels/sojae1-01-thumb.webp';
+import worxEsgThumbPride from './assets/cases/esg-thumb-pride.webp';
 import worxEsgSojae1Chars from './assets/cases/worx-esg-panels/sojae1-02-chars.webp';
 import worxEsgSojae1Cut1 from './assets/cases/worx-esg-panels/sojae1-03-cut1.webp';
 import worxEsgSojae1Cut2 from './assets/cases/worx-esg-panels/sojae1-04-cut2.webp';
@@ -39,8 +44,11 @@ import worxEsgSojae3Cut2 from './assets/cases/worx-esg-panels/sojae3-04-cut2.web
 import worxEsgSojae3Cut3 from './assets/cases/worx-esg-panels/sojae3-05-cut3.webp';
 import worxEsgSojae3Cut4 from './assets/cases/worx-esg-panels/sojae3-06-cut4.webp';
 import worxEsgSojae3End from './assets/cases/worx-esg-panels/sojae3-07-end.webp';
-import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
 import worxshiftTobeHero from './assets/cases/worxshift-tobe-hero.webp';
+import worxshiftMauBadgeAsis from './assets/cases/worxshift-mau-badge-asis.webp';
+import worxshiftMauBadgeTobe from './assets/cases/worxshift-mau-badge-tobe.webp';
+import worxshiftEligibilityTobe from './assets/cases/worxshift-eligibility-tobe.webp';
+import worxshiftProblemTimelineTobe from './assets/cases/worxshift-problem-timeline-tobe.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
 import { careerCases } from './cases';
@@ -190,7 +198,7 @@ export type TourItem = {
   aspect?: 'square';
 };
 
-export type Section = { id: string; title: string; body: string[]; blocks?: Block[]; images?: { src: string; alt: string }[]; charts?: ChartSpec[] };
+export type Section = { id: string; title: string; body: string[]; blocks?: Block[]; images?: { src: string; alt: string; group?: string }[]; charts?: ChartSpec[] };
 
 export type Project = {
   id: string;
@@ -282,6 +290,16 @@ const published: Project[] = [
           { title: '결과물 카탈로그 둘러보기', desc: '마일스톤·계절·텍스처 배경 등 테마별로 같은 아기 사진으로 만든 여러 컨셉을 그리드로 먼저 보여줘, 구독 전 사용자가 페이월에 닿기 전에 결과물의 다양성을 체감하게 했습니다.', media: { type: 'video', src: pixoCatalogBrowse } },
           { title: '스튜디오 전후 비교', desc: '원본 사진과 AI 생성 결과를 슬라이더로 비교해 보여줍니다. Trial 취소 사용자 분석에서 변수로 정리한 "결과물 품질"이 실제로 노출되는 화면입니다.', media: { type: 'flow', frames: [pixoStudioBeforeAfter] } },
         ] }],
+        images: [
+          { src: pixoMagicalPortrait, alt: 'AI 포트레이트 · 매지컬 포트레이트 테마 상세 화면', group: 'portrait' },
+          { src: pixoFathersDay, alt: 'AI 포트레이트 · 아버지날 테마로 만든 결과 4종', group: 'portrait' },
+          { src: pixoFruitGalactic, alt: 'AI 포트레이트 · 과일·갤럭틱데이 테마로 만든 결과', group: 'portrait' },
+          { src: pixoArtworkHome, alt: '아트워크 · 홈 화면과 내 디자인 목록', group: 'artwork' },
+          { src: pixoTextureStudio, alt: '스튜디오 · 텍스처 배경 스타일 선택 화면', group: 'studio' },
+          { src: pixoMilestoneSeason, alt: '스튜디오 · 생일 숫자쿠션·계절 테마 선택 화면', group: 'studio' },
+          { src: pixoStudioFairytale, alt: '카탈로그 비교 · 스튜디오 배경과 동화 의상 테마 전후', group: 'compare' },
+          { src: pixoBirthdayFloral, alt: '카탈로그 비교 · 생일·탄생화·과일 테마 전후', group: 'compare' },
+        ],
       },
       {
         id: 'result',
@@ -384,7 +402,9 @@ const published: Project[] = [
           { src: worxshiftTobeHero, alt: '제안한 히어로 영역 수정안. 로고만 있던 뱃지를 브랜드명이 읽히는 텍스트로 풀고, CTA 버튼 문구를 "30초 안에 도입하기"로 구체화했습니다.' },
           { src: worxshiftEmployeeIntro, alt: 'WorxShift 공개 페이지 재직자 인트로 화면 (참고)' },
           { src: worxshiftCourseCards, alt: '현재 공개된 WorxShift 페이지의 대표 교육 과정 카드 화면. 과정별 45명 선착순 모집을 안내하는 구조를 보여주는 참고 화면입니다.' },
-          { src: worxshiftEligibility, alt: '현재 공개된 WorxShift 페이지의 신청 전 자격 확인 화면. 자격 확인 3가지와 신청 절차 5단계가 한 화면에 섞여 있어, 영역을 나눠 제목을 따로 붙이자고 제안한 지점입니다.' },
+          { src: worxshiftMauBadgeAsis, alt: '변경 전 · 신뢰 지표 영역. 하단에 뱃지 3개가 작게 묶여 있어 눈에 잘 띄지 않습니다.', group: 'mau' },
+          { src: worxshiftMauBadgeTobe, alt: '변경 후 · 제목 위에 "MAU 1,000만" 뱃지 하나를 올리고, 하단 뱃지 3개와 안내 문구를 지워 핵심만 남겼습니다.', group: 'mau' },
+          { src: worxshiftEligibilityTobe, alt: '제안한 신청 영역 레이아웃. 신청 자격 3가지는 체크 카드로, 신청 절차 5단계는 번호가 붙은 타임라인으로 영역을 나눴습니다.' },
         ],
       },
       {
@@ -394,8 +414,11 @@ const published: Project[] = [
           '히어로·신뢰 지표·신청 영역 외에 나머지 섹션에서 제안한 내용입니다. 도입 효과 섹션은 추상적이던 문구를 체감 가능한 시간 단위로 구체화하자고 제안했습니다. "도입하면 이렇게 달라집니다"처럼 막연한 제목을 "도입만 해도, 많은 걸 바꿉니다"로 바꾸고, 보고서 작성에 일주일이 걸리던 일을 AI로 한 시간 이내에 검토를 끝낸다는 식으로 전후 차이를 구체적인 시간으로 보여주자고 했습니다.',
           '중소기업 문제 인사이트 섹션은 세로로 쌓여 있던 통계 카드를 가로 타임라인으로 바꾸고, "교육에서 시작합니다"라는 제목을 "AI 전환은 생존의 문제입니다"로 재구성해 문제의 흐름이 한눈에 보이도록 제안했습니다. 통계 수치와 출처는 그대로 유지했습니다.',
           '비용 안내 섹션은 항목별 금액과 최종 부담액을 영수증 형태로 구성하고, 도입 문의 버튼도 히어로 수준 크기로 키워 누르기 쉽게 만들자고 제안했습니다.',
-          '공감(고민) 섹션은 잘 안 보이던 "수강생 여러분!" 뱃지와 맥락 없이 끊기는 하단 문구를 지우고, 제목도 "나만 그런 게 아닙니다"에서 "AI 교육으로 해결할 수 있습니다"로 바꿔 해결 지향으로 정리하자고 했습니다.',
+          '공감(고민) 섹션은 잘 안 보이던 "수강생 여러분!" 뱃지와 맥락 없이 끊기는 하단 문구를 지우고, 제목도 "나만 그런 게 아닙니다"에서 "재직자의 고민들, AI 교육으로 해결할 수 있습니다"로 바꿔 해결 지향으로 정리하자고 했습니다.',
           '과정 정보 섹션은 타이틀을 "업무에 바로 쓰는 것만 담아"에서 "업무에 쓰기까지 4회면 충분합니다"로 바꿔, 학습 이후 실무 적용까지 이어지는 과정을 강조하자고 제안했습니다.',
+        ],
+        images: [
+          { src: worxshiftProblemTimelineTobe, alt: '제안한 문제 인사이트 영역. 세로로 쌓여 있던 통계 카드 3개를 "못 뽑는다 → 뽑아도 떠난다 → 막을 여력이 없다"로 이어지는 가로 타임라인으로 바꿨습니다.' },
         ],
       },
       {
@@ -465,6 +488,10 @@ const published: Project[] = [
       {
         id: 'design',
         title: '디자인 결정',
+        images: [
+          { src: worxEsgThumbPride, alt: '변경 전 · 1주차 소재3 "오만과 편견" 썸네일. 추상적인 제목과 캐릭터 클로즈업 구도입니다.', group: 'thumb-compare' },
+          { src: worxEsgSojae1Thumb, alt: '변경 후 · 2주차 소재1 "우리 회사에 특별한 신입사원이 들어왔다" 썸네일. 스마트팜 현장 배경과 질문형 제목으로 바꿨습니다.', group: 'thumb-compare' },
+        ],
         blocks: [
           { kind: 'compare', before: { title: '소재 3', items: ['제목: 추상적인 제목', '배경: 사무실 배경', '캐릭터: 기존 캐릭터 색'] }, after: { title: '소재 1', items: ['제목: 타깃 키워드를 앞세운 질문형 제목', '배경: 스마트팜 현장 배경', '캐릭터: 초록 계열 캐릭터'] } },
           { kind: 'tour', items: [

@@ -942,6 +942,12 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .case-fig-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--line, rgba(128,128,128,.25)); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
 .case-fig img { display: block; width: 100%; height: auto; }
 .case-fig figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.5; }
+/* 모바일 캡처·전후 비교를 나란히 2~3열로 배치 (카드 4개가 3+1로 깨지지 않도록 동일 규칙 적용) */
+.case-fig-grid { display: grid; gap: 16px; margin: 20px 0 8px; }
+.case-fig-grid .case-fig { margin: 0; }
+.case-fig-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-fig-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .case-fig-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* 이미지 확대 보기 */
 .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(10,10,12,.82); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }

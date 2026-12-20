@@ -6,6 +6,18 @@ import { Button, MetricCard, Tag } from '../components/ui';
 import { categoryLabel, publishedProjects as projects } from '../data';
 import { useReveal } from '../lib/motion';
 
+// Groups consecutive images sharing the same `group` key into one grid row (2~3 side by side),
+// used for mobile app captures and before/after pairs; ungrouped images stay full-width.
+function groupImages(images?: { src: string; alt: string; group?: string }[]) {
+  const out: { src: string; alt: string; group?: string }[][] = [];
+  for (const im of images ?? []) {
+    const last = out[out.length - 1];
+    if (im.group && last && last[0]?.group === im.group) last.push(im);
+    else out.push([im]);
+  }
+  return out;
+}
+
 export function CaseStudy({ id }: { id: string }) {
   const project = projects.find((p) => p.id === id);
   const [active, setActive] = useState(project?.sections[0].id ?? '');
@@ -101,14 +113,29 @@ export function CaseStudy({ id }: { id: string }) {
               ))}
               {s.blocks ? <Blocks blocks={s.blocks} /> : null}
               {s.charts?.map((c) => <Chart key={c.title} spec={c} />)}
-              {s.images?.map((im) => (
-                <figure className="case-fig" key={im.src}>
-                  <button type="button" className="case-fig-btn" aria-label={im.alt + ' 크게 보기'} onClick={() => setLightbox(im)}>
-                    <img src={im.src} alt={im.alt} loading="lazy" />
-                  </button>
-                  {im.alt ? <figcaption className="caption muted">{im.alt}</figcaption> : null}
-                </figure>
-              ))}
+              {groupImages(s.images).map((group, gi) =>
+                group.length > 1 ? (
+                  <div className={'case-fig-grid cols-' + Math.min(group.length, 3)} key={'g' + gi}>
+                    {group.map((im) => (
+                      <figure className="case-fig" key={im.src}>
+                        <button type="button" className="case-fig-btn" aria-label={im.alt + ' 크게 보기'} onClick={() => setLightbox(im)}>
+                          <img src={im.src} alt={im.alt} loading="lazy" />
+                        </button>
+                        {im.alt ? <figcaption className="caption muted">{im.alt}</figcaption> : null}
+                      </figure>
+                    ))}
+                  </div>
+                ) : (
+                  group.map((im) => (
+                    <figure className="case-fig" key={im.src}>
+                      <button type="button" className="case-fig-btn" aria-label={im.alt + ' 크게 보기'} onClick={() => setLightbox(im)}>
+                        <img src={im.src} alt={im.alt} loading="lazy" />
+                      </button>
+                      {im.alt ? <figcaption className="caption muted">{im.alt}</figcaption> : null}
+                    </figure>
+                  ))
+                ),
+              )}
               {s.id === 'approach' && project.creatives && <InstaDeck creatives={project.creatives} />}
             </section>
           ))}

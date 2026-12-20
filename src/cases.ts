@@ -8,7 +8,6 @@ import moaThumbFarmMain from './assets/career/moa-farm-main.webp';
 import moaThumbWaterMissions from './assets/career/moa-water-missions.webp';
 import moaThumbStampRewards from './assets/career/moa-stamp-rewards.webp';
 import moaCheckinShot from './assets/career/moa-special-checkin.webp';
-import moaGiftShot from './assets/career/moa-farm-gift.webp';
 import moaDsCropStages from './assets/cases/moa-ds/ds-crop-stages.webp';
 import moaDsAssetBoard from './assets/cases/moa-ds/ds-crop-asset-board.webp';
 import moaDsEyeStages from './assets/cases/moa-ds/ds-eye-stages.webp';
@@ -170,7 +169,7 @@ export const careerCases: Project[] = [
           { kind: 'callout', label: '한계', text: '지표는 홈쇼핑모아 전체가 아니라 모아농장 트리거 25종으로 범위를 한정했습니다. 발송량이 적은 일부 트리거(연속 출석 등)는 표본이 작아 이 집계에서 제외했습니다.' },
         ],
         body: ['화면과 CRM 정책을 직접 설계했습니다. 개발과 지표 집계는 팀이 맡았습니다.', '친구초대의 CRM 시나리오에서 출발해, 행동 상태별 조건을 건 자동 트리거 25종으로 운영 범위를 넓혔습니다. 물병 미회수, 친구 출석 알림, 리뷰 미작성처럼 사용자의 행동 상태를 조건으로 잡아 발송 시점을 정하고, 상태마다 문구를 따로 써서 운영했습니다. 그중 스페셜 친구초대(스친초: 함께 출석할수록 보상이 커지는 이벤트) 트리거는 초대자 기준으로 당일 물을 5회 이상 준 친구가 1명 이상 있으면 매일 10:30에 자동 발송되도록 만들어, 친구초대 구조와 직접 이어집니다.'],
-        images: [{ src: moaCheckinShot, alt: '모아농장 특별 출석체크 화면' }, { src: moaGiftShot, alt: '모아농장 깜짝선물 보상 화면' }],
+        images: [{ src: moaCheckinShot, alt: '모아농장 특별 출석체크 화면' }],
       },
       {
         id: 'push-copy',
