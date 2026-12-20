@@ -89,6 +89,15 @@ export function About() {
         </div>
         <figure className="intro-photo reveal">
           <img src={profilePhoto} alt={profile.name + ' 프로필 사진'} width={720} height={900} />
+          <div className="intro-photo-dim" aria-hidden="true" />
+          <div className="intro-photo-contact">
+            <a className="intro-photo-circle" href={'tel:' + profile.phone.replace(/-/g, '')} aria-label="전화하기">
+              <Icon name="phone" size={20} />
+            </a>
+            <a className="intro-photo-circle" href={'mailto:' + profile.email} aria-label="메일 보내기">
+              <Icon name="mail" size={20} />
+            </a>
+          </div>
           <figcaption className="intro-photo-cap">
             <span className="intro-photo-name">{profile.name}</span>
             <span className="intro-photo-role">{profile.role}</span>

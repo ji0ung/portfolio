@@ -1026,12 +1026,17 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 @media (min-width: 1024px) { .eye-lead { font-size: 16px; line-height: 27px; } }
 
 /* 소개 인물 사진: 호버·포커스 시 이름/직함을 어두운 오버레이로 표시 */
-.intro-photo { position: relative; }
-.intro-photo-cap { position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: var(--space-5) var(--space-4) var(--space-4); background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0.82)); color: #fff; opacity: 0; transform: translateY(6px); transition: opacity var(--dur-base) var(--ease-move), transform var(--dur-base) var(--ease-move); pointer-events: none; }
-.intro-photo:hover .intro-photo-cap, .intro-photo:focus-within .intro-photo-cap { opacity: 1; transform: none; }
+.intro-photo { position: relative; overflow: hidden; }
+.intro-photo-cap { position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: var(--space-5) var(--space-4) var(--space-4); background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0.82)); color: #fff; opacity: 1; transform: none; pointer-events: none; user-select: none; }
 .intro-photo-name { font-size: 16px; line-height: 22px; font-weight: 700; }
 .intro-photo-role { font-size: 13px; line-height: 19px; opacity: 0.85; }
-@media (hover: none) { .intro-photo-cap { opacity: 1; transform: none; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6) 65%, rgba(0, 0, 0, 0.75)); } }
+.intro-photo-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0); transition: background var(--dur-base) var(--ease-move); pointer-events: none; }
+.intro-photo:hover .intro-photo-dim, .intro-photo:focus-within .intro-photo-dim { background: rgba(0, 0, 0, 0.55); }
+.intro-photo-contact { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-4); opacity: 0; transition: opacity var(--dur-base) var(--ease-move); pointer-events: none; }
+.intro-photo:hover .intro-photo-contact, .intro-photo:focus-within .intro-photo-contact { opacity: 1; pointer-events: auto; }
+.intro-photo-circle { width: 48px; height: 48px; border-radius: var(--radius-full); display: grid; place-items: center; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; backdrop-filter: blur(4px); transition: background var(--dur-fast) var(--ease-move), transform var(--dur-fast) var(--ease-move); }
+.intro-photo-circle:hover, .intro-photo-circle:focus-visible { background: var(--color-accent-default); transform: scale(1.06); }
+@media (hover: none) { .intro-photo-dim, .intro-photo-contact { display: none; } }
 
 .viz-band-label { margin: -4px 0 12px; display: flex; align-items: center; gap: 6px; }
 .viz-band-sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; background: color-mix(in srgb, var(--gray-400, #9ca3af) 45%, transparent); border-top: 1px dashed var(--color-border-strong); border-bottom: 1px dashed var(--color-border-strong); }
