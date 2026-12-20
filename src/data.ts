@@ -562,7 +562,7 @@ const drafts: Project[] = [
 ];
 
 // 그로스 디자이너로 먼저 보여 줄 대표 사례입니다. 순서대로 Work 맨 위에 나옵니다.
-export const featuredIds = ['moa-entry', 'pixo-behavior', 'moa-ad-inventory'];
+export const featuredIds = ['moa-ad-inventory', 'moa-crm-auto', 'moa-friend-invite', 'pixo-behavior'];
 // 방문자 화면에는 본문이 채워진 published 사례만 보여줍니다. drafts는 본문을 채운 뒤 published로 옮깁니다.
 void drafts;
 export const projects: Project[] = published;
