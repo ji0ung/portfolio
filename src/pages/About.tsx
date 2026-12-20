@@ -91,11 +91,13 @@ export function About() {
           <img src={profilePhoto} alt={profile.name + ' 프로필 사진'} width={720} height={900} />
           <div className="intro-photo-dim" aria-hidden="true" />
           <div className="intro-photo-contact">
-            <a className="intro-photo-circle" href={'tel:' + profile.phone.replace(/-/g, '')} aria-label="전화하기">
-              <Icon name="phone" size={20} />
+            <a className="intro-photo-contact-btn" href={'tel:' + profile.phone.replace(/-/g, '')}>
+              <span className="intro-photo-circle"><Icon name="phone" size={20} /></span>
+              <span className="intro-photo-contact-label">전화하기</span>
             </a>
-            <a className="intro-photo-circle" href={'mailto:' + profile.email} aria-label="메일 보내기">
-              <Icon name="mail" size={20} />
+            <a className="intro-photo-contact-btn" href={'mailto:' + profile.email}>
+              <span className="intro-photo-circle"><Icon name="mail" size={20} /></span>
+              <span className="intro-photo-contact-label">메일 보내기</span>
             </a>
           </div>
           <figcaption className="intro-photo-cap">

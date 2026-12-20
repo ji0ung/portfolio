@@ -1032,10 +1032,12 @@ html[data-nav-dark] .nav .icon-btn:hover{background:rgba(255,255,255,.16)}
 .intro-photo-role { font-size: 13px; line-height: 19px; opacity: 0.85; }
 .intro-photo-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0); transition: background var(--dur-base) var(--ease-move); pointer-events: none; }
 .intro-photo:hover .intro-photo-dim, .intro-photo:focus-within .intro-photo-dim { background: rgba(0, 0, 0, 0.55); }
-.intro-photo-contact { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-4); opacity: 0; transition: opacity var(--dur-base) var(--ease-move); pointer-events: none; }
+.intro-photo-contact { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-6); opacity: 0; transition: opacity var(--dur-base) var(--ease-move); pointer-events: none; }
 .intro-photo:hover .intro-photo-contact, .intro-photo:focus-within .intro-photo-contact { opacity: 1; pointer-events: auto; }
+.intro-photo-contact-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; text-decoration: none; }
 .intro-photo-circle { width: 48px; height: 48px; border-radius: var(--radius-full); display: grid; place-items: center; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; backdrop-filter: blur(4px); transition: background var(--dur-fast) var(--ease-move), transform var(--dur-fast) var(--ease-move); }
-.intro-photo-circle:hover, .intro-photo-circle:focus-visible { background: var(--color-accent-default); transform: scale(1.06); }
+.intro-photo-contact-label { font-size: 12px; line-height: 16px; font-weight: 600; }
+.intro-photo-contact-btn:hover .intro-photo-circle, .intro-photo-contact-btn:focus-visible .intro-photo-circle { background: var(--color-accent-default); transform: scale(1.06); }
 @media (hover: none) { .intro-photo-dim, .intro-photo-contact { display: none; } }
 
 .viz-band-label { margin: -4px 0 12px; display: flex; align-items: center; gap: 6px; }
