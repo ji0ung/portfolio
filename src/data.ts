@@ -10,7 +10,6 @@ import moaGift from './assets/career/moa-farm-gift.webp';
 import moaLeaf from './assets/career/moa-leaf-popup.webp';
 import moaWater from './assets/career/moa-water-missions.webp';
 import pixoAbPaywall from './assets/cases/pixo-ab-paywall.webp';
-import pixoConversionTrend from './assets/cases/pixo-conversion-trend.webp';
 import pixoFunnelBreakdown from './assets/cases/pixo-funnel-breakdown.webp';
 import pixoAiPortraitTheme from './assets/cases/pixo-ai-portrait-theme.webp';
 import pixoAppHome from './assets/cases/pixo-app-home.webp';
@@ -253,7 +252,7 @@ const published: Project[] = [
         body: [],
         blocks: [{ kind: 'cards', items: [
           { tag: '가설', title: '결과물을 먼저 보여주면 이탈이 준다', text: '자유 프롬프트 대신 템플릿 선택형으로 생성 장벽을 낮추고, AI 결과물을 충분히 경험한 뒤 구독을 제안하면 페이월 도달 전 이탈이 줄 것이라고 봤습니다.' },
-          { tag: '제약', title: 'AI 모델 자체는 역할 밖', text: 'AI 모델 개발이나 이미지 프롬프트 수정은 제 역할이 아니었고, 생성 비용 때문에 무료 생성 횟수는 늘렸다 다시 줄이는 조정이 필요했습니다.' },
+          { tag: '제약', title: 'AI 모델 자체는 역할 밖', text: 'AI 모델의 기술적 한계는 주어진 조건으로 받아들이고, 그 안에서 제가 조정할 수 있는 온보딩·페이월 흐름의 문제를 고치는 데 집중했습니다. AI 모델 개발이나 이미지 프롬프트 수정은 제 역할이 아니었고, 생성 비용 때문에 무료 생성 횟수는 늘렸다 다시 줄이는 조정이 필요했습니다.' },
         ] }],
       },
       {
@@ -271,9 +270,9 @@ const published: Project[] = [
       {
         id: 'design',
         title: '내가 디자인한 것',
-        body: ['템플릿 선택부터 결과물을 받아보기까지의 화면과, 품질을 비교해 보여주는 화면을 직접 설계했습니다.'],
+        body: ['템플릿 선택부터 결과물을 받아보기까지의 화면과, 품질을 비교해 보여주는 화면을 디자이너와 협업해 설계했습니다.'],
         blocks: [{ kind: 'tour', items: [
-          { title: '온보딩 흐름 · 가입 전 설득', desc: '소개 카드와 4.9점 리뷰로 신뢰를 먼저 보여준 뒤, 아기 생일을 묻고 추적 동의(ATT)를 요청하고, "흩어진 아기의 순간들을 한 곳에 모아보세요"로 가입을 설득하는 온보딩 흐름입니다. 이 흐름의 단계별 이탈을 분석한 것이 아래 결과 섹션의 온보딩 퍼널입니다.', media: { type: 'video', src: pixoOnboardingFlow } },
+          { title: '온보딩 흐름 (개선 전) · 가입 전 설득', desc: '개선 작업 이전 온보딩 흐름입니다. 소개 카드와 4.9점 리뷰로 신뢰를 먼저 보여준 뒤, 아기 생일을 묻고 추적 동의(ATT)를 요청하고, "흩어진 아기의 순간들을 한 곳에 모아보세요"로 가입을 설득했습니다. 이 흐름의 단계별 이탈을 분석한 것이 아래 결과 섹션의 온보딩 퍼널입니다.', media: { type: 'video', src: pixoOnboardingFlow } },
           { title: '홈 · AI 포트레이트 진입', desc: '하단 탭에 AI 포트레이트·아트워크·스토리를 두고, 상단 배너와 내 디자인 목록으로 바로 다음 생성을 유도하는 홈 화면입니다.', media: { type: 'flow', frames: [pixoAppHome] } },
           { title: '테마 상세 · 생성 시작', desc: '템플릿 하나(오로라 장미)를 고르면 "지금 만들기" 버튼으로 바로 생성을 시작합니다. 제가 운영을 맡았던 AI 생성·구독 흐름이 실제로 보이는 화면입니다.', media: { type: 'flow', frames: [pixoAiPortraitTheme] } },
           { title: '결과물 카탈로그 둘러보기', desc: '마일스톤·계절·텍스처 배경 등 테마별로 같은 아기 사진으로 만든 여러 컨셉을 그리드로 먼저 보여줘, 구독 전 사용자가 페이월에 닿기 전에 결과물의 다양성을 체감하게 했습니다.', media: { type: 'video', src: pixoCatalogBrowse } },
@@ -292,7 +291,6 @@ const published: Project[] = [
         body: ['온보딩 시작부터 구독 페이지까지의 도달률이 68.3%에서 77.4%로 9.1%p 올랐습니다. 페이월 이후 전환도 iteration 쪽이 높게 나타났지만, 이 비교는 유의성을 확인하지 않은 관찰입니다.'],
         images: [
           { src: pixoAbPaywall, alt: 'Amplitude 대시보드: Portraits 페이월 이터레이션 전환 비교 (control 5.02% vs iteration 7.07%)' },
-          { src: pixoConversionTrend, alt: '같은 시기 구독 전환율 추이 캡처. 빨간 박스는 작성자가 특정 구간을 강조하기 위해 표시한 것으로, 정확한 변경 시점과 표본 조건은 확인되지 않았습니다.' },
           { src: pixoFunnelBreakdown, alt: 'Amplitude 대시보드: 온보딩 이후 구독 vs 미구독 유저의 생성 횟수별 전환 비교, 생성 횟수 조정 전후 퍼널' },
           { src: pixoOnboardingFunnel, alt: 'Amplitude 대시보드: AI 신규 온보딩 통합 퍼널. 앱 버전(3.5.4 미만/이상)과 추적 동의(ATT) 요청 단계 유무로 나눠 단계별 이탈을 비교했습니다.' },
         ],
@@ -387,7 +385,7 @@ const published: Project[] = [
         id: 'result',
         title: '결과',
         blocks: [
-          { kind: 'stats', items: [{ value: '+48%', label: '평균 참여 시간', sub: '디자인 개선 전후' }, { value: '+30.5%', label: '도입 문의 페이지 도달률', sub: '디자인 개선 전후' }, { value: '약 400건', label: '기업 대상 콜세일즈', sub: '교육 신청 4건 단독 유치(전체 신청의 20%)' }] },
+          { kind: 'stats', items: [{ value: '+48%', label: '평균 참여 시간', sub: '디자인 개선 전후' }, { value: '+30.5%', label: '도입 문의 페이지 도달률', sub: '디자인 개선 전후' }] },
           { kind: 'callout', label: '세일즈·수요 분석', text: '콜세일즈 결과와 고객 VOC를 함께 분석해, 기타 과정 대비 4.4배 높은 관심률(11.0% vs. 2.5%)을 보인 고객군을 찾았습니다. 폐강분을 포함해 약 200만 원 규모의 잠재 매출 기회도 확인했고, 이 데이터를 다음 모집 캠페인의 타깃·상품 기획 방향 제안에 반영했습니다.' },
         ],
         body: ['페이지 경로를 나눈 전후로 평균 참여 시간과 도입 문의 도달률이 함께 올랐습니다. 다만 이 페이지의 설계·개발은 나인하이어가 맡고 있어, 제안한 항목 중 실제로 반영된 구체적 범위는 아래 "한계와 다음 단계"에 정리했습니다.'],
