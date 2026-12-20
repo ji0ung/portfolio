@@ -26,6 +26,8 @@ import worxEsgCoverSojae1 from './assets/cases/worx-esg-cover-sojae1.webp';
 import worxEsgCoverSojae3 from './assets/cases/worx-esg-cover-sojae3.webp';
 import worxEsgProcessRaw from './assets/cases/worx-esg-process-raw.webp';
 import worxEsgProcessFinal from './assets/cases/worx-esg-process-final.webp';
+import worxEsgFullSojae1 from './assets/cases/worx-esg-full-sojae1.webp';
+import worxEsgFullSojae3 from './assets/cases/worx-esg-full-sojae3.webp';
 import worxshiftEligibility from './assets/cases/worxshift-eligibility.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
@@ -437,6 +439,8 @@ const published: Project[] = [
         images: [
           { src: worxEsgCoverSojae1, alt: '소재 1 커버. 질문형 제목과 스마트팜 현장 배경을 앞세웠습니다.' },
           { src: worxEsgCoverSojae3, alt: '소재 3 커버. 반응이 움직이지 않았던 추상적인 제목의 1주차 소재입니다.' },
+          { src: worxEsgFullSojae1, alt: '소재 1 전체 컷. 썸네일, 캐릭터 소개, 일상 4컷 3편, 한 달 뒤, 마무리 카드까지 이어지는 완성본입니다.' },
+          { src: worxEsgFullSojae3, alt: '소재 3 전체 컷. 썸네일, 캐릭터 소개, 첫 출근 4컷, 한 달 뒤 4컷, 마무리 카드로 이어지는 완성본입니다.' },
         ],
       },
       {
