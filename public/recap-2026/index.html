@@ -98,12 +98,12 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: auto; }
+html { scroll-behavior: auto; overflow-x: hidden; overflow-x: clip; max-width: 100%; overscroll-behavior: none; }
 body {
   margin: 0; padding: 0; min-height: 100vh;
   background: var(--bg, #0E1726); color: var(--ink, #FFF6E4);
   font-family: var(--font-body); font-size: 16px; line-height: 1.55;
-  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; overflow-x: clip; max-width: 100%; overscroll-behavior-x: none; overscroll-behavior-y: none; -webkit-font-smoothing: antialiased;
   word-break: keep-all; overflow-wrap: anywhere;
   transition: background-color .35s ease, color .25s ease;
 }
@@ -144,13 +144,13 @@ em { font-style: normal; }
 .seg.is-active .seg-track { border-color: var(--ink); box-shadow: 0 3px 0 var(--accent-ink); margin-bottom: 3px; }
 
 /* ---------- Slides ---------- */
-.deck { position: relative; }
+.deck { position: relative; max-width: 100%; overflow-x: hidden; overflow-x: clip; touch-action: pan-y; }
 .slide {
   position: relative; display: flex; flex-direction: column; justify-content: center;
   min-height: 100svh;
   padding: calc(118px + var(--safe-t)) 20px calc(118px + var(--safe-b));
   background-color: var(--bg); background-image: var(--bg-layer, none); background-size: cover; background-position: center;
-  color: var(--ink); overflow: hidden;
+  color: var(--ink); overflow: hidden; overflow-x: clip; touch-action: pan-y; overscroll-behavior: contain;
   transition: background-color .35s ease, color .25s ease;
 }
 .slide-inner { position: relative; z-index: 2; width: 100%; max-width: 700px; margin: 0 auto; }
