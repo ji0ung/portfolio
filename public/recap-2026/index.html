@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 리캡 · 손지영</title>
+<meta name="description" content="2026년 한 해를 정리한 개인 리캡 — 거쳐 온 자리, 직접 만든 것, 그리고 2027년에 챙겨 갈 기준.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Hahmlet:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+  Physical form: matte forest-slate & terracotta vinyl-sleeve pocket zine.
+  Ground: deep matte forest-slate (#1a221e) with warm ivory ink (#f5efe4), terracotta accent (#df765a), sage muted (#9eb5a6), and subtle ruled hairlines.
+  Light mode mirrors the same pocket zine printed on warm unbleached archival stock (#ebe4d6) with deep forest ink (#1e2822).
+*/
+:root {
+  --bg: #1a221e;
+  --surface: #232d28;
+  --surface-2: #2a3630;
+  --ink: #f5efe4;
+  --ink-muted: #b7c2b9;
+  --line: rgba(245, 239, 228, 0.14);
+  --line-strong: rgba(245, 239, 228, 0.28);
+  --accent: #e58366;
+  --accent-ink: #1a120f;
+  --sage: #9eb5a6;
+  --gold: #d9b879;
+  --font-display: 'Hahmlet', 'Pretendard Variable', 'Pretendard', serif;
+  --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-num: 'Barlow Condensed', 'Pretendard Variable', 'Pretendard', sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ece5d8;
+    --surface: #f5f0e6;
+    --surface-2: #e2dacb;
+    --ink: #1d2621;
+    --ink-muted: #4b5951;
+    --line: rgba(29, 38, 33, 0.14);
+    --line-strong: rgba(29, 38, 33, 0.28);
+    --accent: #c45437;
+    --accent-ink: #fdf9f3;
+    --sage: #446653;
+    --gold: #8c6a24;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--line);
+  z-index: 40;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.shell {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(18px + var(--safe-t)) 20px calc(104px + var(--safe-b));
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.topbar-brand {
+  font-family: var(--font-num);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.mode-toggle {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mode-toggle:active { transform: scale(0.97); }
+
+/* Slide / Chapter */
+.chapter {
+  padding: 36px 0 42px;
+  border-bottom: 1px solid var(--line);
+  display: block;
+}
+.deck-mode .chapter {
+  display: none;
+  border-bottom: none;
+  min-height: calc(100svh - 190px);
+  padding: 28px 0 24px;
+}
+.deck-mode .chapter.is-active {
+  display: block;
+  animation: fadeUp 0.28s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chapter-index {
+  font-family: var(--font-num);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chapter-index::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.hero-year {
+  font-family: var(--font-num);
+  font-size: clamp(92px, 28vw, 152px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  margin: 10px 0 18px;
+  color: var(--ink);
+}
+.hero-year span {
+  color: var(--accent);
+}
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 12px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+h1 { font-size: clamp(24px, 6.2vw, 32px); }
+h2 { font-size: clamp(22px, 5.4vw, 28px); }
+
+.lead {
+  color: var(--ink-muted);
+  font-size: 16px;
+  margin: 0 0 24px;
+  max-width: 52ch;
+}
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 14px;
+  color: var(--ink-muted);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.meta-line strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Graphic SVG motif */
+.motif-wrap {
+  margin: 26px 0 8px;
+  width: 100%;
+  overflow: hidden;
+}
+.motif-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Big number grid */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+@media (min-width: 560px) {
+  .stat-grid { gap: 16px; }
+}
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 18px;
+}
+.stat-num {
+  font-family: var(--font-num);
+  font-size: clamp(44px, 11vw, 58px);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.stat-num small {
+  font-size: 0.45em;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  margin-left: 3px;
+}
+.stat-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.stat-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+/* Timeline */
+.timeline {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px dashed var(--line);
+  align-items: start;
+}
+.tl-row:last-child { border-bottom: none; }
+.tl-month {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+  padding-top: 2px;
+}
+.tl-title {
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.tl-desc {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.48;
+}
+
+/* Checkable done list */
+.build-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+.build-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  min-height: 52px;
+  transition: border-color 0.2s, background 0.2s, transform 0.12s;
+}
+.build-item:active { transform: scale(0.985); }
+.build-item.is-starred {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.star-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  font-size: 12px;
+  color: transparent;
+  transition: all 0.2s;
+}
+.build-item.is-starred .star-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.build-title {
+  font-weight: 600;
+  font-size: 15px;
+  display: block;
+  margin-bottom: 2px;
+}
+.build-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  display: block;
+  line-height: 1.45;
+}
+.hint-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 12px;
+}
+
+/* Compass chips */
+.group-block {
+  margin-top: 20px;
+}
+.group-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+.group-label.warn { color: var(--accent); }
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.chip:active { transform: scale(0.96); }
+.chip.is-picked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Reflection inputs */
+.field-group {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.field label {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.field textarea, .field input[type="text"] {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 13px 14px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+.field textarea { min-height: 82px; }
+.field textarea:focus, .field input[type="text"]:focus {
+  border-color: var(--accent);
+}
+.save-status {
+  font-size: 13px;
+  color: var(--sage);
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+/* Mood rating */
+.mood-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.mood-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  min-height: 46px;
+  padding: 0 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.mood-btn.is-picked {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Outro */
+.outro-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 20px;
+  margin-top: 18px;
+}
+.outro-box p {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  line-height: 1.62;
+}
+.outro-box p:last-child { margin-bottom: 0; }
+.prompt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.prompt-btn:active { transform: scale(0.97); }
+.outro-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.outro-link:hover { color: var(--accent); }
+
+/* Bottom deck navigation */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 16px calc(12px + var(--safe-b));
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  z-index: 35;
+}
+.dock-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nav-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.nav-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.nav-btn:not(:disabled):active { transform: scale(0.96); }
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.dot.is-active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+</style>
+</head>
+<body class="deck-mode">
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="shell">
+  <header class="topbar">
+    <div class="topbar-brand">2026 RECAP · JIYEONG</div>
+    <button type="button" class="mode-toggle" id="modeToggle">전체 펼치기</button>
+  </header>
+
+  <!-- 01 COVER -->
+  <section class="chapter is-active" data-step="0">
+    <div class="chapter-index">01 / COVER</div>
+    <div class="hero-year">20<span>26</span></div>
+    <h1>한곳에 오래 있다 나와,<br>내 기준을 몸으로 확인한 한 해.</h1>
+    <p class="lead">
+      거창한 자랑 없이, 올해 실제로 지나온 자리와 만든 것, 그리고 내년으로 챙겨 갈 기준만 조용히 묶어 둔 연말 결산.
+    </p>
+    <div class="motif-wrap" aria-hidden="true">
+      <svg viewBox="0 0 640 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="8" y1="42" x2="632" y2="42" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
+        <circle cx="48" cy="42" r="7" fill="currentColor" fill-opacity="0.35"/>
+        <circle cx="176" cy="42" r="8" fill="#e58366"/>
+        <circle cx="304" cy="42" r="7" fill="currentColor" fill-opacity="0.35"/>
+        <circle cx="432" cy="42" r="8" fill="#9eb5a6"/>
+        <circle cx="584" cy="42" r="11" fill="#e58366"/>
+        <text x="48" y="72" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="12" font-family="Barlow Condensed, sans-serif">03</text>
+        <text x="176" y="72" text-anchor="middle" fill="#e58366" font-size="12" font-family="Barlow Condensed, sans-serif">07</text>
+        <text x="304" y="72" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="12" font-family="Barlow Condensed, sans-serif">09</text>
+        <text x="432" y="72" text-anchor="middle" fill="#9eb5a6" font-size="12" font-family="Barlow Condensed, sans-serif">10</text>
+        <text x="584" y="72" text-anchor="middle" fill="#e58366" font-size="12" font-family="Barlow Condensed, sans-serif">12</text>
+      </svg>
+    </div>
+    <div class="meta-line">
+      <span><strong>기간</strong> 2026.01 – 12</span>
+      <span><strong>주인공</strong> 손지영</span>
+      <span><strong>기록 기준</strong> 2026.12.27</span>
+    </div>
+  </section>
+
+  <!-- 02 NUMBERS -->
+  <section class="chapter" data-step="1">
+    <div class="chapter-index">02 / BY THE NUMBERS</div>
+    <h2>숫자로 보는 2026</h2>
+    <p class="lead">
+      지나갈 땐 정신없었는데, 꺼내 놓고 세어 보니 생각보다 촘촘하게 움직였어.
+    </p>
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <div class="stat-num">4<small>곳</small></div>
+        <div class="stat-label">거쳐 온 정거장</div>
+        <div class="stat-sub">첫 회사 → 새 팀 → SeSAC 은평 → 단기 PM</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num">7~8<small>곳</small></div>
+        <div class="stat-label">하반기 면접 · 커피챗</div>
+        <div class="stat-sub">일과 병행하며 부딪힌 자리들</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num">15<small>+</small></div>
+        <div class="stat-label">누적 면접 · 커피챗</div>
+        <div class="stat-sub">이전 기록까지 합친 최소 확인분</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num">3<small>박4일</small></div>
+        <div class="stat-label">연말 제주 겨울 여행</div>
+        <div class="stat-sub">12/24 – 12/27 · 강풍과 눈 속 귀국</div>
+      </div>
+    </div>
+    <div class="group-block">
+      <div class="group-label">2026년에 내 기분은 어땠나 (눌러서 남기기)</div>
+      <div class="mood-row">
+        <button type="button" class="mood-btn is-picked" data-key="mood_2026" data-val="치열했음">치열했음</button>
+        <button type="button" class="mood-btn" data-key="mood_2026" data-val="많이 배웠음">많이 배웠음</button>
+        <button type="button" class="mood-btn" data-key="mood_2026" data-val="진짜 힘들었음">진짜 힘들었음</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TIMELINE -->
+  <section class="chapter" data-step="2">
+    <div class="chapter-index">03 / TIMELINE</div>
+    <h2>월별로 훑는 2026</h2>
+    <p class="lead">
+      압축판처럼 바빴던 한 해의 큰 장면들.
+    </p>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-month">03</div>
+        <div>
+          <div class="tl-title">오래 머문 첫 자리를 떠나 새 팀 합류</div>
+          <div class="tl-desc">오래 머물렀던 첫 자리를 떠나 새 판으로 옮겼던 봄.</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-month">07</div>
+        <div>
+          <div class="tl-title">예상치 못한 팀 정리 · SeSAC 은평 4기 시작</div>
+          <div class="tl-desc">갑작스러운 팀 정리를 겪고, 곧바로 데이터 분석 과정을 밟기 시작.</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-month">09</div>
+        <div>
+          <div class="tl-title">SeSAC 수료 · 하반기 탐색 시작</div>
+          <div class="tl-desc">여러 팀과 커피챗·면접 진행.</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-month">10</div>
+        <div>
+          <div class="tl-title">새로운 환경에서 PM 경험 시작</div>
+          <div class="tl-desc">숨 고르며 "나랑 맞는 팀" 기준 확인.</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-month">11</div>
+        <div>
+          <div class="tl-title">집중 면접 준비 · 깊은 대화로 일머리가 선명해진 한 달</div>
+          <div class="tl-desc">면접 준비에 집중하면서, 좋은 팀과의 깊은 대화로 일하는 기준이 또렷해졌어.</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-month">12</div>
+        <div>
+          <div class="tl-title">가장 길고 촘촘했던 12월</div>
+          <div class="tl-desc">연말 발표회 · 포트폴리오 정비 · 제주 3박 4일 · 다음 스텝 준비.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 BUILT -->
+  <section class="chapter" data-step="3">
+    <div class="chapter-index">04 / WHAT I BUILT</div>
+    <h2>올해 직접 만든 것과 쌓은 것</h2>
+    <p class="lead">
+      올해 제일 뿌듯한 항목에 별표를 해 둔 목록이야. 별표는 눌러서 직접 바꿀 수 있어.
+    </p>
+    <div class="build-list">
+      <button type="button" class="build-item is-starred" data-key="star_portfolio">
+        <span class="star-dot">✓</span>
+        <span>
+          <span class="build-title">포트폴리오 사이트 직접 제작 · 배포</span>
+          <span class="build-desc">ji0ung.github.io/portfolio — 이미지·카피·화질까지 직접 검수하며 다듬음.</span>
+        </span>
+      </button>
+      <button type="button" class="build-item is-starred" data-key="star_numbers">
+        <span class="star-dot">✓</span>
+        <span>
+          <span class="build-title">프로젝트 수치 원장 · 회고 아카이브</span>
+          <span class="build-desc">모수·분모·분자·한계까지 정리해 근거로 말할 수 있는 자료 축적.</span>
+        </span>
+      </button>
+      <button type="button" class="build-item is-starred" data-key="star_sesac">
+        <span class="star-dot">✓</span>
+        <span>
+          <span class="build-title">SeSAC 은평 4기 데이터 분석 수료</span>
+          <span class="build-desc">7~9월, 공백기를 흐리지 않고 데이터 무기를 새로 다짐.</span>
+        </span>
+      </button>
+      <button type="button" class="build-item is-starred" data-key="star_speech">
+        <span class="star-dot">✓</span>
+        <span>
+          <span class="build-title">도화스피치 연말 발표회 · 일본어 · 훈련 당번</span>
+          <span class="build-desc">말하기와 외부 활동까지 놓치지 않고 끝까지 완주.</span>
+        </span>
+      </button>
+      <button type="button" class="build-item is-starred" data-key="star_trip">
+        <span class="star-dot">✓</span>
+        <span>
+          <span class="build-title">제주 3박 4일 겨울 여행 완주</span>
+          <span class="build-desc">강풍·눈 예보 속에서도 12/24–27 무사 귀국.</span>
+        </span>
+      </button>
+    </div>
+    <div class="hint-note">별표는 눌러서 직접 바꿀 수 있어. 바꾼 내용은 이 브라우저에만 저장돼.</div>
+  </section>
+
+  <!-- 05 COMPASS -->
+  <section class="chapter" data-step="4">
+    <div class="chapter-index">05 / MY COMPASS</div>
+    <h2>올해 알게 된 내 기준</h2>
+    <p class="lead">
+      면접을 많이 보고 여러 회사를 겪으면서, 이제는 2027년에 고를 기준이 훨씬 또렷해졌어. 공감되는 걸 눌러 둬.
+    </p>
+
+    <div class="group-block">
+      <div class="group-label warn">확실히 싫어하는 것</div>
+      <div class="chip-row">
+        <button type="button" class="chip is-picked" data-key="dis_clique">친목 · 파벌 · 사일로</button>
+        <button type="button" class="chip is-picked" data-key="dis_notice">눈치 보는 분위기</button>
+        <button type="button" class="chip is-picked" data-key="dis_vague">말과 계약이 다른 것</button>
+        <button type="button" class="chip is-picked" data-key="dis_boring">단조로운 반복 마감</button>
+      </div>
+    </div>
+
+    <div class="group-block">
+      <div class="group-label">확실히 좋아하는 것</div>
+      <div class="chip-row">
+        <button type="button" class="chip is-picked" data-key="like_lead">직접 판 짜기</button>
+        <button type="button" class="chip is-picked" data-key="like_talk">말 통하는 팀</button>
+        <button type="button" class="chip is-picked" data-key="like_num">숫자로 보이는 기여</button>
+        <button type="button" class="chip is-picked" data-key="like_learn">새로운 거 배우기</button>
+      </div>
+    </div>
+
+    <div class="group-block">
+      <div class="group-label">내 진짜 무기</div>
+      <div class="chip-row">
+        <button type="button" class="chip is-picked" data-key="str_design">디자인 · 소재 감각</button>
+        <button type="button" class="chip is-picked" data-key="str_crm">CRM · 콘텐츠 기획</button>
+        <button type="button" class="chip is-picked" data-key="str_ux">UX · 전환 흐름</button>
+        <button type="button" class="chip is-picked" data-key="str_judge">상황 읽는 실행 판단</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 MY NOTES -->
+  <section class="chapter" data-step="5">
+    <div class="chapter-index">06 / MY NOTES</div>
+    <h2>직접 채우는 빈칸</h2>
+    <p class="lead">
+      기억 못 하는 소소한 하루나 속마음은 직접 적어 두면 여기 남아. 고친 내용은 이 브라우저에만 저장돼.
+    </p>
+    <div class="field-group">
+      <div class="field">
+        <label for="note_best_choice">올해 제일 잘한 선택 한 줄</label>
+        <textarea id="note_best_choice" data-key="note_best_choice" placeholder="예: 새 환경에서 숨 고르며 내 기준을 확인한 것">오래 머문 자리를 떠난 날</textarea>
+      </div>
+      <div class="field">
+        <label for="note_fav_day">올해 제일 아끼는 하루나 기억</label>
+        <textarea id="note_fav_day" data-key="note_fav_day" placeholder="예: 말이 잘 통하는 팀과 오래 대화한 날">말이 잘 통하는 팀과 대화한 날</textarea>
+      </div>
+      <div class="field">
+        <label for="note_2027_wish">2027년에 꼭 해보고 싶은 3가지</label>
+        <textarea id="note_2027_wish" data-key="note_2027_wish" placeholder="1. &#10;2. &#10;3. ">1. 시간 될 때 몽골 가기
+2. 잘 흘러가기
+3. 행복하기 · 살 빼기</textarea>
+      </div>
+      <div class="field">
+        <label for="note_to_me">2026년의 나한테 한 마디</label>
+        <input type="text" id="note_to_me" data-key="note_to_me" placeholder="고생했다, 진짜로." value="내년엔 정착하자">
+      </div>
+    </div>
+    <div class="save-status" id="saveStatus"></div>
+  </section>
+
+  <!-- 07 OUTRO -->
+  <section class="chapter" data-step="6">
+    <div class="chapter-index">07 / NEXT: 2027</div>
+    <h2>환승 통로의 끝자락에서</h2>
+    <div class="outro-box">
+      <p>
+        2026년은 유독 마음이 먼저 뜨고 지치던 해였어. 그래도 안 맞는 옷은 벗어 던지고,
+        새로운 무기를 챙겨서, 내 기준을 또렷하게 적어 둔 채 연말까지 왔다.
+      </p>
+      <p>
+        2027년에는 남의 기준에 맞추느라 기운 빼기보다,
+        내 이름으로 첫 결과물을 차곡차곡 쌓는 한 해가 되길.
+      </p>
+    </div>
+    <button type="button" class="prompt-btn" id="backToStart">처음으로 돌아가기</button>
+    <div>
+      <a class="outro-link" href="https://ji0ung.github.io/portfolio/" target="_blank" rel="noopener">포트폴리오 보기 →</a>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" aria-label="리캡 이동">
+  <div class="dock-inner">
+    <button type="button" class="nav-btn" id="prevBtn">이전</button>
+    <div class="dots" id="dots"></div>
+    <button type="button" class="nav-btn primary" id="nextBtn">다음</button>
+  </div>
+</nav>
+
+<script>
+(function() {
+  const chapters = Array.from(document.querySelectorAll('.chapter'));
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progressFill = document.getElementById('progressFill');
+  const modeToggle = document.getElementById('modeToggle');
+  const saveStatus = document.getElementById('saveStatus');
+  const total = chapters.length;
+  let step = 0;
+
+  try {
+    const savedStep = Number(sessionStorage.getItem('recap_step'));
+    if (!Number.isNaN(savedStep) && savedStep >= 0 && savedStep < total) step = savedStep;
+  } catch (e) {}
+
+  chapters.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot' + (i === step ? ' is-active' : '');
+    b.setAttribute('aria-label', (i + 1) + '번째 장으로 이동');
+    b.addEventListener('click', () => go(i));
+    dotsWrap.appendChild(b);
+  });
+
+  function render() {
+    chapters.forEach((el, i) => el.classList.toggle('is-active', i === step));
+    Array.from(dotsWrap.children).forEach((el, i) => el.classList.toggle('is-active', i === step));
+    prevBtn.disabled = step === 0;
+    nextBtn.textContent = step === total - 1 ? '처음으로' : '다음';
+    progressFill.style.width = (((step + 1) / total) * 100) + '%';
+  }
+
+  function go(next) {
+    step = (next + total) % total;
+    try { sessionStorage.setItem('recap_step', String(step)); } catch (e) {}
+    if (!document.body.classList.contains('deck-mode')) {
+      chapters[step].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      render();
+      return;
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  prevBtn.addEventListener('click', () => { if (step > 0) go(step - 1); });
+  nextBtn.addEventListener('click', () => { go(step + 1); });
+  const backToStart = document.getElementById('backToStart');
+  if (backToStart) backToStart.addEventListener('click', () => go(0));
+
+  modeToggle.addEventListener('click', () => {
+    const isDeck = document.body.classList.toggle('deck-mode');
+    modeToggle.textContent = isDeck ? '전체 펼치기' : '한 장씩 보기';
+    if (!isDeck) {
+      progressFill.style.width = '100%';
+    } else {
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  // Restore saved localStorage values (never write on load!)
+  function restore() {
+    document.querySelectorAll('.build-item').forEach((btn) => {
+      const k = btn.dataset.key;
+      try {
+        const saved = localStorage.getItem(k);
+        if (saved === '0') btn.classList.remove('is-starred');
+        else if (saved === '1') btn.classList.add('is-starred');
+      } catch (e) {}
+      btn.addEventListener('click', () => {
+        const on = btn.classList.toggle('is-starred');
+        try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) {}
+      });
+    });
+
+    document.querySelectorAll('.chip').forEach((btn) => {
+      const k = btn.dataset.key;
+      try {
+        const saved = localStorage.getItem(k);
+        if (saved === '0') btn.classList.remove('is-picked');
+        else if (saved === '1') btn.classList.add('is-picked');
+      } catch (e) {}
+      btn.addEventListener('click', () => {
+        const on = btn.classList.toggle('is-picked');
+        try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) {}
+      });
+    });
+
+    const moodBtns = Array.from(document.querySelectorAll('.mood-btn'));
+    try {
+      const savedMood = localStorage.getItem('mood_2026');
+      if (savedMood) {
+        moodBtns.forEach((b) => b.classList.toggle('is-picked', b.dataset.val === savedMood));
+      }
+    } catch (e) {}
+    moodBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        moodBtns.forEach((b) => b.classList.remove('is-picked'));
+        btn.classList.add('is-picked');
+        try { localStorage.setItem('mood_2026', btn.dataset.val); } catch (e) {}
+      });
+    });
+
+    let saveTimer = null;
+    document.querySelectorAll('textarea[data-key], input[data-key]').forEach((el) => {
+      const k = el.dataset.key;
+      try {
+        const v = localStorage.getItem(k);
+        if (v !== null) el.value = v;
+      } catch (e) {}
+      el.addEventListener('input', () => {
+        try { localStorage.setItem(k, el.value); } catch (e) {}
+        saveStatus.textContent = '방금 자동 저장했어';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { saveStatus.textContent = ''; }, 1800);
+      });
+    });
+  }
+
+  restore();
+  render();
+})();
+</script>
+</body>
+</html>
