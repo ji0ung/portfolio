@@ -3,7 +3,7 @@ import { projectThumb } from '../components/ProjectCard';
 import { Icon, SectionHeader } from '../components/ui';
 import { Mark } from '../components/Mark';
 import { companyLogo } from '../logos';
-import { companies, projects, type CompanyId, type Project } from '../data';
+import { companies, personalProjects, projects, type CompanyId, type PersonalProject, type Project } from '../data';
 import { Link } from '../lib/router';
 
 // Projects as an itinerary-style timeline. Two views: grouped by company (default) or one list of projects.
@@ -43,6 +43,26 @@ function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
         </span>
         <span className="it-pill">정리 중</span>
       </div>
+    </li>
+  );
+}
+
+// 개인 프로젝트는 사례 페이지 대신 완성된 페이지로 바로 연결합니다.
+function PersonalRow({ p, showCompany }: { p: PersonalProject; showCompany: boolean }) {
+  return (
+    <li className="it-card-row">
+      <a className="it-card" href={p.href}>
+        <span className="it-card-text">
+          <span className="it-meta">{(showCompany ? '개인 프로젝트 · ' : '') + [p.period, ...p.tags].join(' · ')}</span>
+          <span className="it-title">{p.title}</span>
+          <span className="it-role" title={p.role}>{p.role}</span>
+          <span className="it-card-desc">{p.summary}</span>
+        </span>
+        <img className="it-card-img" src={p.thumb} alt="" width={760} height={427} loading="lazy" />
+        <span className="it-pill">
+          페이지 보기 <Icon name="arrowUpRight" size={18} />
+        </span>
+      </a>
     </li>
   );
 }
@@ -107,19 +127,23 @@ export function Work() {
   if (view === 'project') {
     return (
       <section className="section">
-        <SectionHeader title="프로젝트" detail={projects.length} sub={'프로젝트 중심으로 최신 순서입니다. 본문과 수치가 확인된 사례만 공개합니다.'} />
+        <SectionHeader title="프로젝트" detail={projects.length + personalProjects.length} sub={'프로젝트 중심으로 최신 순서입니다. 본문과 수치가 확인된 사례만 공개합니다.'} />
         <CompanyHighlights />
         <ViewTabs view={view} onView={setView} />
         <ol className="it-list pop">
           {projects.map((p) => (
             <ProjectRow key={p.id} p={p} showCompany />
           ))}
+          {personalProjects.map((p) => (
+            <PersonalRow key={p.id} p={p} showCompany />
+          ))}
         </ol>
       </section>
     );
   }
   const shown = companies.filter((c) => filter === 'all' || c.id === filter);
-  const count = projects.filter((p) => filter === 'all' || p.company === filter).length;
+  const personalCount = filter === 'all' || filter === 'personal' ? personalProjects.length : 0;
+  const count = projects.filter((p) => filter === 'all' || p.company === filter).length + personalCount;
   return (
     <section className="section">
       <SectionHeader title="프로젝트" detail={count} sub={'회사별로 최신 순서입니다. 본문과 수치가 확인된 사례만 공개합니다.'} />
@@ -128,12 +152,12 @@ export function Work() {
       <div className="vtabs vtabs-co" role="group" aria-label="회사 고르기">
         <button type="button" className="vtab" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
           <b>전체</b>
-          <span>{projects.length}개</span>
+          <span>{projects.length + personalProjects.length}개</span>
         </button>
         {companies.map((c) => (
           <button key={c.id} type="button" className="vtab" aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>
             <b><Mark className={'co-mark' + (c.id === 'sesac' ? ' is-sesac' : '')} text={c.mark} logo={companyLogo[c.id]} />{c.name.split(' · ')[0]}</b>
-            <span>{projects.filter((p) => p.company === c.id).length}개</span>
+            <span>{projects.filter((p) => p.company === c.id).length + (c.id === 'personal' ? personalProjects.length : 0)}개</span>
           </button>
         ))}
       </div>
@@ -150,6 +174,11 @@ export function Work() {
               {projects.filter((p) => p.company === c.id).map((p) => (
                 <ProjectRow key={p.id} p={p} showCompany={false} />
               ))}
+              {c.id === 'personal'
+                ? personalProjects.map((p) => (
+                    <PersonalRow key={p.id} p={p} showCompany={false} />
+                  ))
+                : null}
             </ol>
           </li>
         ))}

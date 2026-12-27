@@ -58,6 +58,7 @@ import worxshiftMauBadgeAsis from './assets/cases/worxshift-mau-badge-asis.webp'
 import worxshiftMauBadgeTobe from './assets/cases/worxshift-mau-badge-tobe.webp';
 import worxshiftEligibilityTobe from './assets/cases/worxshift-eligibility-tobe.webp';
 import worxshiftProblemTimelineTobe from './assets/cases/worxshift-problem-timeline-tobe.webp';
+import recapCover from './assets/cases/recap-2026-cover.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
 import { careerCases } from './cases';
@@ -179,6 +180,7 @@ export const companies: { id: CompanyId; name: string; mark: string; period: str
   { id: 'sesac', name: 'SeSAC 데이터 분석', mark: 'S', period: '2026.07 – 2026.10', role: '교육 과정 수료 · 팀 프로젝트', what: '서울경제진흥원 청년취업사관학교 새싹의 데이터 분석 부트캠프입니다. 420시간 과정을 수료했고, 과정 중 팀 프로젝트로 호텔 검색 행동을 분석했습니다.' },
   { id: 'pixo', name: '픽소 · 베이비스토리', mark: 'P', period: '2026.03 – 2026.07', role: 'Product Owner → AI Studio DRI', what: '임신과 아기의 성장 기록을 사진으로 꾸며 남기는 글로벌 육아 앱 Baby Story(베이비스토리)를 만드는 회사입니다. 북미 사용자 비중이 높고, AI 아기 사진 서비스로 방향을 바꾸는 시기에 합류했습니다.', site: 'babystoryapp.com' },
   { id: 'buzzni', name: '버즈니 · 모아농장', mark: 'B', period: '2022.09 – 2026.03', role: 'Product Designer → Product Manager', what: '여러 홈쇼핑과 T커머스 채널의 방송과 상품을 한곳에 모아 보여 주는 모바일 홈쇼핑 포털 앱 홈쇼핑모아를 만드는 회사입니다. 모아농장은 그 앱 안에서 작물을 키우면 실제 상품을 받는 리워드형 게임 서비스입니다.', site: 'buzzni.com' },
+  { id: 'personal', name: '개인 프로젝트', mark: '개', period: '2026', role: '직접 기획·디자인·제작' },
 ];
 
 // 사례 본문에 넣는 그래프입니다. 문서에 적힌 값만 넣고, 0에서 시작하는 막대로만 그립니다.
@@ -610,5 +612,30 @@ export const featuredIds = ['moa-ad-inventory', 'moa-friend-invite', 'pixo-behav
 void drafts;
 export const projects: Project[] = published;
 export const publishedProjects = published;
+
+// 개인 프로젝트: 회사 업무 밖에서 직접 기획하고 만든 결과물입니다. 사례 페이지(work/<id>) 대신 완성된 페이지로 바로 연결합니다.
+export type PersonalProject = {
+  id: string;
+  title: string;
+  summary: string;
+  role: string;
+  period: string;
+  tags: string[];
+  href: string;
+  thumb: string;
+};
+
+export const personalProjects: PersonalProject[] = [
+  {
+    id: 'recap-2026',
+    title: '2026 리캡 (2026 Wrapped)',
+    summary: '2026년 한 해의 흐름, 직무 확장, 작업물과 기준을 픽셀 산타·루돌프 RPG 스토리 덱으로 정리한 인터랙티브 연말 결산 웹 페이지.',
+    role: '기획·디자인·제작',
+    period: '2026.12',
+    tags: ['HTML/CSS/JS', 'SVG Pixel Art', 'Interactive'],
+    href: './recap-2026/',
+    thumb: recapCover,
+  },
+];
 
 export const categoryLabel: Record<Category, string> = { growth: '그로스 실험', creative: '광고 소재', crm: 'CRM' };
