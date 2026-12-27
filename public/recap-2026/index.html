@@ -2233,7 +2233,8 @@ h2 { font-size: 22px; }
 
   var CONF_COLORS = ['#FF5D5D', '#FFD166', '#BFE3FF', '#E8F3B8', '#FFF6EC', '#FF9BB3', '#7BE0AD', '#D93829'];
   var pieces = [];
-  if (location.search.indexOf('debug=1') >= 0) window.__conf = pieces;
+  var DBG = location.search.indexOf('debug=1') >= 0;
+  if (DBG) { window.__conf = pieces; window.__confLog = []; }
   var confRaf = null;
   var confLast = 0;
   var STAR_ROWS = ['...X...', '..XXX..', 'XXXXXXX', '.XXXXX.', '..XXX..', '..X.X..', '.X...X.'];
@@ -2271,6 +2272,7 @@ h2 { font-size: 22px; }
         var roll = Math.random();
         var kind = roll < 0.6 ? 'square' : (roll < 0.78 ? 'mini' : (roll < 0.93 ? 'star' : 'snow'));
         var cell = kind === 'snow' ? (3 + Math.floor(Math.random() * 2)) : (kind === 'mini' ? 4 + Math.floor(Math.random() * 3) : (kind === 'star' ? 4 + Math.floor(Math.random() * 2) : 6 + Math.floor(Math.random() * 4)));
+        if (DBG && window.__confLog.length < 8) window.__confLog.push({ kind: kind, cell: cell, pixLen: shapePixels(kind).length, vx: Math.round(Math.cos(a) * sp * 10) / 10, vy: Math.round(Math.sin(a) * sp * 10) / 10 });
         pieces.push({
           x: o.x + (Math.random() - 0.5) * 30,
           y: o.y + (Math.random() - 0.5) * 20,
