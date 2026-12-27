@@ -1,515 +1,955 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>2026 리캡 · 손지영</title>
 <meta name="description" content="2026년 한 해를 정리한 개인 리캡 — 거쳐 온 자리, 직접 만든 것, 그리고 2027년에 챙겨 갈 기준.">
+<meta name="theme-color" content="#F6EFE4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Hahmlet:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/*
-  Physical form: matte forest-slate & terracotta vinyl-sleeve pocket zine.
-  Ground: deep matte forest-slate (#1a221e) with warm ivory ink (#f5efe4), terracotta accent (#df765a), sage muted (#9eb5a6), and subtle ruled hairlines.
-  Light mode mirrors the same pocket zine printed on warm unbleached archival stock (#ebe4d6) with deep forest ink (#1e2822).
-*/
+/* ============================================================
+   2026 RECAP — story deck
+   Slide-by-slide full-viewport color themes,
+   character interactions, confetti, segmented story progress.
+   ============================================================ */
 :root {
-  --bg: #1a221e;
-  --surface: #232d28;
-  --surface-2: #2a3630;
-  --ink: #f5efe4;
-  --ink-muted: #b7c2b9;
-  --line: rgba(245, 239, 228, 0.14);
-  --line-strong: rgba(245, 239, 228, 0.28);
-  --accent: #e58366;
-  --accent-ink: #1a120f;
-  --sage: #9eb5a6;
-  --gold: #d9b879;
   --font-display: 'Hahmlet', 'Pretendard Variable', 'Pretendard', serif;
   --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   --font-num: 'Barlow Condensed', 'Pretendard Variable', 'Pretendard', sans-serif;
-  --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #ece5d8;
-    --surface: #f5f0e6;
-    --surface-2: #e2dacb;
-    --ink: #1d2621;
-    --ink-muted: #4b5951;
-    --line: rgba(29, 38, 33, 0.14);
-    --line-strong: rgba(29, 38, 33, 0.28);
-    --accent: #c45437;
-    --accent-ink: #fdf9f3;
-    --sage: #446653;
-    --gold: #8c6a24;
-  }
+/* ---------- Slide color themes ---------- */
+.t0, .theme-0 {
+  --bg: #F6EFE4; --ink: #191D1A; --ink-muted: #544F46;
+  --accent: #FF5D3A; --on-accent: #191D1A; --accent-ink: #C23A15;
+  --card: #FFF9F0; --card-ink: #191D1A; --card-accent: #C23A15;
+  --line: rgba(25, 29, 26, .16); --line-strong: rgba(25, 29, 26, .42);
+  --cr-body: #FF7A55; --cr-belly: #FFD2BF; --cr-line: #191D1A; --cr-cheek: #FF4D6D; --cr-accent: #FFD166;
 }
+.t1, .theme-1 {
+  --bg: #FF6B4A; --ink: #191D1A; --ink-muted: #431A10;
+  --accent: #191D1A; --on-accent: #FFF6EC; --accent-ink: #191D1A;
+  --card: #FFF6EC; --card-ink: #191D1A; --card-accent: #C23A15;
+  --line: rgba(25, 29, 26, .24); --line-strong: rgba(25, 29, 26, .55);
+  --cr-body: #FFF4E6; --cr-belly: #FFDCC2; --cr-line: #191D1A; --cr-cheek: #FF8FA3; --cr-accent: #FFD166;
+}
+.t2, .theme-2 {
+  --bg: #173B2E; --ink: #F7F4EC; --ink-muted: #B9D2B8;
+  --accent: #E8F3B8; --on-accent: #173B2E; --accent-ink: #E8F3B8;
+  --card: #1F4B3B; --card-ink: #F7F4EC; --card-accent: #E8F3B8;
+  --line: rgba(247, 244, 236, .16); --line-strong: rgba(247, 244, 236, .42);
+  --cr-body: #F7F4EC; --cr-belly: #E8F3B8; --cr-line: #10241B; --cr-cheek: #FF8FA3; --cr-accent: #FFB86B;
+}
+.t3, .theme-3 {
+  --bg: #F7E396; --ink: #1E231D; --ink-muted: #4A4630;
+  --accent: #1E231D; --on-accent: #F7E396; --accent-ink: #8F290B;
+  --card: #FFFBEA; --card-ink: #1E231D; --card-accent: #A8320F;
+  --line: rgba(30, 35, 29, .18); --line-strong: rgba(30, 35, 29, .5);
+  --cr-body: #FF7A55; --cr-belly: #FFD2BF; --cr-line: #1E231D; --cr-cheek: #FF4D6D; --cr-accent: #C9C2F5;
+}
+.t4, .theme-4 {
+  --bg: #C9C2F5; --ink: #1D1A2B; --ink-muted: #454068;
+  --accent: #1D1A2B; --on-accent: #EDEAFF; --accent-ink: #3D2B9E;
+  --card: #E4E0FC; --card-ink: #1D1A2B; --card-accent: #3D2B9E;
+  --line: rgba(29, 26, 43, .18); --line-strong: rgba(29, 26, 43, .5);
+  --cr-body: #FFF9F2; --cr-belly: #FFE3C9; --cr-line: #1D1A2B; --cr-cheek: #FF7BA9; --cr-accent: #FF6B4A;
+}
+.t5, .theme-5 {
+  --bg: #1C2430; --ink: #F5F0E6; --ink-muted: #A9B4C4;
+  --accent: #FFD166; --on-accent: #1C2430; --accent-ink: #FFD166;
+  --card: #26313F; --card-ink: #F5F0E6; --card-accent: #FFD166;
+  --line: rgba(245, 240, 230, .14); --line-strong: rgba(245, 240, 230, .4);
+  --cr-body: #FFD166; --cr-belly: #FFE9A8; --cr-line: #1C2430; --cr-cheek: #FF7B8F; --cr-accent: #FF6B4A;
+}
+.t6, .theme-6 {
+  --bg: #141715; --ink: #F5F0E6; --ink-muted: #A8ADA6;
+  --accent: #FFD166; --on-accent: #141715; --accent-ink: #FFD166;
+  --card: #1E2320; --card-ink: #F5F0E6; --card-accent: #FFD166;
+  --line: rgba(245, 240, 230, .14); --line-strong: rgba(245, 240, 230, .4);
+  --cr-body: #F7F4EC; --cr-belly: #E8E1D2; --cr-line: #141715; --cr-cheek: #FF7B8F; --cr-accent: #FF6B4A;
+}
+.theme-7 { /* unused fallback */ --bg: #141715; --ink: #F5F0E6; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-html, body {
+html { scroll-behavior: auto; }
+
+body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
-  color: var(--ink);
+  min-height: 100vh;
+  background: var(--bg, #F6EFE4);
+  color: var(--ink, #191D1A);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color .45s ease, color .3s ease;
 }
 
-.progress-track {
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- Fixed chrome: brand, segmented story progress, mode toggle ---------- */
+.chrome-top {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--line);
-  z-index: 40;
-}
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-  transition: width 0.25s ease;
-}
-
-.shell {
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: calc(18px + var(--safe-t)) 20px calc(104px + var(--safe-b));
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0 22px;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-.topbar-brand {
-  font-family: var(--font-num);
-  font-size: 16px;
-  letter-spacing: 0.08em;
+  top: 0; left: 0; right: 0;
+  z-index: 60;
+  padding: calc(10px + var(--safe-t)) 16px 6px;
   color: var(--ink);
+  pointer-events: none;
+  transition: color .3s ease, background-color .45s ease;
+}
+.chrome-row {
+  max-width: 760px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: auto;
+}
+.brand {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .09em;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.brand em {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0;
+  opacity: .7;
 }
 .mode-toggle {
   appearance: none;
-  border: 1px solid var(--line-strong);
+  border: 1.5px solid var(--line-strong);
   background: transparent;
-  color: var(--ink);
+  color: inherit;
   font-family: var(--font-body);
-  font-size: 13px;
-  min-height: 36px;
+  font-weight: 700;
+  font-size: 12.5px;
+  min-height: 32px;
   padding: 0 12px;
   border-radius: 999px;
   cursor: pointer;
+  transition: transform .12s ease;
 }
-.mode-toggle:active { transform: scale(0.97); }
+.mode-toggle:active { transform: scale(.95); }
 
-/* Slide / Chapter */
-.chapter {
-  padding: 36px 0 42px;
-  border-bottom: 1px solid var(--line);
-  display: block;
+.segments {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  gap: 5px;
+  pointer-events: auto;
 }
-.deck-mode .chapter {
-  display: none;
-  border-bottom: none;
-  min-height: calc(100svh - 190px);
-  padding: 28px 0 24px;
-}
-.deck-mode .chapter.is-active {
-  display: block;
-  animation: fadeUp 0.28s ease;
-}
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.chapter-index {
-  font-family: var(--font-num);
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 10px;
+.seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 22px;
+  padding: 9px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
 }
-.chapter-index::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+.seg-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  overflow: hidden;
+}
+.seg-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--ink);
+  border-radius: 999px;
+  transition: width .35s ease, opacity .25s ease;
+}
+.seg.is-past .seg-fill { width: 100%; opacity: .5; }
+.seg.is-active .seg-fill { width: 100%; opacity: 1; }
+
+body:not(.deck-mode) .chrome-top {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
-.hero-year {
-  font-family: var(--font-num);
-  font-size: clamp(92px, 28vw, 152px);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.02em;
-  margin: 10px 0 18px;
+/* ---------- Slides ---------- */
+.deck { position: relative; }
+
+.slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(110px + var(--safe-t)) 20px calc(112px + var(--safe-b));
+  background: var(--bg);
   color: var(--ink);
+  overflow: hidden;
+  transition: background-color .45s ease, color .3s ease;
 }
-.hero-year span {
-  color: var(--accent);
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
 }
+.deck-mode .slide { display: none; }
+.deck-mode .slide.is-active { display: flex; }
+.deck-mode .slide.is-active .slide-inner {
+  animation: slideIn .5s cubic-bezier(.2, .85, .25, 1) both;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(26px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.deco-blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: .07;
+}
+.deco-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed var(--ink);
+  opacity: .16;
+}
+
+/* ---------- Typography ---------- */
+.eyebrow {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .1em;
+  color: var(--ink);
+  opacity: .78;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  opacity: 1;
+}
+.eyebrow span { opacity: 1; }
+
 h1, h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   margin: 0 0 12px;
   line-height: 1.28;
-  letter-spacing: -0.02em;
+  letter-spacing: -.02em;
+  color: var(--ink);
 }
-h1 { font-size: clamp(24px, 6.2vw, 32px); }
-h2 { font-size: clamp(22px, 5.4vw, 28px); }
+h1 { font-size: clamp(25px, 6.4vw, 34px); }
+h2 { font-size: clamp(23px, 5.6vw, 30px); }
 
 .lead {
   color: var(--ink-muted);
-  font-size: 16px;
-  margin: 0 0 24px;
-  max-width: 52ch;
+  font-size: 15.5px;
+  margin: 0 0 20px;
+  max-width: 54ch;
 }
+
+/* ---------- Creature ---------- */
+.creature-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 110px;
+}
+.creature-wrap.is-big { width: min(150px, 34vw); }
+@media (min-width: 600px) {
+  .creature-wrap { width: 126px; }
+  .creature-wrap.is-big { width: 184px; }
+}
+.creature-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.creature-btn:focus-visible { outline: 2.5px solid var(--accent-ink); outline-offset: 6px; border-radius: 24px; }
+.creature-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.cr-bob {
+  animation: crBob 2.7s ease-in-out infinite;
+  transform-origin: 110px 186px;
+  transform-box: view-box;
+}
+@keyframes crBob {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-6px) scale(1.012, .992); }
+}
+.cr-eye-l {
+  transform-origin: 84px 114px;
+  transform-box: view-box;
+  animation: crBlink 4.8s ease-in-out infinite;
+}
+.cr-eye-r {
+  transform-origin: 136px 114px;
+  transform-box: view-box;
+  animation: crBlink 4.8s ease-in-out infinite;
+}
+@keyframes crBlink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95.5%, 96.5% { transform: scaleY(.08); }
+}
+.cr-arm-wave {
+  transform-origin: 178px 122px;
+  transform-box: view-box;
+  animation: crWave 1.25s ease-in-out infinite;
+}
+@keyframes crWave {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(11deg); }
+}
+.cr-flag {
+  transform-origin: 188px 142px;
+  transform-box: view-box;
+  animation: crFlag 1.9s ease-in-out infinite;
+}
+@keyframes crFlag {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.creature-svg.cr-compass .cr-bob {
+  animation: crNod 2.6s ease-in-out infinite;
+}
+@keyframes crNod {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2.4deg) translateY(-4px); }
+}
+.cr-conf > * {
+  animation: crConf 2.1s ease-in-out infinite alternate;
+}
+.cr-conf > *:nth-child(2n) { animation-delay: -.6s; }
+.cr-conf > *:nth-child(3n) { animation-delay: -1.2s; }
+.cr-conf > *:nth-child(4n) { animation-delay: -1.7s; }
+@keyframes crConf {
+  from { translate: 0 0; }
+  to { translate: 0 6px; }
+}
+/* Tap feedback (must come after the prop animations) */
+.creature-btn.is-tapped .cr-bob {
+  animation: crJump .68s cubic-bezier(.25, .9, .35, 1.35) both;
+}
+@keyframes crJump {
+  0% { transform: scale(1.06, .88) translateY(8px); }
+  22% { transform: scale(.93, 1.09) translateY(-16px); }
+  46% { transform: scale(1.03, .98) translateY(-24px); }
+  70% { transform: scale(1.01, .97) translateY(0); }
+  84% { transform: scale(1.04, .94) translateY(4px); }
+  100% { transform: none; }
+}
+.creature-btn.is-tapped .cr-eye-l,
+.creature-btn.is-tapped .cr-eye-r {
+  animation: crBlinkTap .66s ease both;
+}
+@keyframes crBlinkTap {
+  0%, 20% { transform: scaleY(1); }
+  34%, 48% { transform: scaleY(.08); }
+  62%, 100% { transform: scaleY(1); }
+}
+
+.bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 4px);
+  z-index: 6;
+  max-width: min(240px, 64vw);
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(.82);
+  transform-origin: bottom right;
+  transition: opacity .18s ease, transform .22s cubic-bezier(.2, .9, .3, 1.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.bubble.is-on { opacity: 1; transform: none; }
+
+/* ---------- Slide heads ---------- */
+.slide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+.slide-head-text { flex: 1 1 auto; min-width: 0; }
+.slide-head .creature-wrap { margin-top: -8px; margin-right: -4px; }
+
+/* ---------- Cover ---------- */
+.cover-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cover-top .creature-wrap { margin-bottom: 4px; }
+.hero-year {
+  font-family: var(--font-num);
+  font-size: clamp(84px, 26vw, 148px);
+  font-weight: 700;
+  line-height: .86;
+  letter-spacing: -.02em;
+  margin: 6px 0 14px;
+  color: var(--ink);
+}
+.hero-year span { color: var(--accent-ink); }
+
+.motif-wrap { margin: 22px 0 6px; width: 100%; overflow: hidden; }
+.motif-wrap svg { width: 100%; height: auto; display: block; }
 
 .meta-line {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 18px;
-  font-size: 14px;
+  gap: 8px 18px;
+  font-size: 13.5px;
   color: var(--ink-muted);
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  border-top: 1.5px solid var(--line);
 }
-.meta-line strong {
-  color: var(--ink);
-  font-weight: 600;
-}
+.meta-line strong { color: var(--ink); font-weight: 700; margin-right: 2px; }
 
-/* Graphic SVG motif */
-.motif-wrap {
-  margin: 26px 0 8px;
-  width: 100%;
-  overflow: hidden;
-}
-.motif-wrap svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Big number grid */
+/* ---------- Numbers ---------- */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 18px;
-}
-@media (min-width: 560px) {
-  .stat-grid { gap: 16px; }
+  margin-top: 4px;
 }
 .stat-tile {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 20px 18px;
+  background: var(--card);
+  color: var(--card-ink);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 15px 14px 13px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.slide.is-entered .stat-tile {
+  animation: popIn .6s cubic-bezier(.22, .9, .32, 1.28) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(20px) scale(.84) rotate(-2deg); }
+  62% { opacity: 1; transform: translateY(-3px) scale(1.04) rotate(.8deg); }
+  100% { opacity: 1; transform: none; }
 }
 .stat-num {
   font-family: var(--font-num);
-  font-size: clamp(44px, 11vw, 58px);
+  font-size: clamp(42px, 11vw, 56px);
   font-weight: 700;
-  line-height: 0.95;
-  color: var(--accent);
-  margin-bottom: 10px;
+  line-height: .92;
+  color: var(--card-accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .stat-num small {
-  font-size: 0.45em;
-  color: var(--ink);
+  font-size: .4em;
+  color: var(--card-ink);
   font-family: var(--font-body);
-  font-weight: 600;
-  margin-left: 3px;
+  font-weight: 700;
+  margin-left: 2px;
 }
-.stat-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-.stat-sub {
+.stat-label { font-size: 13.5px; font-weight: 700; color: var(--card-ink); margin-bottom: 2px; }
+.stat-sub { font-size: 12.5px; color: color-mix(in srgb, var(--card-ink) 74%, transparent); line-height: 1.4; }
+
+.group-block { margin-top: 18px; }
+.group-label {
   font-size: 13px;
-  color: var(--ink-muted);
-  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: .82;
+  margin-bottom: 9px;
+}
+.group-label.warn { color: #8A1750; opacity: 1; }
+.t4 .group-label.warn { color: #8A1750; }
+.t3 .group-label.warn { color: #8F290B; }
+
+.mood-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.mood-btn {
+  appearance: none;
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  color: var(--card-ink);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 0 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s, transform .12s;
+}
+.mood-btn:active { transform: scale(.95); }
+.mood-btn.is-picked {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 40%, transparent);
 }
 
-/* Timeline */
+/* ---------- Timeline ---------- */
 .timeline {
-  margin-top: 18px;
+  margin-top: 6px;
   display: flex;
   flex-direction: column;
 }
 .tl-row {
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
+  grid-template-columns: 54px minmax(0, 1fr);
   gap: 14px;
-  padding: 15px 0;
-  border-bottom: 1px dashed var(--line);
+  padding: 13px 0;
+  border-bottom: 1.5px dashed var(--line);
   align-items: start;
 }
 .tl-row:last-child { border-bottom: none; }
+.deck-mode .slide.is-active .tl-row {
+  animation: rowIn .5s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 70ms);
+}
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
 .tl-month {
   font-family: var(--font-num);
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 700;
-  color: var(--accent);
-  line-height: 1.1;
-  padding-top: 2px;
+  color: var(--accent-ink);
+  line-height: 1;
+  padding-top: 1px;
 }
-.tl-title {
-  font-weight: 600;
-  font-size: 15.5px;
-  color: var(--ink);
-  margin-bottom: 3px;
-}
-.tl-desc {
-  font-size: 14px;
-  color: var(--ink-muted);
-  line-height: 1.48;
-}
+.tl-title { font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 3px; line-height: 1.4; }
+.tl-desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.48; }
 
-/* Checkable done list */
+/* ---------- Built list ---------- */
 .build-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 4px;
 }
 .build-item {
   width: 100%;
   text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 16px;
+  background: transparent;
+  border: 2.5px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 12px 14px;
   color: var(--ink);
   font-family: var(--font-body);
   cursor: pointer;
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 11px;
   align-items: start;
   min-height: 52px;
-  transition: border-color 0.2s, background 0.2s, transform 0.12s;
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s, transform .12s;
 }
-.build-item:active { transform: scale(0.985); }
+.build-item:active { transform: scale(.982); }
 .build-item.is-starred {
-  border-color: var(--accent);
-  background: var(--surface-2);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--card-accent);
 }
 .star-dot {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
+  border: 2px solid currentColor;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 1px;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 800;
   color: transparent;
-  transition: all 0.2s;
+  transition: all .2s;
 }
 .build-item.is-starred .star-dot {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--card-accent);
+  border-color: var(--card-accent);
+  color: var(--bg);
 }
-.build-title {
-  font-weight: 600;
-  font-size: 15px;
-  display: block;
-  margin-bottom: 2px;
-}
-.build-desc {
-  font-size: 13.5px;
-  color: var(--ink-muted);
-  display: block;
-  line-height: 1.45;
-}
-.hint-note {
-  font-size: 13px;
-  color: var(--ink-muted);
-  margin-top: 12px;
+.build-title { font-weight: 700; font-size: 14.5px; display: block; margin-bottom: 2px; line-height: 1.4; }
+.build-desc { font-size: 13px; opacity: .76; display: block; line-height: 1.45; }
+.hint-note { font-size: 12.5px; color: var(--ink-muted); margin-top: 12px; }
+
+.is-bouncing { animation: stickerPop .42s cubic-bezier(.3, .9, .4, 1.2); }
+@keyframes stickerPop {
+  0% { transform: scale(.92) rotate(-1.5deg); }
+  45% { transform: scale(1.07) rotate(1.2deg); }
+  70% { transform: scale(.98) rotate(-.6deg); }
+  100% { transform: none; }
 }
 
-/* Compass chips */
-.group-block {
-  margin-top: 20px;
-}
-.group-label {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--sage);
-  margin-bottom: 10px;
-}
-.group-label.warn { color: var(--accent); }
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+/* ---------- Compass chips ---------- */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   appearance: none;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
   padding: 10px 14px;
   min-height: 44px;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all .16s ease;
 }
-.chip:active { transform: scale(0.96); }
+.chip:active { transform: scale(.95); }
 .chip.is-picked {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-accent);
+  box-shadow: 3px 3px 0 var(--card-accent);
+  font-weight: 700;
 }
 
-/* Reflection inputs */
+/* ---------- Notes ---------- */
 .field-group {
-  margin-top: 18px;
+  margin-top: 4px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 .field label {
   display: block;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--ink);
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 .field textarea, .field input[type="text"] {
   width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  padding: 13px 14px;
+  background: var(--card);
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 12px 14px;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.5;
   resize: vertical;
   outline: none;
+  transition: border-color .18s, box-shadow .18s;
 }
-.field textarea { min-height: 82px; }
+.field textarea::placeholder, .field input[type="text"]::placeholder { color: #94A3B8; opacity: 1; }
+.field textarea { min-height: 78px; }
 .field textarea:focus, .field input[type="text"]:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .save-status {
   font-size: 13px;
-  color: var(--sage);
-  margin-top: 6px;
-  min-height: 18px;
-}
-
-/* Mood rating */
-.mood-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 10px;
-}
-.mood-btn {
-  appearance: none;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 14px;
-  min-height: 46px;
-  padding: 0 10px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-.mood-btn.is-picked {
-  border-color: var(--accent);
-  background: var(--accent);
+  font-weight: 700;
   color: var(--accent-ink);
-  font-weight: 600;
+  margin-top: 8px;
+  min-height: 20px;
 }
 
-/* Outro */
+/* ---------- Outro + summary poster ---------- */
 .outro-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 22px 20px;
-  margin-top: 18px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 18px;
+  margin-top: 4px;
 }
 .outro-box p {
   margin: 0 0 10px;
-  font-size: 15.5px;
+  font-size: 15px;
   line-height: 1.62;
+  color: var(--card-ink);
 }
 .outro-box p:last-child { margin-bottom: 0; }
-.prompt-btn {
+
+.poster {
+  margin: 26px auto 8px;
+  max-width: 420px;
+  position: relative;
+}
+.poster-card {
+  --p-bg: #F6EFE4;
+  --p-ink: #191D1A;
+  --p-accent: #FF6B4A;
+  --p-accent-strong: #C23A15;
+  position: relative;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  border: 3px solid var(--p-ink);
+  border-radius: 26px;
+  padding: 20px 18px 14px;
+  box-shadow: 7px 7px 0 var(--p-accent);
+  transform: rotate(-1.4deg);
+  overflow: hidden;
+}
+.poster-card::before {
+  content: "";
+  position: absolute;
+  right: -34px;
+  top: -34px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--p-accent);
+  opacity: .18;
+  pointer-events: none;
+}
+.poster-card::after {
+  content: "";
+  position: absolute;
+  left: -26px;
+  bottom: -30px;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 2.5px dashed var(--p-ink);
+  opacity: .2;
+  pointer-events: none;
+}
+.poster-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.poster-tag {
+  font-family: var(--font-num);
+  font-weight: 700;
+  letter-spacing: .14em;
+  font-size: 12.5px;
+  background: var(--p-ink);
+  color: var(--p-bg);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.poster-year {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: .9;
+  color: var(--p-accent-strong);
+}
+.p-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--p-accent);
+  color: var(--p-ink);
+  border: 2px solid var(--p-ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.p-mood strong { font-weight: 800; }
+.p-arch { margin-bottom: 14px; position: relative; z-index: 1; }
+.p-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  opacity: .65;
+  margin-bottom: 3px;
+}
+.p-arch-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin-bottom: 3px;
+}
+.p-arch-sub { display: block; font-size: 12.5px; opacity: .78; font-weight: 600; }
+.p-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.p-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  border: 2px solid var(--p-ink);
+  border-radius: 12px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #FFF9F0;
+  line-height: 1.3;
+}
+.p-badge b {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.p-wish { margin-bottom: 12px; position: relative; z-index: 1; }
+.p-wishes {
+  margin: 2px 0 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.p-note-wrap { margin-bottom: 12px; position: relative; z-index: 1; }
+.p-note {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.poster-foot {
+  border-top: 1.5px dashed rgba(25, 29, 26, .28);
+  padding-top: 8px;
+  font-family: var(--font-num);
+  letter-spacing: .08em;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: .7;
+  position: relative;
+  z-index: 1;
+}
+
+.outro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn {
+  appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 20px;
   min-height: 48px;
   padding: 0 20px;
-  border: none;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
   font-family: var(--font-body);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: 800;
+  font-size: 14.5px;
   cursor: pointer;
+  transition: transform .12s ease, background .2s;
 }
-.prompt-btn:active { transform: scale(0.97); }
+.btn:active { transform: scale(.95); }
+.btn-primary {
+  background: #FF6B4A;
+  color: #191D1A;
+  border: 2.5px solid #191D1A;
+}
+.btn-primary.is-firing { animation: stickerPop .42s cubic-bezier(.3, .9, .4, 1.2); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--line-strong);
+}
+.outro-link-wrap { margin-top: 14px; }
 .outro-link {
   display: inline-block;
-  margin-top: 14px;
   font-size: 14px;
+  font-weight: 600;
   color: var(--ink-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.outro-link:hover { color: var(--accent); }
+.outro-link:hover { color: var(--accent-ink); }
 
-/* Bottom deck navigation */
+/* ---------- Bottom dock ---------- */
 .dock {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 0; right: 0; bottom: 0;
+  z-index: 55;
   padding: 10px 16px calc(12px + var(--safe-b));
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--line);
-  z-index: 35;
+  backdrop-filter: blur(12px);
+  border-top: 1.5px solid var(--line);
+  color: var(--ink);
+  transition: background-color .45s ease, color .3s ease, border-color .3s ease;
 }
 .dock-inner {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -518,450 +958,1111 @@ h2 { font-size: clamp(22px, 5.4vw, 28px); }
 }
 .nav-btn {
   appearance: none;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
+  font-weight: 800;
   font-size: 14px;
-  font-weight: 600;
   min-height: 44px;
-  min-width: 72px;
-  padding: 0 14px;
-  border-radius: 12px;
+  min-width: 86px;
+  padding: 0 16px;
+  border-radius: 999px;
   cursor: pointer;
+  transition: transform .12s;
 }
 .nav-btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
-.nav-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.nav-btn:not(:disabled):active { transform: scale(0.96); }
-.dots {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.nav-btn:disabled { opacity: .3; cursor: default; }
+.nav-btn:not(:disabled):active { transform: scale(.95); }
+.dock-label {
+  flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  text-align: center;
 }
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: var(--line-strong);
-  cursor: pointer;
-  transition: all 0.2s;
+.dock-label b {
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .08em;
 }
-.dot.is-active {
-  width: 22px;
-  border-radius: 999px;
-  background: var(--accent);
+.dock-label span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  opacity: .68;
+  font-family: var(--font-num);
+}
+
+/* ---------- FX layers ---------- */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 80;
+  pointer-events: none;
+}
+#fxLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-particle {
+  position: fixed;
+  display: block;
+  width: var(--sz, 14px);
+  height: var(--sz, 14px);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.fx-particle svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001s !important;
+  }
+  .cr-bob, .cr-eye-l, .cr-eye-r, .cr-arm-wave, .cr-flag, .cr-conf > *,
+  .creature-svg.cr-compass .cr-bob {
+    animation: none !important;
+  }
 }
 </style>
 </head>
-<body class="deck-mode">
-<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<body class="theme-0 deck-mode">
 
-<main class="shell">
-  <header class="topbar">
-    <div class="topbar-brand">2026 RECAP · JIYEONG</div>
-    <button type="button" class="mode-toggle" id="modeToggle">전체 펼치기</button>
-  </header>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div id="fxLayer" aria-hidden="true"></div>
+
+<header class="chrome-top">
+  <div class="chrome-row">
+    <div class="brand">2026 RECAP <em>· 손지영</em></div>
+    <button type="button" class="mode-toggle" id="modeToggle" aria-pressed="false">전체 펼치기</button>
+  </div>
+  <div class="segments" id="segments" role="group" aria-label="리캡 장 이동"></div>
+</header>
+
+<main class="deck" id="deck">
 
   <!-- 01 COVER -->
-  <section class="chapter is-active" data-step="0">
-    <div class="chapter-index">01 / COVER</div>
-    <div class="hero-year">20<span>26</span></div>
-    <h1>한곳에 오래 있다 나와,<br>내 기준을 몸으로 확인한 한 해.</h1>
-    <p class="lead">
-      거창한 자랑 없이, 올해 실제로 지나온 자리와 만든 것, 그리고 내년으로 챙겨 갈 기준만 조용히 묶어 둔 연말 결산.
-    </p>
-    <div class="motif-wrap" aria-hidden="true">
-      <svg viewBox="0 0 640 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="8" y1="42" x2="632" y2="42" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
-        <circle cx="48" cy="42" r="7" fill="currentColor" fill-opacity="0.35"/>
-        <circle cx="176" cy="42" r="8" fill="#e58366"/>
-        <circle cx="304" cy="42" r="7" fill="currentColor" fill-opacity="0.35"/>
-        <circle cx="432" cy="42" r="8" fill="#9eb5a6"/>
-        <circle cx="584" cy="42" r="11" fill="#e58366"/>
-        <text x="48" y="72" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="12" font-family="Barlow Condensed, sans-serif">03</text>
-        <text x="176" y="72" text-anchor="middle" fill="#e58366" font-size="12" font-family="Barlow Condensed, sans-serif">07</text>
-        <text x="304" y="72" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="12" font-family="Barlow Condensed, sans-serif">09</text>
-        <text x="432" y="72" text-anchor="middle" fill="#9eb5a6" font-size="12" font-family="Barlow Condensed, sans-serif">10</text>
-        <text x="584" y="72" text-anchor="middle" fill="#e58366" font-size="12" font-family="Barlow Condensed, sans-serif">12</text>
-      </svg>
+  <section class="slide t0 is-active" data-step="0" aria-label="커버">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-blob" style="width:340px;height:340px;right:-120px;top:-90px;"></span>
+      <span class="deco-ring" style="width:180px;height:180px;left:-60px;bottom:90px;"></span>
     </div>
-    <div class="meta-line">
-      <span><strong>기간</strong> 2026.01 – 12</span>
-      <span><strong>주인공</strong> 손지영</span>
-      <span><strong>기록 기준</strong> 2026.12.27</span>
+    <div class="slide-inner">
+      <div class="cover-top">
+        <div class="cover-text">
+          <div class="eyebrow"><span>01 / COVER</span></div>
+          <div class="hero-year">20<span>26</span></div>
+        </div>
+        <div class="creature-wrap is-big" data-prop="wave" data-step="0">
+          <button type="button" class="creature-btn" aria-label="캐릭터 콕 찌르기"></button>
+          <div class="bubble" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <h1>한곳에 오래 있다 나와,<br>내 기준을 몸으로 확인한 한 해.</h1>
+      <p class="lead">
+        거창한 자랑 없이, 올해 실제로 지나온 자리와 만든 것, 그리고 내년으로 챙겨 갈 기준만 조용히 묶어 둔 연말 결산.
+      </p>
+      <div class="motif-wrap" aria-hidden="true">
+        <svg viewBox="0 0 640 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="8" y1="42" x2="632" y2="42" stroke="var(--ink)" stroke-opacity="0.22" stroke-width="2"/>
+          <circle cx="48" cy="42" r="7" fill="var(--ink)" fill-opacity="0.35"/>
+          <circle cx="156" cy="42" r="8" fill="var(--accent-ink)"/>
+          <circle cx="264" cy="42" r="7" fill="var(--ink)" fill-opacity="0.35"/>
+          <circle cx="372" cy="42" r="7" fill="var(--ink)" fill-opacity="0.35"/>
+          <circle cx="480" cy="42" r="8" fill="var(--ink)" fill-opacity="0.6"/>
+          <circle cx="592" cy="42" r="11" fill="var(--accent-ink)"/>
+          <text x="48" y="72" text-anchor="middle" fill="var(--ink)" fill-opacity="0.7" font-size="12" font-family="Barlow Condensed, sans-serif">03</text>
+          <text x="156" y="72" text-anchor="middle" fill="var(--accent-ink)" font-size="12" font-weight="700" font-family="Barlow Condensed, sans-serif">07</text>
+          <text x="264" y="72" text-anchor="middle" fill="var(--ink)" fill-opacity="0.7" font-size="12" font-family="Barlow Condensed, sans-serif">09</text>
+          <text x="372" y="72" text-anchor="middle" fill="var(--ink)" fill-opacity="0.7" font-size="12" font-family="Barlow Condensed, sans-serif">10</text>
+          <text x="480" y="72" text-anchor="middle" fill="var(--ink)" fill-opacity="0.7" font-size="12" font-family="Barlow Condensed, sans-serif">11</text>
+          <text x="592" y="72" text-anchor="middle" fill="var(--accent-ink)" font-size="12" font-weight="700" font-family="Barlow Condensed, sans-serif">12</text>
+        </svg>
+      </div>
+      <div class="meta-line">
+        <span><strong>기간</strong> 2026.01 – 12</span>
+        <span><strong>주인공</strong> 손지영</span>
+        <span><strong>기록 기준</strong> 2026.12.27</span>
+      </div>
     </div>
   </section>
 
   <!-- 02 NUMBERS -->
-  <section class="chapter" data-step="1">
-    <div class="chapter-index">02 / BY THE NUMBERS</div>
-    <h2>숫자로 보는 2026</h2>
-    <p class="lead">
-      지나갈 땐 정신없었는데, 꺼내 놓고 세어 보니 생각보다 촘촘하게 움직였어.
-    </p>
-    <div class="stat-grid">
-      <div class="stat-tile">
-        <div class="stat-num">4<small>곳</small></div>
-        <div class="stat-label">거쳐 온 정거장</div>
-        <div class="stat-sub">첫 회사 → 새 팀 → SeSAC 은평 → 단기 PM</div>
-      </div>
-      <div class="stat-tile">
-        <div class="stat-num">7~8<small>곳</small></div>
-        <div class="stat-label">하반기 면접 · 커피챗</div>
-        <div class="stat-sub">일과 병행하며 부딪힌 자리들</div>
-      </div>
-      <div class="stat-tile">
-        <div class="stat-num">15<small>+</small></div>
-        <div class="stat-label">누적 면접 · 커피챗</div>
-        <div class="stat-sub">이전 기록까지 합친 최소 확인분</div>
-      </div>
-      <div class="stat-tile">
-        <div class="stat-num">3<small>박4일</small></div>
-        <div class="stat-label">연말 제주 겨울 여행</div>
-        <div class="stat-sub">12/24 – 12/27 · 강풍과 눈 속 귀국</div>
-      </div>
+  <section class="slide t1" data-step="1" aria-label="숫자로 보는 2026">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-blob" style="width:300px;height:300px;left:-110px;top:-70px;background:#FFF6EC;opacity:.16;"></span>
+      <span class="deco-ring" style="width:200px;height:200px;right:-70px;bottom:120px;border-color:#191D1A;"></span>
     </div>
-    <div class="group-block">
-      <div class="group-label">2026년에 내 기분은 어땠나 (눌러서 남기기)</div>
-      <div class="mood-row">
-        <button type="button" class="mood-btn is-picked" data-key="mood_2026" data-val="치열했음">치열했음</button>
-        <button type="button" class="mood-btn" data-key="mood_2026" data-val="많이 배웠음">많이 배웠음</button>
-        <button type="button" class="mood-btn" data-key="mood_2026" data-val="진짜 힘들었음">진짜 힘들었음</button>
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="slide-head-text">
+          <div class="eyebrow"><span>02 / BY THE NUMBERS</span></div>
+          <h2>숫자로 보는 2026</h2>
+          <p class="lead">지나갈 땐 정신없었는데, 꺼내 놓고 세어 보니 생각보다 촘촘하게 움직였어.</p>
+        </div>
+        <div class="creature-wrap" data-prop="numbers" data-step="1">
+          <button type="button" class="creature-btn" aria-label="캐릭터 콕 찌르기"></button>
+          <div class="bubble" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-tile" style="--i:0">
+          <div class="stat-num"><span class="count" data-to="4">4</span><small>곳</small></div>
+          <div class="stat-label">거쳐 온 정거장</div>
+          <div class="stat-sub">첫 회사 → 새 팀 → SeSAC 은평 → 단기 PM</div>
+        </div>
+        <div class="stat-tile" style="--i:1">
+          <div class="stat-num"><span class="count" data-to="7" data-tail="~8">7~8</span><small>곳</small></div>
+          <div class="stat-label">하반기 면접 · 커피챗</div>
+          <div class="stat-sub">일과 병행하며 부딪힌 자리들</div>
+        </div>
+        <div class="stat-tile" style="--i:2">
+          <div class="stat-num"><span class="count" data-to="15" data-tail="+">15+</span></div>
+          <div class="stat-label">누적 면접 · 커피챗</div>
+          <div class="stat-sub">이전 기록까지 합친 최소 확인분</div>
+        </div>
+        <div class="stat-tile" style="--i:3">
+          <div class="stat-num"><span class="count" data-to="3">3</span><small>박4일</small></div>
+          <div class="stat-label">연말 제주 겨울 여행</div>
+          <div class="stat-sub">12/24 – 12/27 · 강풍과 눈 속 귀국</div>
+        </div>
+      </div>
+      <div class="group-block">
+        <div class="group-label">2026년에 내 기분은 어땠나 (눌러서 남기기)</div>
+        <div class="mood-row">
+          <button type="button" class="mood-btn is-picked" data-key="mood_2026" data-val="치열했음" aria-pressed="true">치열했음</button>
+          <button type="button" class="mood-btn" data-key="mood_2026" data-val="많이 배웠음" aria-pressed="false">많이 배웠음</button>
+          <button type="button" class="mood-btn" data-key="mood_2026" data-val="진짜 힘들었음" aria-pressed="false">진짜 힘들었음</button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 03 TIMELINE -->
-  <section class="chapter" data-step="2">
-    <div class="chapter-index">03 / TIMELINE</div>
-    <h2>월별로 훑는 2026</h2>
-    <p class="lead">
-      압축판처럼 바빴던 한 해의 큰 장면들.
-    </p>
-    <div class="timeline">
-      <div class="tl-row">
-        <div class="tl-month">03</div>
-        <div>
-          <div class="tl-title">오래 머문 첫 자리를 떠나 새 팀 합류</div>
-          <div class="tl-desc">오래 머물렀던 첫 자리를 떠나 새 판으로 옮겼던 봄.</div>
+  <section class="slide t2" data-step="2" aria-label="월별로 훑는 2026">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-blob" style="width:320px;height:320px;right:-130px;top:-80px;"></span>
+      <span class="deco-ring" style="width:170px;height:170px;left:-50px;bottom:80px;"></span>
+    </div>
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="slide-head-text">
+          <div class="eyebrow"><span>03 / TIMELINE</span></div>
+          <h2>월별로 훑는 2026</h2>
+          <p class="lead">압축판처럼 바빴던 한 해의 큰 장면들.</p>
+        </div>
+        <div class="creature-wrap" data-prop="timeline" data-step="2">
+          <button type="button" class="creature-btn" aria-label="캐릭터 콕 찌르기"></button>
+          <div class="bubble" role="status" aria-live="polite"></div>
         </div>
       </div>
-      <div class="tl-row">
-        <div class="tl-month">07</div>
-        <div>
-          <div class="tl-title">예상치 못한 팀 정리 · SeSAC 은평 4기 시작</div>
-          <div class="tl-desc">갑작스러운 팀 정리를 겪고, 곧바로 데이터 분석 과정을 밟기 시작.</div>
+      <div class="timeline">
+        <div class="tl-row" style="--i:0">
+          <div class="tl-month">03</div>
+          <div>
+            <div class="tl-title">오래 머문 첫 자리를 떠나 새 팀 합류</div>
+            <div class="tl-desc">오래 머물렀던 첫 자리를 떠나 새 판으로 옮겼던 봄.</div>
+          </div>
         </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-month">09</div>
-        <div>
-          <div class="tl-title">SeSAC 수료 · 하반기 탐색 시작</div>
-          <div class="tl-desc">여러 팀과 커피챗·면접 진행.</div>
+        <div class="tl-row" style="--i:1">
+          <div class="tl-month">07</div>
+          <div>
+            <div class="tl-title">예상치 못한 팀 정리 · SeSAC 은평 4기 시작</div>
+            <div class="tl-desc">갑작스러운 팀 정리를 겪고, 곧바로 데이터 분석 과정을 밟기 시작.</div>
+          </div>
         </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-month">10</div>
-        <div>
-          <div class="tl-title">새로운 환경에서 PM 경험 시작</div>
-          <div class="tl-desc">숨 고르며 "나랑 맞는 팀" 기준 확인.</div>
+        <div class="tl-row" style="--i:2">
+          <div class="tl-month">09</div>
+          <div>
+            <div class="tl-title">SeSAC 수료 · 하반기 탐색 시작</div>
+            <div class="tl-desc">여러 팀과 커피챗·면접 진행.</div>
+          </div>
         </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-month">11</div>
-        <div>
-          <div class="tl-title">집중 면접 준비 · 깊은 대화로 일머리가 선명해진 한 달</div>
-          <div class="tl-desc">면접 준비에 집중하면서, 좋은 팀과의 깊은 대화로 일하는 기준이 또렷해졌어.</div>
+        <div class="tl-row" style="--i:3">
+          <div class="tl-month">10</div>
+          <div>
+            <div class="tl-title">새로운 환경에서 PM 경험 시작</div>
+            <div class="tl-desc">숨 고르며 "나랑 맞는 팀" 기준 확인.</div>
+          </div>
         </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-month">12</div>
-        <div>
-          <div class="tl-title">가장 길고 촘촘했던 12월</div>
-          <div class="tl-desc">연말 발표회 · 포트폴리오 정비 · 제주 3박 4일 · 다음 스텝 준비.</div>
+        <div class="tl-row" style="--i:4">
+          <div class="tl-month">11</div>
+          <div>
+            <div class="tl-title">집중 면접 준비 · 깊은 대화로 일머리가 선명해진 한 달</div>
+            <div class="tl-desc">면접 준비에 집중하면서, 좋은 팀과의 깊은 대화로 일하는 기준이 또렷해졌어.</div>
+          </div>
+        </div>
+        <div class="tl-row" style="--i:5">
+          <div class="tl-month">12</div>
+          <div>
+            <div class="tl-title">가장 길고 촘촘했던 12월</div>
+            <div class="tl-desc">연말 발표회 · 포트폴리오 정비 · 제주 3박 4일 · 다음 스텝 준비.</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 04 BUILT -->
-  <section class="chapter" data-step="3">
-    <div class="chapter-index">04 / WHAT I BUILT</div>
-    <h2>올해 직접 만든 것과 쌓은 것</h2>
-    <p class="lead">
-      올해 제일 뿌듯한 항목에 별표를 해 둔 목록이야. 별표는 눌러서 직접 바꿀 수 있어.
-    </p>
-    <div class="build-list">
-      <button type="button" class="build-item is-starred" data-key="star_portfolio">
-        <span class="star-dot">✓</span>
-        <span>
-          <span class="build-title">포트폴리오 사이트 직접 제작 · 배포</span>
-          <span class="build-desc">ji0ung.github.io/portfolio — 이미지·카피·화질까지 직접 검수하며 다듬음.</span>
-        </span>
-      </button>
-      <button type="button" class="build-item is-starred" data-key="star_numbers">
-        <span class="star-dot">✓</span>
-        <span>
-          <span class="build-title">프로젝트 수치 원장 · 회고 아카이브</span>
-          <span class="build-desc">모수·분모·분자·한계까지 정리해 근거로 말할 수 있는 자료 축적.</span>
-        </span>
-      </button>
-      <button type="button" class="build-item is-starred" data-key="star_sesac">
-        <span class="star-dot">✓</span>
-        <span>
-          <span class="build-title">SeSAC 은평 4기 데이터 분석 수료</span>
-          <span class="build-desc">7~9월, 공백기를 흐리지 않고 데이터 무기를 새로 다짐.</span>
-        </span>
-      </button>
-      <button type="button" class="build-item is-starred" data-key="star_speech">
-        <span class="star-dot">✓</span>
-        <span>
-          <span class="build-title">도화스피치 연말 발표회 · 일본어 · 훈련 당번</span>
-          <span class="build-desc">말하기와 외부 활동까지 놓치지 않고 끝까지 완주.</span>
-        </span>
-      </button>
-      <button type="button" class="build-item is-starred" data-key="star_trip">
-        <span class="star-dot">✓</span>
-        <span>
-          <span class="build-title">제주 3박 4일 겨울 여행 완주</span>
-          <span class="build-desc">강풍·눈 예보 속에서도 12/24–27 무사 귀국.</span>
-        </span>
-      </button>
+  <section class="slide t3" data-step="3" aria-label="올해 직접 만든 것과 쌓은 것">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-blob" style="width:300px;height:300px;left:-120px;top:-70px;"></span>
+      <span class="deco-ring" style="width:190px;height:190px;right:-60px;bottom:90px;"></span>
     </div>
-    <div class="hint-note">별표는 눌러서 직접 바꿀 수 있어. 바꾼 내용은 이 브라우저에만 저장돼.</div>
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="slide-head-text">
+          <div class="eyebrow"><span>04 / WHAT I BUILT</span></div>
+          <h2>올해 직접 만든 것과 쌓은 것</h2>
+          <p class="lead">올해 제일 뿌듯한 항목에 별표를 해 둔 목록이야. 별표는 눌러서 직접 바꿀 수 있어.</p>
+        </div>
+        <div class="creature-wrap" data-prop="built" data-step="3">
+          <button type="button" class="creature-btn" aria-label="캐릭터 콕 찌르기"></button>
+          <div class="bubble" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="build-list">
+        <button type="button" class="build-item is-starred" data-key="star_portfolio" aria-pressed="true">
+          <span class="star-dot">✓</span>
+          <span>
+            <span class="build-title">포트폴리오 사이트 직접 제작 · 배포</span>
+            <span class="build-desc">ji0ung.github.io/portfolio — 이미지·카피·화질까지 직접 검수하며 다듬음.</span>
+          </span>
+        </button>
+        <button type="button" class="build-item is-starred" data-key="star_numbers" aria-pressed="true">
+          <span class="star-dot">✓</span>
+          <span>
+            <span class="build-title">프로젝트 수치 원장 · 회고 아카이브</span>
+            <span class="build-desc">모수·분모·분자·한계까지 정리해 근거로 말할 수 있는 자료 축적.</span>
+          </span>
+        </button>
+        <button type="button" class="build-item is-starred" data-key="star_sesac" aria-pressed="true">
+          <span class="star-dot">✓</span>
+          <span>
+            <span class="build-title">SeSAC 은평 4기 데이터 분석 수료</span>
+            <span class="build-desc">7~9월, 공백기를 흐리지 않고 데이터 무기를 새로 다짐.</span>
+          </span>
+        </button>
+        <button type="button" class="build-item is-starred" data-key="star_speech" aria-pressed="true">
+          <span class="star-dot">✓</span>
+          <span>
+            <span class="build-title">도화스피치 연말 발표회 · 일본어 · 훈련 당번</span>
+            <span class="build-desc">말하기와 외부 활동까지 놓치지 않고 끝까지 완주.</span>
+          </span>
+        </button>
+        <button type="button" class="build-item is-starred" data-key="star_trip" aria-pressed="true">
+          <span class="star-dot">✓</span>
+          <span>
+            <span class="build-title">제주 3박 4일 겨울 여행 완주</span>
+            <span class="build-desc">강풍·눈 예보 속에서도 12/24–27 무사 귀국.</span>
+          </span>
+        </button>
+      </div>
+      <div class="hint-note">별표는 눌러서 직접 바꿀 수 있어. 바꾼 내용은 이 브라우저에만 저장돼.</div>
+    </div>
   </section>
 
   <!-- 05 COMPASS -->
-  <section class="chapter" data-step="4">
-    <div class="chapter-index">05 / MY COMPASS</div>
-    <h2>올해 알게 된 내 기준</h2>
-    <p class="lead">
-      면접을 많이 보고 여러 회사를 겪으면서, 이제는 2027년에 고를 기준이 훨씬 또렷해졌어. 공감되는 걸 눌러 둬.
-    </p>
-
-    <div class="group-block">
-      <div class="group-label warn">확실히 싫어하는 것</div>
-      <div class="chip-row">
-        <button type="button" class="chip is-picked" data-key="dis_clique">친목 · 파벌 · 사일로</button>
-        <button type="button" class="chip is-picked" data-key="dis_notice">눈치 보는 분위기</button>
-        <button type="button" class="chip is-picked" data-key="dis_vague">말과 계약이 다른 것</button>
-        <button type="button" class="chip is-picked" data-key="dis_boring">단조로운 반복 마감</button>
-      </div>
+  <section class="slide t4" data-step="4" aria-label="올해 알게 된 내 기준">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-blob" style="width:320px;height:320px;right:-120px;top:-80px;"></span>
+      <span class="deco-ring" style="width:170px;height:170px;left:-50px;bottom:90px;"></span>
     </div>
-
-    <div class="group-block">
-      <div class="group-label">확실히 좋아하는 것</div>
-      <div class="chip-row">
-        <button type="button" class="chip is-picked" data-key="like_lead">직접 판 짜기</button>
-        <button type="button" class="chip is-picked" data-key="like_talk">말 통하는 팀</button>
-        <button type="button" class="chip is-picked" data-key="like_num">숫자로 보이는 기여</button>
-        <button type="button" class="chip is-picked" data-key="like_learn">새로운 거 배우기</button>
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="slide-head-text">
+          <div class="eyebrow"><span>05 / MY COMPASS</span></div>
+          <h2>올해 알게 된 내 기준</h2>
+          <p class="lead">면접을 많이 보고 여러 회사를 겪으면서, 이제는 2027년에 고를 기준이 훨씬 또렷해졌어. 공감되는 걸 눌러 둬.</p>
+        </div>
+        <div class="creature-wrap" data-prop="compass" data-step="4">
+          <button type="button" class="creature-btn" aria-label="캐릭터 콕 찌르기"></button>
+          <div class="bubble" role="status" aria-live="polite"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="group-block">
-      <div class="group-label">내 진짜 무기</div>
-      <div class="chip-row">
-        <button type="button" class="chip is-picked" data-key="str_design">디자인 · 소재 감각</button>
-        <button type="button" class="chip is-picked" data-key="str_crm">CRM · 콘텐츠 기획</button>
-        <button type="button" class="chip is-picked" data-key="str_ux">UX · 전환 흐름</button>
-        <button type="button" class="chip is-picked" data-key="str_judge">상황 읽는 실행 판단</button>
+      <div class="group-block">
+        <div class="group-label warn">확실히 싫어하는 것</div>
+        <div class="chip-row">
+          <button type="button" class="chip is-picked" data-key="dis_clique" aria-pressed="true">친목 · 파벌 · 사일로</button>
+          <button type="button" class="chip is-picked" data-key="dis_notice" aria-pressed="true">눈치 보는 분위기</button>
+          <button type="button" class="chip is-picked" data-key="dis_vague" aria-pressed="true">말과 계약이 다른 것</button>
+          <button type="button" class="chip is-picked" data-key="dis_boring" aria-pressed="true">단조로운 반복 마감</button>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-label">확실히 좋아하는 것</div>
+        <div class="chip-row">
+          <button type="button" class="chip is-picked" data-key="like_lead" aria-pressed="true">직접 판 짜기</button>
+          <button type="button" class="chip is-picked" data-key="like_talk" aria-pressed="true">말 통하는 팀</button>
+          <button type="button" class="chip is-picked" data-key="like_num" aria-pressed="true">숫자로 보이는 기여</button>
+          <button type="button" class="chip is-picked" data-key="like_learn" aria-pressed="true">새로운 거 배우기</button>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-label">내 진짜 무기</div>
+        <div class="chip-row">
+          <button type="button" class="chip is-picked" data-key="str_design" aria-pressed="true">디자인 · 소재 감각</button>
+          <button type="button" class="chip is-picked" data-key="str_crm" aria-pressed="true">CRM · 콘텐츠 기획</button>
+          <button type="button" class="chip is-picked" data-key="str_ux" aria-pressed="true">UX · 전환 흐름</button>
+          <button type="button" class="chip is-picked" data-key="str_judge" aria-pressed="true">상황 읽는 실행 판단</button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 06 MY NOTES -->
-  <section class="chapter" data-step="5">
-    <div class="chapter-index">06 / MY NOTES</div>
-    <h2>직접 채우는 빈칸</h2>
-    <p class="lead">
-      기억 못 하는 소소한 하루나 속마음은 직접 적어 두면 여기 남아. 고친 내용은 이 브라우저에만 저장돼.
-    </p>
-    <div class="field-group">
-      <div class="field">
-        <label for="note_best_choice">올해 제일 잘한 선택 한 줄</label>
-        <textarea id="note_best_choice" data-key="note_best_choice" placeholder="예: 새 환경에서 숨 고르며 내 기준을 확인한 것">오래 머문 자리를 떠난 날</textarea>
+  <section class="slide t5" data-step="5" aria-label="직접 채우는 빈칸">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-blob" style="width:320px;height:320px;right:-130px;top:-80px;"></span>
+      <span class="deco-ring" style="width:170px;height:170px;left:-50px;bottom:90px;border-color:#FFD166;opacity:.2;"></span>
+    </div>
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="slide-head-text">
+          <div class="eyebrow"><span>06 / MY NOTES</span></div>
+          <h2>직접 채우는 빈칸</h2>
+          <p class="lead">기억 못 하는 소소한 하루나 속마음은 직접 적어 두면 여기 남아. 고친 내용은 이 브라우저에만 저장돼.</p>
+        </div>
+        <div class="creature-wrap" data-prop="notes" data-step="5">
+          <button type="button" class="creature-btn" aria-label="캐릭터 콕 찌르기"></button>
+          <div class="bubble" role="status" aria-live="polite"></div>
+        </div>
       </div>
-      <div class="field">
-        <label for="note_fav_day">올해 제일 아끼는 하루나 기억</label>
-        <textarea id="note_fav_day" data-key="note_fav_day" placeholder="예: 말이 잘 통하는 팀과 오래 대화한 날">말이 잘 통하는 팀과 대화한 날</textarea>
-      </div>
-      <div class="field">
-        <label for="note_2027_wish">2027년에 꼭 해보고 싶은 3가지</label>
-        <textarea id="note_2027_wish" data-key="note_2027_wish" placeholder="1. &#10;2. &#10;3. ">1. 시간 될 때 몽골 가기
+      <div class="field-group">
+        <div class="field">
+          <label for="note_best_choice">올해 제일 잘한 선택 한 줄</label>
+          <textarea id="note_best_choice" data-key="note_best_choice" placeholder="예: 새 환경에서 숨 고르며 내 기준을 확인한 것">오래 머문 자리를 떠난 날</textarea>
+        </div>
+        <div class="field">
+          <label for="note_fav_day">올해 제일 아끼는 하루나 기억</label>
+          <textarea id="note_fav_day" data-key="note_fav_day" placeholder="예: 말이 통하는 팀과 오래 대화한 날">말이 통하는 팀과 대화한 날</textarea>
+        </div>
+        <div class="field">
+          <label for="note_2027_wish">2027년에 꼭 해보고 싶은 3가지</label>
+          <textarea id="note_2027_wish" data-key="note_2027_wish" placeholder="1. &#10;2. &#10;3. ">1. 시간 될 때 몽골 가기
 2. 잘 흘러가기
 3. 행복하기 · 살 빼기</textarea>
+        </div>
+        <div class="field">
+          <label for="note_to_me">2026년의 나한테 한 마디</label>
+          <input type="text" id="note_to_me" data-key="note_to_me" placeholder="고생했다, 진짜로." value="내년엔 정착하자">
+        </div>
       </div>
-      <div class="field">
-        <label for="note_to_me">2026년의 나한테 한 마디</label>
-        <input type="text" id="note_to_me" data-key="note_to_me" placeholder="고생했다, 진짜로." value="내년엔 정착하자">
-      </div>
+      <div class="save-status" id="saveStatus"></div>
     </div>
-    <div class="save-status" id="saveStatus"></div>
   </section>
 
   <!-- 07 OUTRO -->
-  <section class="chapter" data-step="6">
-    <div class="chapter-index">07 / NEXT: 2027</div>
-    <h2>환승 통로의 끝자락에서</h2>
-    <div class="outro-box">
-      <p>
-        2026년은 유독 마음이 먼저 뜨고 지치던 해였어. 그래도 안 맞는 옷은 벗어 던지고,
-        새로운 무기를 챙겨서, 내 기준을 또렷하게 적어 둔 채 연말까지 왔다.
-      </p>
-      <p>
-        2027년에는 남의 기준에 맞추느라 기운 빼기보다,
-        내 이름으로 첫 결과물을 차곡차곡 쌓는 한 해가 되길.
-      </p>
+  <section class="slide t6" data-step="6" aria-label="2027을 향해">
+    <div class="deco" aria-hidden="true">
+      <span class="deco-blob" style="width:340px;height:340px;left:-130px;top:-90px;background:#FFD166;opacity:.1;"></span>
+      <span class="deco-ring" style="width:200px;height:200px;right:-70px;bottom:110px;border-color:#FFD166;opacity:.16;"></span>
     </div>
-    <button type="button" class="prompt-btn" id="backToStart">처음으로 돌아가기</button>
-    <div>
-      <a class="outro-link" href="https://ji0ung.github.io/portfolio/" target="_blank" rel="noopener">포트폴리오 보기 →</a>
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="slide-head-text">
+          <div class="eyebrow"><span>07 / NEXT: 2027</span></div>
+          <h2>환승 통로의 끝자락에서</h2>
+        </div>
+        <div class="creature-wrap" data-prop="party" data-step="6">
+          <button type="button" class="creature-btn" aria-label="캐릭터 콕 찌르기"></button>
+          <div class="bubble" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="outro-box">
+        <p>
+          2026년은 유독 마음이 먼저 뜨고 지치던 해였어. 그래도 안 맞는 옷은 벗어 던지고,
+          새로운 무기를 챙겨서, 내 기준을 또렷하게 적어 둔 채 연말까지 왔다.
+        </p>
+        <p>
+          2027년에는 남의 기준에 맞추느라 기운 빼기보다,
+          내 이름으로 첫 결과물을 차곡차곡 쌓는 한 해가 되길.
+        </p>
+      </div>
+
+      <div class="poster" aria-label="2026 요약 카드">
+        <div class="poster-card">
+          <div class="poster-top">
+            <span class="poster-tag">2026 WRAPPED</span>
+            <span class="poster-year">2026</span>
+          </div>
+          <div class="p-mood">올해 기분: <strong id="posterMood">치열했음</strong></div>
+          <div class="p-arch">
+            <span class="p-label">2026 아키타입</span>
+            <strong class="p-arch-name">판 짜는 올라운더</strong>
+            <span class="p-arch-sub">직접 판 짜기 · 말 통하는 팀 · 숫자로 보이는 기여</span>
+          </div>
+          <div class="p-stats">
+            <span class="p-badge"><b>4곳</b> 거쳐 온 정거장</span>
+            <span class="p-badge"><b>7~8곳</b> 하반기 면접·커피챗</span>
+            <span class="p-badge"><b>15+</b> 누적 면접·커피챗</span>
+            <span class="p-badge"><b>3박 4일</b> 제주 겨울 여행</span>
+          </div>
+          <div class="p-wish">
+            <span class="p-label">2027 버킷리스트</span>
+            <ol id="posterWishes" class="p-wishes">
+              <li>시간 될 때 몽골 가기</li>
+              <li>잘 흘러가기</li>
+              <li>행복하기 · 살 빼기</li>
+            </ol>
+          </div>
+          <div class="p-note-wrap">
+            <span class="p-label">2026년의 나한테 한 마디</span>
+            <div class="p-note">“<span id="posterNote">내년엔 정착하자</span>”</div>
+          </div>
+          <div class="poster-foot">2026 RECAP · 손지영</div>
+        </div>
+      </div>
+
+      <div class="outro-actions">
+        <button type="button" class="btn btn-primary" id="confettiBtn">폭죽 터뜨리기</button>
+        <button type="button" class="btn btn-ghost" id="backToStart">처음으로 돌아가기</button>
+      </div>
+      <div class="outro-link-wrap">
+        <a class="outro-link" href="https://ji0ung.github.io/portfolio/" target="_blank" rel="noopener">포트폴리오 보기 →</a>
+      </div>
     </div>
   </section>
 </main>
 
 <nav class="dock" aria-label="리캡 이동">
   <div class="dock-inner">
-    <button type="button" class="nav-btn" id="prevBtn">이전</button>
-    <div class="dots" id="dots"></div>
-    <button type="button" class="nav-btn primary" id="nextBtn">다음</button>
+    <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+    <div class="dock-label" id="dockLabel"><b>01 / 07</b><span>COVER</span></div>
+    <button type="button" class="nav-btn primary" id="nextBtn">다음 →</button>
   </div>
 </nav>
 
 <script>
 (function() {
-  const chapters = Array.from(document.querySelectorAll('.chapter'));
-  const dotsWrap = document.getElementById('dots');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const progressFill = document.getElementById('progressFill');
-  const modeToggle = document.getElementById('modeToggle');
-  const saveStatus = document.getElementById('saveStatus');
-  const total = chapters.length;
-  let step = 0;
+  'use strict';
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var body = document.body;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var slideNames = ['COVER', 'NUMBERS', 'TIMELINE', 'BUILT', 'COMPASS', 'NOTES', '2027'];
+  var themeColors = ['#F6EFE4', '#FF6B4A', '#173B2E', '#F7E396', '#C9C2F5', '#1C2430', '#141715'];
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  var segsWrap = document.getElementById('segments');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var dockLabel = document.getElementById('dockLabel');
+  var modeToggle = document.getElementById('modeToggle');
+  var deckEl = document.getElementById('deck');
+  var saveStatus = document.getElementById('saveStatus');
+  var slideNumbers = slides[1];
+
+  var step = 0;
+  var deckMode = true;
 
   try {
-    const savedStep = Number(sessionStorage.getItem('recap_step'));
-    if (!Number.isNaN(savedStep) && savedStep >= 0 && savedStep < total) step = savedStep;
+    var savedStep = Number(sessionStorage.getItem('recap_step'));
+    if (!isNaN(savedStep) && savedStep >= 0 && savedStep < total) step = savedStep;
   } catch (e) {}
 
-  chapters.forEach((_, i) => {
-    const b = document.createElement('button');
+  /* ============ Segmented story progress ============ */
+  slides.forEach(function(_, i) {
+    var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'dot' + (i === step ? ' is-active' : '');
-    b.setAttribute('aria-label', (i + 1) + '번째 장으로 이동');
-    b.addEventListener('click', () => go(i));
-    dotsWrap.appendChild(b);
+    b.className = 'seg';
+    b.setAttribute('aria-label', (i + 1) + '번째 장 · ' + slideNames[i]);
+    b.innerHTML = '<span class="seg-track"><span class="seg-fill"></span></span>';
+    b.addEventListener('click', function() { go(i); });
+    segsWrap.appendChild(b);
   });
+  var segs = Array.prototype.slice.call(segsWrap.children);
 
   function render() {
-    chapters.forEach((el, i) => el.classList.toggle('is-active', i === step));
-    Array.from(dotsWrap.children).forEach((el, i) => el.classList.toggle('is-active', i === step));
+    slides.forEach(function(el, i) { el.classList.toggle('is-active', i === step); });
+    body.className = 'theme-' + step + (deckMode ? ' deck-mode' : '');
+    segs.forEach(function(el, i) {
+      el.classList.toggle('is-past', i < step);
+      el.classList.toggle('is-active', i === step);
+      if (i === step) el.setAttribute('aria-current', 'step');
+      else el.removeAttribute('aria-current');
+    });
     prevBtn.disabled = step === 0;
-    nextBtn.textContent = step === total - 1 ? '처음으로' : '다음';
-    progressFill.style.width = (((step + 1) / total) * 100) + '%';
+    nextBtn.textContent = step === total - 1 ? '처음으로' : '다음 →';
+    dockLabel.innerHTML = '<b>' + String(step + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0') + '</b><span>' + slideNames[step] + '</span>';
+    if (metaTheme) metaTheme.setAttribute('content', themeColors[step]);
+  }
+
+  function afterEnter() {
+    if (step === 1) playNumbers();
   }
 
   function go(next) {
-    step = (next + total) % total;
+    step = ((next % total) + total) % total;
     try { sessionStorage.setItem('recap_step', String(step)); } catch (e) {}
-    if (!document.body.classList.contains('deck-mode')) {
-      chapters[step].scrollIntoView({ behavior: 'smooth', block: 'start' });
-      render();
-      return;
-    }
     render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (deckMode) {
+      window.scrollTo(0, 0);
+    } else {
+      slides[step].scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    afterEnter();
   }
 
-  prevBtn.addEventListener('click', () => { if (step > 0) go(step - 1); });
-  nextBtn.addEventListener('click', () => { go(step + 1); });
-  const backToStart = document.getElementById('backToStart');
-  if (backToStart) backToStart.addEventListener('click', () => go(0));
+  prevBtn.addEventListener('click', function() { if (step > 0) go(step - 1); });
+  nextBtn.addEventListener('click', function() { go(step + 1); });
 
-  modeToggle.addEventListener('click', () => {
-    const isDeck = document.body.classList.toggle('deck-mode');
-    modeToggle.textContent = isDeck ? '전체 펼치기' : '한 장씩 보기';
-    if (!isDeck) {
-      progressFill.style.width = '100%';
+  var backToStart = document.getElementById('backToStart');
+  if (backToStart) backToStart.addEventListener('click', function() { go(0); });
+
+  modeToggle.addEventListener('click', function() {
+    deckMode = !deckMode;
+    modeToggle.textContent = deckMode ? '전체 펼치기' : '한 장씩 보기';
+    modeToggle.setAttribute('aria-pressed', String(!deckMode));
+    render();
+    if (deckMode) {
+      window.scrollTo(0, 0);
+      afterEnter();
     } else {
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      slides[step].scrollIntoView({ block: 'start' });
     }
   });
 
-  // Restore saved localStorage values (never write on load!)
-  function restore() {
-    document.querySelectorAll('.build-item').forEach((btn) => {
-      const k = btn.dataset.key;
-      try {
-        const saved = localStorage.getItem(k);
-        if (saved === '0') btn.classList.remove('is-starred');
-        else if (saved === '1') btn.classList.add('is-starred');
-      } catch (e) {}
-      btn.addEventListener('click', () => {
-        const on = btn.classList.toggle('is-starred');
-        try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) {}
-      });
-    });
-
-    document.querySelectorAll('.chip').forEach((btn) => {
-      const k = btn.dataset.key;
-      try {
-        const saved = localStorage.getItem(k);
-        if (saved === '0') btn.classList.remove('is-picked');
-        else if (saved === '1') btn.classList.add('is-picked');
-      } catch (e) {}
-      btn.addEventListener('click', () => {
-        const on = btn.classList.toggle('is-picked');
-        try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) {}
-      });
-    });
-
-    const moodBtns = Array.from(document.querySelectorAll('.mood-btn'));
-    try {
-      const savedMood = localStorage.getItem('mood_2026');
-      if (savedMood) {
-        moodBtns.forEach((b) => b.classList.toggle('is-picked', b.dataset.val === savedMood));
+  /* ============ Expanded-mode scroll spy ============ */
+  var scrollTick = false;
+  window.addEventListener('scroll', function() {
+    if (deckMode || scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function() {
+      scrollTick = false;
+      var mid = window.innerHeight * 0.42;
+      var cur = 0;
+      for (var i = 0; i < total; i++) {
+        var r = slides[i].getBoundingClientRect();
+        if (r.top <= mid && r.bottom > mid) { cur = i; break; }
       }
-    } catch (e) {}
-    moodBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        moodBtns.forEach((b) => b.classList.remove('is-picked'));
-        btn.classList.add('is-picked');
-        try { localStorage.setItem('mood_2026', btn.dataset.val); } catch (e) {}
-      });
+      if (cur !== step) {
+        step = cur;
+        try { sessionStorage.setItem('recap_step', String(step)); } catch (e) {}
+        render();
+        afterEnter();
+      }
     });
+  }, { passive: true });
 
-    let saveTimer = null;
-    document.querySelectorAll('textarea[data-key], input[data-key]').forEach((el) => {
-      const k = el.dataset.key;
-      try {
-        const v = localStorage.getItem(k);
-        if (v !== null) el.value = v;
-      } catch (e) {}
-      el.addEventListener('input', () => {
-        try { localStorage.setItem(k, el.value); } catch (e) {}
-        saveStatus.textContent = '방금 자동 저장했어';
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => { saveStatus.textContent = ''; }, 1800);
+  /* ============ Keyboard arrows ============ */
+  document.addEventListener('keydown', function(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(step + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); if (step > 0) go(step - 1); }
+  });
+
+  /* ============ Touch swipe (deck mode only) ============ */
+  var touchStart = null;
+  deckEl.addEventListener('touchstart', function(e) {
+    if (!deckMode || e.touches.length !== 1) { touchStart = null; return; }
+    var t = e.target;
+    if (t && t.closest && t.closest('textarea, input, button, a, [data-noswipe]')) { touchStart = null; return; }
+    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  deckEl.addEventListener('touchend', function(e) {
+    if (!touchStart) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchStart.x;
+    var dy = t.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (dx < 0) go(step + 1);
+    else if (step > 0) go(step - 1);
+  }, { passive: true });
+  deckEl.addEventListener('touchcancel', function() { touchStart = null; }, { passive: true });
+
+  /* ============ Count-up numbers ============ */
+  var countToken = 0;
+  function playNumbers() {
+    if (!slideNumbers) return;
+    countToken++;
+    var token = countToken;
+    var els = Array.prototype.slice.call(slideNumbers.querySelectorAll('.count'));
+    slideNumbers.classList.remove('is-entered');
+    void slideNumbers.offsetWidth;
+    slideNumbers.classList.add('is-entered');
+
+    if (reduced.matches) {
+      els.forEach(function(el) { el.textContent = el.dataset.to + (el.dataset.tail || ''); });
+      return;
+    }
+    els.forEach(function(el) { el.textContent = '0'; });
+
+    var start = performance.now();
+    var dur = 950;
+    function frame(now) {
+      if (token !== countToken) return;
+      var done = true;
+      els.forEach(function(el, i) {
+        var p = Math.min(1, Math.max(0, (now - start - i * 110) / dur));
+        var e = 1 - Math.pow(1 - p, 3);
+        var to = Number(el.dataset.to);
+        var v = Math.round(to * e);
+        el.textContent = p >= 1 ? (to + (el.dataset.tail || '')) : String(v);
+        if (p < 1) done = false;
       });
+      if (!done) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ============ Particle micro-bursts ============ */
+  var PARTICLE_SVGS = [
+    '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2 0 3.7 1 5.3 3 1.6-2 3.3-3 5.3-3 3.7 0 5.8 3.8 4.3 7.3C19.5 16.3 12 21 12 21z" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.1 6 20.4l1.3-6.7-5-4.7 6.8-.8z" fill="currentColor"/></svg>'
+  ];
+  var PARTICLE_COLORS = ['#FF5D3A', '#FFD166', '#FF8FA3', '#C9C2F5', '#E8F3B8', '#FFF6EC'];
+  var fxLayer = document.getElementById('fxLayer');
+
+  function burstAt(anchor, n) {
+    if (reduced.matches || !fxLayer) return;
+    var r = anchor.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height * 0.42;
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement('span');
+      el.className = 'fx-particle';
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.color = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+      el.style.setProperty('--sz', (10 + Math.random() * 8).toFixed(1) + 'px');
+      el.innerHTML = PARTICLE_SVGS[Math.floor(Math.random() * PARTICLE_SVGS.length)];
+      fxLayer.appendChild(el);
+      var ang = (-Math.PI / 2) + (Math.random() - 0.5) * Math.PI * 1.6;
+      var dist = 42 + Math.random() * 46;
+      var dx = Math.cos(ang) * dist;
+      var dy = Math.sin(ang) * dist - 10;
+      var rot = (Math.random() - 0.5) * 200;
+      var dur = 620 + Math.random() * 320;
+      var anim = el.animate([
+        { transform: 'translate(-50%, -50%) scale(.3) rotate(0deg)', opacity: 0 },
+        { transform: 'translate(calc(-50% + ' + (dx * 0.55).toFixed(1) + 'px), calc(-50% + ' + (dy * 0.75).toFixed(1) + 'px)) scale(1.15) rotate(' + (rot * 0.6).toFixed(0) + 'deg)', opacity: 1, offset: 0.45 },
+        { transform: 'translate(calc(-50% + ' + dx.toFixed(1) + 'px), calc(-50% + ' + (dy + 18).toFixed(1) + 'px)) scale(.4) rotate(' + rot.toFixed(0) + 'deg)', opacity: 0 }
+      ], { duration: dur, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+      anim.onfinish = (function(node) { return function() { if (node.parentNode) node.parentNode.removeChild(node); }; })(el);
+    }
+  }
+
+  /* ============ Creature character ============ */
+  function creatureSVG(prop) {
+    var p = prop || 'wave';
+    var excited = p === 'numbers';
+    var erx = excited ? 14 : 13;
+    var ery = excited ? 18 : 16;
+    var hi = excited ? 5.6 : 5;
+
+    function sparkle(x, y, s, fill) {
+      return '<path d="M' + x + ' ' + (y - s) +
+        ' Q' + (x + s * 0.16) + ' ' + (y - s * 0.16) + ' ' + (x + s) + ' ' + y +
+        ' Q' + (x + s * 0.16) + ' ' + (y + s * 0.16) + ' ' + x + ' ' + (y + s) +
+        ' Q' + (x - s * 0.16) + ' ' + (y + s * 0.16) + ' ' + (x - s) + ' ' + y +
+        ' Q' + (x - s * 0.16) + ' ' + (y - s * 0.16) + ' ' + x + ' ' + (y - s) +
+        ' Z" fill="' + fill + '" stroke="var(--cr-line)" stroke-width="3.5" stroke-linejoin="round"/>';
+    }
+
+    var L_ARM = '<ellipse cx="40" cy="140" rx="11" ry="19" transform="rotate(25 40 140)" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>';
+    var R_ARM = '<ellipse cx="180" cy="140" rx="11" ry="19" transform="rotate(-25 180 140)" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>';
+    var R_UP_OPEN = '<g class="cr-arm-wave"><ellipse cx="192" cy="104" rx="10" ry="22" transform="rotate(32 192 104)" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/><circle cx="202" cy="82" r="10" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/><path d="M214 58 q10 5 13 15" fill="none" stroke="var(--cr-line)" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M217 76 q6 3 8 9" fill="none" stroke="var(--cr-line)" stroke-width="4" stroke-linecap="round" opacity=".4"/></g>';
+    var R_UP = '<ellipse cx="192" cy="104" rx="10" ry="22" transform="rotate(32 192 104)" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/><circle cx="202" cy="82" r="10" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>';
+    var L_UP = '<ellipse cx="28" cy="104" rx="10" ry="22" transform="rotate(-32 28 104)" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/><circle cx="18" cy="82" r="10" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>';
+
+    var SMILE = '<path d="M101 138 Q110 147 119 138" fill="none" stroke="var(--cr-line)" stroke-width="4.5" stroke-linecap="round"/>';
+    var OPEN = '<ellipse cx="110" cy="142" rx="8" ry="9.5" fill="var(--cr-line)"/><ellipse cx="110" cy="146" rx="4.5" ry="3.5" fill="#FF8FA3"/>';
+
+    var back = L_ARM + R_ARM;
+    var front = '';
+    var mouth = SMILE;
+    var topHat = '';
+
+    if (p === 'wave') {
+      back = L_ARM + R_UP_OPEN;
+    } else if (p === 'numbers') {
+      mouth = OPEN;
+      front = '<g class="cr-calc">' +
+        '<rect x="10" y="146" width="52" height="62" rx="12" fill="var(--cr-accent)" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '<rect x="19" y="155" width="34" height="13" rx="4" fill="#FFF6EC" stroke="var(--cr-line)" stroke-width="3.5"/>' +
+        '<circle cx="24" cy="180" r="4" fill="var(--cr-line)"/><circle cx="38" cy="180" r="4" fill="var(--cr-line)"/><circle cx="52" cy="180" r="4" fill="var(--cr-line)"/>' +
+        '<circle cx="24" cy="194" r="4" fill="var(--cr-line)"/><circle cx="38" cy="194" r="4" fill="var(--cr-line)"/><circle cx="52" cy="194" r="4" fill="var(--cr-line)"/>' +
+        '</g>' +
+        '<circle cx="58" cy="170" r="11" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>' +
+        sparkle(30, 46, 11, 'var(--cr-accent)') +
+        sparkle(190, 36, 9, 'var(--cr-accent)') +
+        sparkle(202, 128, 7, 'var(--cr-accent)');
+    } else if (p === 'timeline') {
+      back = L_ARM + R_ARM +
+        '<rect x="4" y="86" width="40" height="72" rx="16" fill="var(--cr-accent)" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '<path d="M12 118 h24" stroke="var(--cr-line)" stroke-width="4" stroke-linecap="round" opacity=".45"/>';
+      front = '<path d="M48 148 Q110 174 176 148" fill="none" stroke="var(--cr-line)" stroke-width="6" stroke-linecap="round" opacity=".22"/>' +
+        '<g class="cr-flag">' +
+        '<line x1="188" y1="64" x2="188" y2="142" stroke="var(--cr-line)" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M188 66 l42 12 -42 15 z" fill="var(--cr-accent)" stroke="var(--cr-line)" stroke-width="5" stroke-linejoin="round"/>' +
+        '<circle cx="188" cy="140" r="11" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '</g>';
+    } else if (p === 'built') {
+      back = L_ARM + R_UP;
+      mouth = '<ellipse cx="110" cy="142" rx="7.5" ry="8.5" fill="var(--cr-line)"/><ellipse cx="110" cy="146" rx="4" ry="3" fill="#FF8FA3"/>';
+      topHat = '<path d="M110 8 L136 58 L84 58 Z" fill="var(--cr-accent)" stroke="var(--cr-line)" stroke-width="5" stroke-linejoin="round"/>' +
+        '<circle cx="110" cy="8" r="8" fill="var(--cr-belly)" stroke="var(--cr-line)" stroke-width="4"/>' +
+        '<circle cx="104" cy="42" r="3.5" fill="var(--cr-line)" opacity=".45"/>' +
+        '<circle cx="116" cy="30" r="3" fill="var(--cr-line)" opacity=".45"/>';
+      front = sparkle(28, 92, 10, 'var(--cr-accent)') + sparkle(198, 66, 8, 'var(--cr-accent)') + sparkle(206, 150, 7, 'var(--cr-accent)');
+    } else if (p === 'compass') {
+      front = '<g class="cr-glasses">' +
+        '<circle cx="84" cy="114" r="25" fill="none" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '<circle cx="136" cy="114" r="25" fill="none" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '<line x1="108.5" y1="113" x2="111.5" y2="113" stroke="var(--cr-line)" stroke-width="5" stroke-linecap="round"/>' +
+        '<line x1="59" y1="110" x2="42" y2="104" stroke="var(--cr-line)" stroke-width="5" stroke-linecap="round"/>' +
+        '<line x1="161" y1="110" x2="178" y2="104" stroke="var(--cr-line)" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M72 102 q5 -7 12 -9" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>' +
+        '<path d="M124 102 q5 -7 12 -9" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>' +
+        '</g>';
+    } else if (p === 'notes') {
+      front = '<g class="cr-pencil">' +
+        '<g transform="rotate(22 182 128)">' +
+        '<rect x="172" y="74" width="20" height="66" rx="5" fill="var(--cr-accent)" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '<rect x="172" y="62" width="20" height="16" rx="6" fill="#FF8FA3" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '<path d="M172 140 L192 140 L182 164 Z" fill="#FFF1D6" stroke="var(--cr-line)" stroke-width="5" stroke-linejoin="round"/>' +
+        '<path d="M178 153 L186 153 L182 161 Z" fill="var(--cr-line)"/>' +
+        '</g>' +
+        '<circle cx="172" cy="146" r="12" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>' +
+        '</g>';
+    } else if (p === 'party') {
+      back = L_UP + R_UP;
+      mouth = OPEN;
+      front = '<g class="cr-conf" stroke="var(--cr-line)" stroke-width="3.5" stroke-linejoin="round">' +
+        '<rect x="20" y="34" width="13" height="7" rx="2" fill="#FFD166" transform="rotate(-24 26 38)"/>' +
+        '<rect x="186" y="30" width="13" height="7" rx="2" fill="#C9C2F5" transform="rotate(30 192 34)"/>' +
+        '<rect x="52" y="8" width="12" height="6" rx="2" fill="#FF8FA3" transform="rotate(18 58 11)"/>' +
+        '<rect x="150" y="6" width="12" height="6" rx="2" fill="#E8F3B8" transform="rotate(-16 156 9)"/>' +
+        '<circle cx="100" cy="16" r="4.5" fill="#FF6B4A" stroke="none"/>' +
+        '<circle cx="206" cy="72" r="4.5" fill="#FFD166" stroke="none"/>' +
+        '<circle cx="10" cy="70" r="4.5" fill="#E8F3B8" stroke="none"/>' +
+        '<rect x="172" y="52" width="13" height="7" rx="2" fill="#FF6B4A" transform="rotate(40 178 56)"/>' +
+        '</g>';
+    }
+
+    return '<svg class="creature-svg cr-' + p + '" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="110" cy="212" rx="56" ry="9" fill="var(--cr-line)" opacity=".14"/>' +
+      '<g class="cr-bob">' +
+      '<ellipse cx="66" cy="60" rx="15" ry="17" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>' +
+      '<ellipse cx="154" cy="60" rx="15" ry="17" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>' +
+      '<ellipse cx="86" cy="196" rx="19" ry="12" fill="var(--cr-belly)" stroke="var(--cr-line)" stroke-width="5"/>' +
+      '<ellipse cx="134" cy="196" rx="19" ry="12" fill="var(--cr-belly)" stroke="var(--cr-line)" stroke-width="5"/>' +
+      back +
+      '<ellipse cx="110" cy="118" rx="72" ry="68" fill="var(--cr-body)" stroke="var(--cr-line)" stroke-width="5"/>' +
+      '<ellipse cx="110" cy="140" rx="50" ry="40" fill="var(--cr-belly)" opacity=".55"/>' +
+      '<ellipse cx="60" cy="144" rx="13" ry="8" fill="var(--cr-cheek)" opacity=".7"/>' +
+      '<ellipse cx="160" cy="144" rx="13" ry="8" fill="var(--cr-cheek)" opacity=".7"/>' +
+      '<g class="cr-eye-l">' +
+      '<ellipse cx="84" cy="114" rx="' + erx + '" ry="' + ery + '" fill="var(--cr-line)"/>' +
+      '<circle cx="' + (84 + erx * 0.34).toFixed(1) + '" cy="' + (114 - ery * 0.34).toFixed(1) + '" r="' + hi + '" fill="#FFFFFF"/>' +
+      '<circle cx="' + (84 - erx * 0.38).toFixed(1) + '" cy="' + (114 + ery * 0.4).toFixed(1) + '" r="2.6" fill="#FFFFFF" opacity=".9"/>' +
+      '</g>' +
+      '<g class="cr-eye-r">' +
+      '<ellipse cx="136" cy="114" rx="' + erx + '" ry="' + ery + '" fill="var(--cr-line)"/>' +
+      '<circle cx="' + (136 + erx * 0.34).toFixed(1) + '" cy="' + (114 - ery * 0.34).toFixed(1) + '" r="' + hi + '" fill="#FFFFFF"/>' +
+      '<circle cx="' + (136 - erx * 0.38).toFixed(1) + '" cy="' + (114 + ery * 0.4).toFixed(1) + '" r="2.6" fill="#FFFFFF" opacity=".9"/>' +
+      '</g>' +
+      mouth + topHat + front +
+      '</g>' +
+      '</svg>';
+  }
+
+  var BUBBLES = {
+    0: ['안녕! 2026 리캡 보러 왔어?', '올해도 진짜 열심히 뛰었다!', '잠깐, 눈 blink!', '2027년도 화이팅!'],
+    1: ['우와, 숫자만 보면 진짜 바쁘네!', '다 세어 보니 촘촘하다!', '이 페이지 맘에 들어?', '2027년도 화이팅!'],
+    2: ['03월부터 12월까지 쉼 없이 달렸지!', '짐 챙겨, 다음은 2027이야!', '잠깐, 눈 blink!', '올해도 진짜 열심히 뛰었다!'],
+    3: ['짜잔, 올해 만든 것들!', '별표는 마음대로 바꿔도 돼!', '이 페이지 맘에 들어?', '2027년도 화이팅!'],
+    4: ['내 기준이 제일 중요해!', '안 맞으면 안 맞는 거지!', '잠깐, 눈 blink!', '올해도 진짜 열심히 뛰었다!'],
+    5: ['빈칸은 직접 채워도 돼!', '여기 적은 건 이 브라우저에만 저장돼.', '이 페이지 맘에 들어?', '2027년도 화이팅!'],
+    6: ['2026 수고했어, 진짜로!', '폭죽 눌러 봐! 짜잔!', '2027년도 화이팅!', '올해도 진짜 열심히 뛰었다!']
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('.creature-wrap'), function(wrap) {
+    var prop = wrap.dataset.prop || 'wave';
+    var slideIdx = Number(wrap.dataset.step || (wrap.closest('.slide') || { dataset: { step: 0 } }).dataset.step);
+    var btn = wrap.querySelector('.creature-btn');
+    var bubble = wrap.querySelector('.bubble');
+    if (!btn) return;
+    btn.innerHTML = creatureSVG(prop);
+    var idx = 0;
+    var hideTimer = null;
+    var jumpTimer = null;
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var list = BUBBLES[slideIdx] || BUBBLES[0];
+      if (bubble) {
+        bubble.textContent = list[idx % list.length];
+        idx++;
+        bubble.classList.add('is-on');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function() { bubble.classList.remove('is-on'); }, 2600);
+      }
+      btn.classList.remove('is-tapped');
+      void btn.offsetWidth;
+      btn.classList.add('is-tapped');
+      clearTimeout(jumpTimer);
+      jumpTimer = setTimeout(function() { btn.classList.remove('is-tapped'); }, 700);
+      burstAt(btn, 7);
+    });
+  });
+
+  /* ============ Confetti canvas ============ */
+  var canvas = document.getElementById('confettiCanvas');
+  var cctx = canvas.getContext('2d');
+  var cw = 0, ch = 0, dpr = 1;
+  function sizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = window.innerWidth;
+    ch = window.innerHeight;
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+
+  var CONF_COLORS = ['#FF6B4A', '#FFD166', '#C9C2F5', '#E8F3B8', '#F6EFE4', '#FF8FA3', '#7BE0AD'];
+  var pieces = [];
+  var confRaf = null;
+  var confLast = 0;
+
+  function spawnConfetti() {
+    if (pieces.length > 520) return;
+    var origins = [
+      { x: cw * 0.06, y: ch * 0.98, ang: -Math.PI / 2 + 0.55, spread: 0.45, count: 70, power: 17 },
+      { x: cw * 0.94, y: ch * 0.98, ang: -Math.PI / 2 - 0.55, spread: 0.45, count: 70, power: 17 },
+      { x: cw * 0.5, y: ch * 0.34, ang: -Math.PI / 2, spread: Math.PI, count: 50, power: 9 }
+    ];
+    origins.forEach(function(o) {
+      for (var i = 0; i < o.count; i++) {
+        var a = o.ang + (Math.random() - 0.5) * o.spread * 2;
+        var sp = o.power * (0.55 + Math.random() * 0.7);
+        pieces.push({
+          x: o.x + (Math.random() - 0.5) * 30,
+          y: o.y + (Math.random() - 0.5) * 20,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          w: 6 + Math.random() * 6,
+          h: 9 + Math.random() * 9,
+          color: CONF_COLORS[Math.floor(Math.random() * CONF_COLORS.length)],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.35,
+          flip: Math.random() * Math.PI * 2,
+          vf: 0.12 + Math.random() * 0.18,
+          shape: Math.random() < 0.25 ? 'circle' : (Math.random() < 0.5 ? 'rect' : 'ribbon'),
+          life: 0,
+          maxLife: 110 + Math.random() * 70
+        });
+      }
+    });
+    startConfLoop();
+  }
+
+  function startConfLoop() {
+    if (confRaf) return;
+    confLast = performance.now();
+    var tick = function(now) {
+      var dt = Math.min(2.2, (now - confLast) / 16.67);
+      confLast = now;
+      cctx.clearRect(0, 0, cw, ch);
+      for (var i = pieces.length - 1; i >= 0; i--) {
+        var p = pieces[i];
+        p.life += dt;
+        p.vy += 0.32 * dt;
+        p.vx *= Math.pow(0.985, dt);
+        p.vy *= Math.pow(0.992, dt);
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        p.flip += p.vf * dt;
+        if (p.life > p.maxLife || p.y > ch + 40 || p.x < -60 || p.x > cw + 60) {
+          pieces.splice(i, 1);
+          continue;
+        }
+        var fade = p.life > p.maxLife - 25 ? Math.max(0, (p.maxLife - p.life) / 25) : 1;
+        cctx.save();
+        cctx.globalAlpha = fade;
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.fillStyle = p.color;
+        if (p.shape === 'circle') {
+          cctx.beginPath();
+          cctx.ellipse(0, 0, p.w * 0.5, p.h * 0.42 * Math.abs(Math.cos(p.flip)) + 1, 0, 0, Math.PI * 2);
+          cctx.fill();
+        } else if (p.shape === 'ribbon') {
+          cctx.fillRect(-p.w / 2, -2, p.w * 1.8, 4);
+        } else {
+          var fh = p.h * Math.abs(Math.cos(p.flip)) + 3;
+          cctx.fillRect(-p.w / 2, -fh / 2, p.w, fh);
+        }
+        cctx.restore();
+      }
+      if (pieces.length) confRaf = requestAnimationFrame(tick);
+      else {
+        cctx.clearRect(0, 0, cw, ch);
+        confRaf = null;
+      }
+    };
+    confRaf = requestAnimationFrame(tick);
+  }
+
+  var confettiBtn = document.getElementById('confettiBtn');
+  if (confettiBtn) {
+    confettiBtn.addEventListener('click', function() {
+      confettiBtn.classList.remove('is-firing');
+      void confettiBtn.offsetWidth;
+      confettiBtn.classList.add('is-firing');
+      if (!reduced.matches) {
+        spawnConfetti();
+        setTimeout(function() { if (!reduced.matches && pieces.length < 400) spawnConfetti(); }, 320);
+      }
     });
   }
 
-  restore();
+  /* ============ Saved state (localStorage) ============ */
+  function readSaved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function writeSaved(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function popSticker(el) {
+    el.classList.remove('is-bouncing');
+    void el.offsetWidth;
+    el.classList.add('is-bouncing');
+    setTimeout(function() { el.classList.remove('is-bouncing'); }, 460);
+    burstAt(el, 6);
+  }
+
+  var posterMood = document.getElementById('posterMood');
+  var posterWishes = document.getElementById('posterWishes');
+  var posterNote = document.getElementById('posterNote');
+  var moodBtns = Array.prototype.slice.call(document.querySelectorAll('.mood-btn'));
+
+  function updatePoster() {
+    var picked = moodBtns.filter(function(b) { return b.classList.contains('is-picked'); })[0];
+    if (posterMood) posterMood.textContent = picked ? picked.dataset.val : '치열했음';
+
+    if (posterWishes) {
+      var wishEl = document.getElementById('note_2027_wish');
+      var raw = wishEl && wishEl.value ? wishEl.value : '';
+      var lines = raw.split(/\n/).map(function(s) { return s.trim(); }).filter(Boolean).slice(0, 6);
+      posterWishes.innerHTML = '';
+      if (lines.length === 0) {
+        var li = document.createElement('li');
+        li.textContent = '—';
+        posterWishes.appendChild(li);
+      } else {
+        lines.forEach(function(line) {
+          var item = document.createElement('li');
+          item.textContent = line.replace(/^\s*\d+[\.\)]\s*/, '');
+          posterWishes.appendChild(item);
+        });
+      }
+    }
+
+    if (posterNote) {
+      var noteEl = document.getElementById('note_to_me');
+      var noteVal = noteEl && noteEl.value.trim() ? noteEl.value.trim() : '내년엔 정착하자';
+      posterNote.textContent = noteVal;
+    }
+  }
+
+  var saveTimer = null;
+
+  function restoreState() {
+    Array.prototype.forEach.call(document.querySelectorAll('.build-item'), function(btn) {
+      var k = btn.dataset.key;
+      var saved = readSaved(k);
+      if (saved === '0') btn.classList.remove('is-starred');
+      else if (saved === '1') btn.classList.add('is-starred');
+      btn.setAttribute('aria-pressed', btn.classList.contains('is-starred') ? 'true' : 'false');
+      btn.addEventListener('click', function() {
+        var on = btn.classList.toggle('is-starred');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        writeSaved(k, on ? '1' : '0');
+        if (on) popSticker(btn);
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(btn) {
+      var k = btn.dataset.key;
+      var saved = readSaved(k);
+      if (saved === '0') btn.classList.remove('is-picked');
+      else if (saved === '1') btn.classList.add('is-picked');
+      btn.setAttribute('aria-pressed', btn.classList.contains('is-picked') ? 'true' : 'false');
+      btn.addEventListener('click', function() {
+        var on = btn.classList.toggle('is-picked');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        writeSaved(k, on ? '1' : '0');
+        if (on) popSticker(btn);
+      });
+    });
+
+    var savedMood = readSaved('mood_2026');
+    if (savedMood) {
+      moodBtns.forEach(function(b) {
+        var on = b.dataset.val === savedMood;
+        b.classList.toggle('is-picked', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    moodBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        moodBtns.forEach(function(b) {
+          b.classList.remove('is-picked');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-picked');
+        btn.setAttribute('aria-pressed', 'true');
+        writeSaved('mood_2026', btn.dataset.val);
+        popSticker(btn);
+        updatePoster();
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('textarea[data-key], input[data-key]'), function(el) {
+      var k = el.dataset.key;
+      var v = readSaved(k);
+      if (v !== null) el.value = v;
+      el.addEventListener('input', function() {
+        writeSaved(k, el.value);
+        if (saveStatus) {
+          saveStatus.textContent = '방금 자동 저장했어';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(function() { saveStatus.textContent = ''; }, 1800);
+        }
+        updatePoster();
+      });
+    });
+
+    updatePoster();
+  }
+
+  restoreState();
   render();
+  afterEnter();
 })();
 </script>
 </body>
