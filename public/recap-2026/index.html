@@ -2233,6 +2233,7 @@ h2 { font-size: 22px; }
 
   var CONF_COLORS = ['#FF5D5D', '#FFD166', '#BFE3FF', '#E8F3B8', '#FFF6EC', '#FF9BB3', '#7BE0AD', '#D93829'];
   var pieces = [];
+  if (location.search.indexOf('debug=1') >= 0) window.__conf = pieces;
   var confRaf = null;
   var confLast = 0;
   var STAR_ROWS = ['...X...', '..XXX..', 'XXXXXXX', '.XXXXX.', '..XXX..', '..X.X..', '.X...X.'];
