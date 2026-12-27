@@ -2261,9 +2261,9 @@ h2 { font-size: 22px; }
   function spawnConfetti() {
     if (pieces.length > 700) return;
     var origins = [
-      { x: cw * 0.06, y: ch * 0.98, ang: -Math.PI / 2 + 0.55, spread: 0.45, count: 46, power: 13 },
-      { x: cw * 0.94, y: ch * 0.98, ang: -Math.PI / 2 - 0.55, spread: 0.45, count: 46, power: 13 },
-      { x: cw * 0.5, y: ch * 0.26, ang: -Math.PI / 2, spread: Math.PI, count: 40, power: 8 }
+      { x: cw * 0.06, y: ch * 0.88, ang: -Math.PI / 2 + 0.5, spread: 0.42, count: 46, power: 16 },
+      { x: cw * 0.94, y: ch * 0.88, ang: -Math.PI / 2 - 0.5, spread: 0.42, count: 46, power: 16 },
+      { x: cw * 0.5, y: ch * 0.5, ang: -Math.PI / 2, spread: Math.PI, count: 44, power: 11 }
     ];
     origins.forEach(function(o) {
       for (var i = 0; i < o.count; i++) {
@@ -2283,7 +2283,7 @@ h2 { font-size: 22px; }
           pix: shapePixels(kind),
           color: kind === 'snow' ? '#FFFFFF' : CONF_COLORS[Math.floor(Math.random() * CONF_COLORS.length)],
           life: 0,
-          maxLife: (kind === 'snow' ? 130 : 170) + Math.random() * 70,
+          maxLife: (kind === 'snow' ? 130 : 150) + Math.random() * 70,
           wob: Math.random() * Math.PI * 2
         });
       }
@@ -2315,9 +2315,9 @@ h2 { font-size: 22px; }
           p.vx += Math.sin(p.wob) * 0.025 * dt;
           p.vx *= Math.pow(0.995, dt);
         } else {
-          p.vy += 0.26 * dt;
+          p.vy += 0.12 * dt;
           p.vx *= Math.pow(0.988, dt);
-          p.vy *= Math.pow(0.992, dt);
+          p.vy *= Math.pow(0.995, dt);
         }
         p.x += p.vx * dt;
         p.y += p.vy * dt;
