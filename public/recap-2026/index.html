@@ -305,15 +305,8 @@ h2 { font-size: clamp(20px, 5vw, 27px); }
 .flap-out::after { content: ""; position: absolute; inset: 5px 5px 0 5px; height: 100%; background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.02)); clip-path: polygon(0 0, 100% 0, 100% 8%, 50% 90%, 0 8%); }
 .flap-in { transform: rotateX(180deg); background-color: #FBF3E4; background-image: var(--paper-grain); }
 .flap-in::after { content: ""; position: absolute; inset: 12px 12px 0 12px; height: 100%; background: rgba(196,158,112,.20); clip-path: polygon(0 0, 100% 0, 100% 4%, 50% 80%, 0 4%); }
-.env-front {
-  position: absolute; inset: 0; z-index: 6;
-  background-color: #E6C9A2; background-image: linear-gradient(180deg, #E8CDA8 0%, #E3C49B 62%, #DCBB90 100%), var(--paper-grain);
-  border: 3px solid #2A1D12;
-  clip-path: polygon(0 10%, 50% 34%, 100% 10%, 100% 96.1%, 98.46% 96.1%, 98.46% 97.8%, 97.3% 97.8%, 97.3% 100%, 2.7% 100%, 2.7% 97.8%, 1.54% 97.8%, 1.54% 96.1%, 0 96.1%);
-  box-shadow: inset 0 0 0 3px rgba(150,110,62,.28);
-  pointer-events: none;
-}
-.env-front::before { content: ""; position: absolute; inset: 0; background: rgba(120,80,34,.15); clip-path: polygon(0 10%, 50% 34%, 100% 10%, 100% 13.5%, 50% 37.5%, 0 13.5%); }
+.env-front { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.env-front-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
 .env-address { position: absolute; left: 22px; bottom: 18px; display: flex; flex-direction: column; gap: 2px; font-family: var(--font-pixel); font-weight: 700; font-size: clamp(10px, 2.5vw, 13px); line-height: 1.35; color: #33210F; letter-spacing: .01em; text-align: left; }
 .env-address span:last-child { color: #4E351C; }
 
@@ -675,7 +668,21 @@ h2 { font-size: clamp(20px, 5vw, 27px); }
             <h1>한곳에 오래 있다 나와,<br>내 기준을 몸으로 확인한 한 해.</h1>
             <div class="letter-sign">손지영 · 2026.01 – 12</div>
           </div>
-          <div class="env-front"><div class="env-address"><span>To. 손지영</span><span>From. Santa &amp; Rudolph</span></div></div>
+          <div class="env-front">
+            <svg class="env-front-svg" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="pocketGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#E9CFAA"/>
+                  <stop offset="0.62" stop-color="#E3C49B"/>
+                  <stop offset="1" stop-color="#DCBB90"/>
+                </linearGradient>
+              </defs>
+              <polygon points="0,10 50,34 100,10 100,96.1 98.46,96.1 98.46,97.8 97.3,97.8 97.3,100 2.7,100 2.7,97.8 1.54,97.8 1.54,96.1 0,96.1" fill="url(#pocketGrad)" stroke="#2A1D12" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="miter"/>
+              <polygon points="0,10 50,34 100,10 100,13.6 50,37.6 0,13.6" fill="rgba(120,80,34,.16)"/>
+              <polyline points="0,10 50,34 100,10" fill="none" stroke="rgba(120,80,34,.28)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="env-address"><span>To. 손지영</span><span>From. Santa &amp; Rudolph</span></div>
+          </div>
           <button type="button" class="wax-seal" id="sealBtn" aria-expanded="false" aria-controls="coverMore" aria-label="봉투 열기 — 눌러서 열기">
             <span class="seal-face">
               <span class="seal-mini" data-mini="santa" aria-hidden="true"></span>
