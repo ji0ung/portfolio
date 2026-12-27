@@ -334,7 +334,7 @@ h2 { font-size: clamp(20px, 5vw, 27px); }
 .letter-tag { font-family: var(--font-pixel); font-weight: 700; font-size: 12px; letter-spacing: .02em; background: #C92A2A; color: #FFF9EC; padding: 4px 8px; }
 .letter-year { font-family: var(--font-pixel); font-weight: 700; font-size: 22px; line-height: 1; color: #B3261E; }
 .env-letter h1 { color: #1A1B2E; font-size: clamp(16px, 3.6vw, 21px); line-height: 1.45; margin: 0 0 6px; }
-.letter-sign { font-family: var(--font-pixel); font-size: 10.5px; color: #5A4630; margin-top: auto; padding-top: 2px; }
+.letter-sign { font-family: var(--font-pixel); font-size: 10.5px; color: #5A4630; margin-top: 2px; padding-top: 2px; }
 
 .wax-seal {
   position: absolute; left: 50%; top: 54%; z-index: 9; width: 116px; height: 116px; padding: 0; border: none;
@@ -1352,7 +1352,8 @@ h2 { font-size: clamp(20px, 5vw, 27px); }
     s += isStatic ? '<g>' : '<g class="px-hop">';
     for (var i = 0; i < sc.layers.length; i++) {
       var L = sc.layers[i];
-      s += '<g' + (L.cls ? ' class="' + L.cls + '"' : '') + '>' + buildRects(L.rows) + '</g>';
+      var tf = (L.x || L.y) ? ' transform="translate(' + L.x + ' ' + L.y + ')"' : '';
+      s += '<g' + (L.cls ? ' class="' + L.cls + '"' : '') + tf + '>' + buildRects(L.rows) + '</g>';
     }
     s += '</g></svg>';
     return s;
