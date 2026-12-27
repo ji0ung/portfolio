@@ -1759,7 +1759,6 @@ h2 { font-size: 22px; }
   var coverInner = document.getElementById('coverInner');
   var envOpen = false;
   var flapTimer = null;
-  var burstTimer = null;
 
   function openEnvelope() {
     if (envOpen) return;
@@ -1769,9 +1768,7 @@ h2 { font-size: 22px; }
     envelope.classList.remove('is-closed');
     if (sealBtn) sealBtn.setAttribute('aria-expanded', 'true');
     clearTimeout(flapTimer);
-    clearTimeout(burstTimer);
     flapTimer = setTimeout(function() { if (envOpen) envelope.classList.add('flap-behind'); }, 300);
-    burstTimer = setTimeout(function() { if (envOpen) burstAt(envelope, 14); }, 560);
   }
   function closeEnvelope() {
     if (!envOpen) return;
@@ -1781,7 +1778,6 @@ h2 { font-size: 22px; }
     envelope.classList.add('is-closed');
     if (sealBtn) sealBtn.setAttribute('aria-expanded', 'false');
     clearTimeout(flapTimer);
-    clearTimeout(burstTimer);
     flapTimer = setTimeout(function() { if (!envOpen) envelope.classList.remove('flap-behind'); }, 580);
   }
   if (sealBtn) sealBtn.addEventListener('click', function(e) {
