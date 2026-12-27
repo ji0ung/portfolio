@@ -2235,12 +2235,32 @@ h2 { font-size: 22px; }
   var pieces = [];
   var confRaf = null;
   var confLast = 0;
+  var STAR_ROWS = ['...X...', '..XXX..', 'XXXXXXX', '.XXXXX.', '..XXX..', '..X.X..', '.X...X.'];
+
+  function shapePixels(kind) {
+    var out = [], r, c;
+    if (kind === 'square') {
+      out.push([-1, -1, 2, 2]);
+    } else if (kind === 'mini') {
+      out.push([0, -1, 1, 2]);
+    } else if (kind === 'star') {
+      for (r = 0; r < STAR_ROWS.length; r++) {
+        for (c = 0; c < 7; c++) {
+          if (STAR_ROWS[r][c] === 'X') out.push([c - 3, r - 3, 1, 1]);
+        }
+      }
+    } else {
+      out.push([-1, 0, 3, 1]);
+      out.push([0, -1, 1, 3]);
+    }
+    return out;
+  }
 
   function spawnConfetti() {
     if (pieces.length > 700) return;
     var origins = [
-      { x: cw * 0.06, y: ch * 0.98, ang: -Math.PI / 2 + 0.55, spread: 0.45, count: 54, power: 15 },
-      { x: cw * 0.94, y: ch * 0.98, ang: -Math.PI / 2 - 0.55, spread: 0.45, count: 54, power: 15 },
+      { x: cw * 0.06, y: ch * 0.98, ang: -Math.PI / 2 + 0.55, spread: 0.45, count: 46, power: 13 },
+      { x: cw * 0.94, y: ch * 0.98, ang: -Math.PI / 2 - 0.55, spread: 0.45, count: 46, power: 13 },
       { x: cw * 0.5, y: ch * 0.26, ang: -Math.PI / 2, spread: Math.PI, count: 40, power: 8 }
     ];
     origins.forEach(function(o) {
@@ -2248,43 +2268,32 @@ h2 { font-size: 22px; }
         var a = o.ang + (Math.random() - 0.5) * o.spread * 2;
         var sp = o.power * (0.55 + Math.random() * 0.7);
         var roll = Math.random();
-        var type = roll < 0.64 ? 'square' : (roll < 0.80 ? 'mini' : (roll < 0.94 ? 'star' : 'snow'));
-        var cell = type === 'snow' ? (3 + Math.floor(Math.random() * 2)) : (type === 'mini' ? 4 + Math.floor(Math.random() * 3) : 6 + Math.floor(Math.random() * 4));
+        var kind = roll < 0.6 ? 'square' : (roll < 0.78 ? 'mini' : (roll < 0.93 ? 'star' : 'snow'));
+        var cell = kind === 'snow' ? (3 + Math.floor(Math.random() * 2)) : (kind === 'mini' ? 4 + Math.floor(Math.random() * 3) : (kind === 'star' ? 4 + Math.floor(Math.random() * 2) : 6 + Math.floor(Math.random() * 4)));
         pieces.push({
           x: o.x + (Math.random() - 0.5) * 30,
           y: o.y + (Math.random() - 0.5) * 20,
           vx: Math.cos(a) * sp,
           vy: Math.sin(a) * sp,
           cell: cell,
-          type: type,
-          color: type === 'snow' ? '#FFFFFF' : CONF_COLORS[Math.floor(Math.random() * CONF_COLORS.length)],
+          kind: kind,
+          pix: shapePixels(kind),
+          color: kind === 'snow' ? '#FFFFFF' : CONF_COLORS[Math.floor(Math.random() * CONF_COLORS.length)],
           life: 0,
-          maxLife: (type === 'snow' ? 130 : 105) + Math.random() * 60,
+          maxLife: (kind === 'snow' ? 130 : 170) + Math.random() * 70,
           wob: Math.random() * Math.PI * 2
         });
       }
     });
-    // top snowburst
     for (var s = 0; s < 20; s++) {
       pieces.push({
         x: Math.random() * cw, y: ch * (0.05 + Math.random() * 0.2),
         vx: (Math.random() - 0.5) * 1.2, vy: 0.6 + Math.random() * 1.2,
-        cell: 3 + Math.floor(Math.random() * 2), type: 'snow', color: '#FFFFFF',
+        cell: 3 + Math.floor(Math.random() * 2), kind: 'snow', pix: shapePixels('snow'), color: '#FFFFFF',
         life: 0, maxLife: 150 + Math.random() * 80, wob: Math.random() * Math.PI * 2
       });
     }
     startConfLoop();
-  }
-
-  function drawPixelStar(x, y, cell, color) {
-    // 7x7 pixel star
-    var rows = ['...X...', '..XXX..', 'XXXXXXX', '.XXXXX.', '..XXX..', '..X.X..', '.X...X.'];
-    cctx.fillStyle = color;
-    for (var r = 0; r < rows.length; r++) {
-      for (var c = 0; c < 7; c++) {
-        if (rows[r][c] === 'X') cctx.fillRect(Math.round(x + (c - 3.5) * cell), Math.round(y + (r - 3.5) * cell), cell, cell);
-      }
-    }
   }
 
   function startConfLoop() {
@@ -2298,13 +2307,13 @@ h2 { font-size: 22px; }
         var p = pieces[i];
         p.life += dt;
         p.wob += 0.08 * dt;
-        if (p.type === 'snow') {
+        if (p.kind === 'snow') {
           p.vy += 0.03 * dt;
           p.vx += Math.sin(p.wob) * 0.025 * dt;
           p.vx *= Math.pow(0.995, dt);
         } else {
-          p.vy += 0.3 * dt;
-          p.vx *= Math.pow(0.986, dt);
+          p.vy += 0.26 * dt;
+          p.vx *= Math.pow(0.988, dt);
           p.vy *= Math.pow(0.992, dt);
         }
         p.x += p.vx * dt;
@@ -2316,18 +2325,10 @@ h2 { font-size: 22px; }
         var fade = p.life > p.maxLife - 25 ? Math.max(0, (p.maxLife - p.life) / 25) : 1;
         cctx.globalAlpha = fade;
         cctx.fillStyle = p.color;
-        var c = p.cell;
-        var px = Math.round(p.x), py = Math.round(p.y);
-        if (p.type === 'square') {
-          cctx.fillRect(px - c, py - c, c * 2, c * 2);
-        } else if (p.type === 'mini') {
-          cctx.fillRect(px - Math.floor(c / 2), py - c, c, c * 2);
-        } else if (p.type === 'star') {
-          drawPixelStar(px, py, Math.max(2, c - 2), p.color);
-        } else {
-          // snow: pixel plus
-          cctx.fillRect(px - c, py, c * 3, c);
-          cctx.fillRect(px, py - c, c, c * 3);
+        var c = p.cell, px = Math.round(p.x), py = Math.round(p.y);
+        for (var q = 0; q < p.pix.length; q++) {
+          var sq = p.pix[q];
+          cctx.fillRect(px + sq[0] * c, py + sq[1] * c, sq[2] * c, sq[3] * c);
         }
       }
       cctx.globalAlpha = 1;
