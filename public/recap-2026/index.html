@@ -2000,8 +2000,8 @@ h2 { font-size: clamp(20px, 5vw, 27px); }
         var a = o.ang + (Math.random() - 0.5) * o.spread * 2;
         var sp = o.power * (0.55 + Math.random() * 0.7);
         var roll = Math.random();
-        var type = roll < 0.58 ? 'square' : (roll < 0.76 ? 'mini' : (roll < 0.9 ? 'star' : 'snow'));
-        var cell = type === 'snow' ? (3 + Math.floor(Math.random() * 2)) : (type === 'mini' ? 4 + Math.floor(Math.random() * 3) : 5 + Math.floor(Math.random() * 4));
+        var type = roll < 0.64 ? 'square' : (roll < 0.80 ? 'mini' : (roll < 0.94 ? 'star' : 'snow'));
+        var cell = type === 'snow' ? (3 + Math.floor(Math.random() * 2)) : (type === 'mini' ? 4 + Math.floor(Math.random() * 3) : 6 + Math.floor(Math.random() * 4));
         pieces.push({
           x: o.x + (Math.random() - 0.5) * 30,
           y: o.y + (Math.random() - 0.5) * 20,
@@ -2017,7 +2017,7 @@ h2 { font-size: clamp(20px, 5vw, 27px); }
       }
     });
     // top snowburst
-    for (var s = 0; s < 34; s++) {
+    for (var s = 0; s < 20; s++) {
       pieces.push({
         x: Math.random() * cw, y: ch * (0.05 + Math.random() * 0.2),
         vx: (Math.random() - 0.5) * 1.2, vy: 0.6 + Math.random() * 1.2,
