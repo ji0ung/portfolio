@@ -207,7 +207,7 @@ export const careerCases: Project[] = [
     summary: '로그인·작물 선택 단계에서 거의 절반이 멈추는 문제를, 리뷰, 다른 사람의 수확 현황, 작물 정보를 보여 줘서 줄였습니다.',
     role: '가설 수립, 하위 기획, 디자인 진행',
     roleScope: '기획·디자인',
-    teamSize: 3,
+    teamSize: 4,
     team: 'PM 1 · PD 1(본인) · FE 1 · BE 1',
     period: '2024.03',
     tags: ['첫 진입', '사용자 관찰', '퍼널 개선'],
@@ -221,7 +221,7 @@ export const careerCases: Project[] = [
       {
         id: 'overview',
         title: '한눈에 보기',
-        blocks: [{ kind: 'stats', items: [{ value: '2024.03', label: '기간' }, { value: '3명', label: 'PM 1 · PD 1(본인) · FE 1 · BE 1', sub: '디자인 스프린트로 협업' }, { value: '가설 수립, 기획, 디자인', label: '본인 역할' }] }],
+        blocks: [{ kind: 'stats', items: [{ value: '2024.03', label: '기간' }, { value: '4명', label: 'PM 1 · PD 1(본인) · FE 1 · BE 1', sub: '디자인 스프린트로 협업' }, { value: '가설 수립, 기획, 디자인', label: '본인 역할' }] }],
         body: ['홈쇼핑모아 앱 안의 리워드형 미니게임 모아농장(매일 물을 줘서 무료 과일을 수확하는 구조) 사례입니다.', '로그인·작물 선택 단계에서 거의 절반이 멈추던 모아농장 첫 진입 퍼널을 개선해, 작물 선택 화면 진입률을 47.62%→53.60%로, 작물 클릭률과 로그인 완료율을 각각 +8%p, +7%p 끌어올렸습니다.'],
       },
       {
