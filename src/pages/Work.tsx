@@ -47,11 +47,12 @@ function ProjectRow({ p, showCompany }: { p: Project; showCompany: boolean }) {
   );
 }
 
-// 개인 프로젝트는 사례 페이지 대신 완성된 페이지로 바로 연결합니다.
+// 개인 프로젝트는 사례 페이지 대신 완성된 페이지나 외부 계정으로 바로 연결합니다. 외부 링크는 새 탭에서 엽니다.
 function PersonalRow({ p, showCompany }: { p: PersonalProject; showCompany: boolean }) {
+  const external = p.href.startsWith('http');
   return (
     <li className="it-card-row">
-      <a className="it-card" href={p.href}>
+      <a className="it-card" href={p.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
         <span className="it-card-text">
           <span className="it-meta">{(showCompany ? '개인 프로젝트 · ' : '') + [p.period, ...p.tags].join(' · ')}</span>
           <span className="it-title">{p.title}</span>
@@ -60,7 +61,7 @@ function PersonalRow({ p, showCompany }: { p: PersonalProject; showCompany: bool
         </span>
         <img className="it-card-img" src={p.thumb} alt="" width={760} height={427} loading="lazy" />
         <span className="it-pill">
-          페이지 보기 <Icon name="arrowUpRight" size={18} />
+          {p.cta ?? '페이지 보기'} <Icon name="arrowUpRight" size={18} />
         </span>
       </a>
     </li>

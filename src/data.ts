@@ -59,6 +59,7 @@ import worxshiftMauBadgeTobe from './assets/cases/worxshift-mau-badge-tobe.webp'
 import worxshiftEligibilityTobe from './assets/cases/worxshift-eligibility-tobe.webp';
 import worxshiftProblemTimelineTobe from './assets/cases/worxshift-problem-timeline-tobe.webp';
 import recapCover from './assets/cases/recap-2026-cover.webp';
+import tiktokCover from './assets/cases/tiktok-asmr-cover.webp';
 import hotelStaytraceEntry from './assets/cases/hotel-staytrace-entry.webp';
 import hotelStaytraceConsole from './assets/cases/hotel-staytrace-console.webp';
 import { careerCases } from './cases';
@@ -613,7 +614,7 @@ void drafts;
 export const projects: Project[] = published;
 export const publishedProjects = published;
 
-// 개인 프로젝트: 회사 업무 밖에서 직접 기획하고 만든 결과물입니다. 사례 페이지(work/<id>) 대신 완성된 페이지로 바로 연결합니다.
+// 개인 프로젝트: 회사 업무 밖에서 직접 기획하고 만든 결과물입니다. 사례 페이지(work/<id>) 대신 완성된 페이지나 외부 계정으로 바로 연결합니다.
 export type PersonalProject = {
   id: string;
   title: string;
@@ -622,10 +623,22 @@ export type PersonalProject = {
   period: string;
   tags: string[];
   href: string;
+  cta?: string;
   thumb: string;
 };
 
 export const personalProjects: PersonalProject[] = [
+  {
+    id: 'tiktok-asmr',
+    title: 'TikTok @asmr74323',
+    summary: 'asmr라는 이름으로 운영하는 개인 TikTok 계정입니다. 2026년 12월 계정을 열고 짧은 영상 13개를 공개했습니다.',
+    role: '기획·제작',
+    period: '2026.12 – 현재',
+    tags: ['TikTok', 'ASMR', 'Short-form'],
+    href: 'https://www.tiktok.com/@asmr74323',
+    cta: '틱톡 보기',
+    thumb: tiktokCover,
+  },
   {
     id: 'recap-2026',
     title: '2026 리캡 (2026 Wrapped)',
